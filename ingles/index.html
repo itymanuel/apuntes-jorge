@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inglés · Jorge</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f4f5fb;--surface:#fff;--fg:#1b2033;--muted:#5a6279;--line:#dfe3ef;--shadow:0 1px 2px rgba(20,25,50,.06),0 8px 24px rgba(20,25,50,.07);
+--display:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"Source Sans 3","Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#10131d;--surface:#1a1f2f;--fg:#eceffa;--muted:#a3abc2;--line:#2d3550;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:18px;line-height:1.5;
+background-image:radial-gradient(60rem 30rem at 85% -10%,hsl(215 90% 60%/.14),transparent 60%),radial-gradient(50rem 28rem at -10% 110%,hsl(28 95% 55%/.13),transparent 60%)}
+.wrap{max-width:60rem;margin:auto;padding:clamp(28px,7vw,72px) 20px 48px}
+.eyebrow{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:var(--muted)}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,9vw,4.6rem);line-height:1;margin:.25em 0 .2em;letter-spacing:-.02em}
+h1 span{background:linear-gradient(100deg,hsl(215 85% 52%),hsl(280 70% 58%) 50%,hsl(28 92% 52%));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);max-width:36rem;margin:0 0 clamp(26px,5vw,44px)}
+.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));counter-reset:c}
+.card{--h:215;position:relative;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px 22px 22px;box-shadow:var(--shadow);overflow:hidden;transition:transform .18s ease,box-shadow .18s ease,border-color .18s}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:hsl(var(--h) 80% 55%)}
+.card::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:hsl(var(--h) 85% 55%/.12)}
+.card:hover,.card:focus-visible{transform:translateY(-4px);border-color:hsl(var(--h) 70% 55%);box-shadow:0 2px 4px rgba(20,25,50,.08),0 16px 36px hsl(var(--h) 70% 40%/.22);outline:none}
+.card:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+.num{font-family:var(--display);font-weight:800;font-size:.85rem;color:hsl(var(--h) 70% 45%);letter-spacing:.1em}
+@media (prefers-color-scheme:dark){.num{color:hsl(var(--h) 85% 72%)}}
+.ico{font-size:2.6rem;line-height:1;position:relative;z-index:1}
+.card h2{font-family:var(--display);font-weight:800;font-size:1.75rem;line-height:1.1;margin:2px 0 0}
+.card p{margin:0;color:var(--muted);font-size:1rem;flex:1}
+.go{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:hsl(var(--h) 70% 42%);margin-top:6px}
+@media (prefers-color-scheme:dark){.go{color:hsl(var(--h) 85% 72%)}}
+.go i{font-style:normal;display:inline-block;transition:transform .18s}
+.card:hover .go i{transform:translateX(5px)}
+.foot{margin-top:38px;color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){.card,.go i{transition:none}.card:hover{transform:none}}
+</style></head>
+<body><a href="../index.html" style="display:block;padding:8px 16px;background:#1b2033;color:#fff;font:600 15px/1.3 system-ui,'Segoe UI',sans-serif;text-decoration:none;position:relative;z-index:60">← Índice principal</a><main class="wrap">
+<div class="eyebrow">Estudios de Jorge · 2.º de Bachillerato</div>
+<h1>Inglés <span>PAU</span></h1>
+<p class="lead">Cuatro bloques para preparar la prueba: la pronunciación, la gramática del cuaderno, el vocabulario y, al final, exámenes completos como los de verdad.</p>
+<nav class="cards" aria-label="Bloques de inglés">
+ <a class="card" style="--h:215" href="fonetica/index.html"><span class="num">01</span><span class="ico" aria-hidden="true">🔊</span><h2>Fonética</h2><p>Sonidos, símbolos fonéticos y práctica de pronunciación.</p><span class="go">Entrar <i>→</i></span></a>
+ <a class="card" style="--h:150" href="gramatica/index.html"><span class="num">02</span><span class="ico" aria-hidden="true">📗</span><h2>Gramática</h2><p>14 temas del cuaderno con teoría, ejercicios de clase, extras y los de PAU. Corrige y te dice en qué fallas.</p><span class="go">Entrar <i>→</i></span></a>
+ <a class="card" style="--h:28" href="examenes/index.html"><span class="num">03</span><span class="ico" aria-hidden="true">📝</span><h2>Exámenes</h2><p>Exámenes reales completos de la UCLM, con cronómetro, corrección y redacción.</p><span class="go">Entrar <i>→</i></span></a>
+ <a class="card" style="--h:280" href="vocabulario/index.html"><span class="num">04</span><span class="ico" aria-hidden="true">📚</span><h2>Vocabulario</h2><p>Lista de estudio y ejercicios: inglés → español, español → inglés y sinónimos.</p><span class="go">Entrar <i>→</i></span></a>
+</nav>
+<p class="foot">Todo funciona sin conexión: se abre directamente desde la carpeta.</p>
+</main></body></html>

@@ -1,0 +1,374 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Examen global 21</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap"><style>
+:root{
+  --bg:#f6f7fb; --surface:#ffffff; --fg:#1d2233; --muted:#5b6379; --line:#dde1ec;
+  --oxi:#1f5fbf; --oxi-bg:#e4edfb;
+  --hid:#17805a; --hid-bg:#dff3ea;
+  --hox:#c0284f; --hox-bg:#fbe3ea;
+  --aci:#c2570c; --aci-bg:#fdebd9;
+  --sal:#8a3fb0; --sal-bg:#f1e5f8;
+  --guide:#3a4160; --guide-bg:#e8eaf3;
+  --bad:#b3261e; --bad-bg:#fbe4e2; --good:#17805a; --good-bg:#dff3ea;
+
+  --display:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --body:"Source Sans 3","Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --fam:var(--guide); --fam-bg:var(--guide-bg);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12151f; --surface:#1b2030; --fg:#e9ecf6; --muted:#a2a9bf; --line:#2f3650;
+  --oxi:#7fb0ff; --oxi-bg:#1b2b4a;
+  --hid:#5fd0a2; --hid-bg:#173a2e;
+  --hox:#ff8fa8; --hox-bg:#4a1f2d;
+  --aci:#ffa45c; --aci-bg:#4a2b12;
+  --sal:#d29bf0; --sal-bg:#3a2248;
+  --guide:#b9c0e0; --guide-bg:#262c45;
+  --bad:#ff8d85; --bad-bg:#4a1f1c; --good:#5fd0a2; --good-bg:#173a2e;
+ color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151f; --surface:#1b2030; --fg:#e9ecf6; --muted:#a2a9bf; --line:#2f3650;
+  --oxi:#7fb0ff; --oxi-bg:#1b2b4a;
+  --hid:#5fd0a2; --hid-bg:#173a2e;
+  --hox:#ff8fa8; --hox-bg:#4a1f2d;
+  --aci:#ffa45c; --aci-bg:#4a2b12;
+  --sal:#d29bf0; --sal-bg:#3a2248;
+  --guide:#b9c0e0; --guide-bg:#262c45;
+  --bad:#ff8d85; --bad-bg:#4a1f1c; --good:#5fd0a2; --good-bg:#173a2e;
+ color-scheme:dark}
+body.fam-oxi{--fam:var(--oxi);--fam-bg:var(--oxi-bg)}
+body.fam-hid{--fam:var(--hid);--fam-bg:var(--hid-bg)}
+body.fam-hox{--fam:var(--hox);--fam-bg:var(--hox-bg)}
+body.fam-aci{--fam:var(--aci);--fam-bg:var(--aci-bg)}
+body.fam-sal{--fam:var(--sal);--fam-bg:var(--sal-bg)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:62rem;margin-inline:auto;padding-inline:16px;padding-block:20px 56px;display:flex;flex-direction:column;gap:40px}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,6vw,3.1rem);font-weight:800}
+h2{font-size:1.55rem;font-weight:800}
+h3{font-size:1.2rem;font-weight:600}
+h4{font-size:1.02rem;font-weight:600}
+p{margin:0}
+a{color:var(--fg);font-weight:700}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.lead{color:var(--muted);max-width:44rem}
+sub{font-size:.75em}
+.f{font-family:var(--mono);font-weight:700}
+.k{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;font-size:.95rem}
+.top .r{display:flex;gap:8px 18px;flex-wrap:wrap}
+.hero{display:flex;gap:20px;align-items:center;background:var(--fam-bg);color:var(--fam);border-radius:14px;padding:22px}
+.hero svg{flex:none;width:76px;height:76px}
+.hero > div{min-width:0;display:flex;flex-direction:column;gap:8px}
+.hero h1{color:var(--fam)}
+.hero p{color:var(--fg);max-width:42rem}
+.sec{display:flex;flex-direction:column;gap:16px}
+.sh{display:flex;align-items:center;gap:12px}
+.sh::before{content:"";width:12px;height:30px;border-radius:3px;background:var(--fam);flex:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:16px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:16px}
+.tag{display:inline-block;padding:2px 10px;border-radius:6px;font-weight:700;font-size:.88rem;background:var(--fam-bg);color:var(--fam)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:99px;font-weight:700;font-size:.9rem;background:var(--fam-bg);color:var(--fam)}
+.oxi{background:var(--oxi-bg);color:var(--oxi)}.hid{background:var(--hid-bg);color:var(--hid)}
+.hox{background:var(--hox-bg);color:var(--hox)}.aci{background:var(--aci-bg);color:var(--aci)}
+.sal{background:var(--sal-bg);color:var(--sal)}
+.nom{display:inline-block;padding:3px 10px;border:1.5px solid var(--fg);border-radius:6px;font-weight:700;font-size:.9rem;background:var(--surface);color:var(--fg)}
+.pend{border-style:dashed;border-color:var(--muted);color:var(--muted);font-weight:600}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:36rem}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+.cell{white-space:nowrap}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.q b.t{font-family:var(--display);font-size:1.1rem}
+.q.warn{border-color:var(--aci)}
+.q.pending{border-style:dashed;border-color:var(--muted)}
+.steps{display:flex;flex-direction:column;gap:10px;counter-reset:s;padding:0;margin:0;list-style:none}
+.steps li{counter-increment:s;padding:2px 0 2px 42px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--fam);color:var(--bg);font-family:var(--display);font-weight:800;display:grid;place-items:center;font-size:.95rem}
+.ex{background:var(--fam-bg);border-left:5px solid var(--fam);border-radius:8px;padding:12px 14px;color:var(--fg)}
+.ex .f{color:var(--fam)}
+.nomblock{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--fam);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.nomblock > header{display:flex;flex-direction:column;gap:6px}
+.dir{display:flex;flex-direction:column;gap:12px;min-width:0}
+.dir h4{color:var(--fam)}
+.struct{font-family:var(--mono);font-weight:700;background:var(--bg);border-radius:8px;padding:10px 14px;overflow-wrap:anywhere}
+.trap{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0}
+.trap dt{font-family:var(--mono);font-weight:700;color:var(--fam)}
+.trap dd{margin:0}
+button{font:inherit;font-weight:700;border:2px solid transparent;border-radius:8px;padding:10px 14px;cursor:pointer}
+button.rv{background:var(--fg);color:var(--bg)}
+.ans{font-weight:600}
+.pager{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:12px}
+.pager a{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);text-decoration:none}
+.pager a span.k{font-size:.72rem}
+.pager a:hover{border-color:var(--fam)}
+
+th{text-transform:none;letter-spacing:.02em;font-size:.84rem}
+.sv{width:100%;height:auto;display:block}
+.sv text{fill:var(--fg);font-family:var(--body);font-size:12px}
+.sv text.m{fill:var(--muted)}
+.sv text.b{font-weight:700}
+.sv text.mo{font-family:var(--mono);font-weight:700}
+.sv .ax{stroke:var(--muted);stroke-width:1.3;fill:none}
+.sv .gd{stroke:var(--line);stroke-width:1;fill:none}
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.fig .cap{color:var(--muted);font-size:.92rem}
+.tl{display:flex;gap:12px;overflow-x:auto;padding:6px 2px 16px;scroll-snap-type:x proximity}
+.tlc{flex:0 0 17rem;scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--fam);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.tlc.out{border-left-style:dashed;border-right-style:dashed;border-bottom-style:dashed}
+.tlc .yr{font-family:var(--display);font-weight:800;font-size:1.5rem;color:var(--fam);line-height:1}
+.tlc .who{font-weight:700}
+.tlc svg{width:100%;height:auto;background:var(--fam-bg);border-radius:8px;color:var(--fam)}
+.tlc svg text{fill:var(--fam);font-family:var(--body);font-size:10px;font-weight:700}
+.tlc .mini{font-size:.93rem;color:var(--fg)}
+.tlc ul{margin:0;padding-left:1.1rem;font-size:.93rem}
+.gap{flex:0 0 3.2rem;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700;font-size:.85rem;writing-mode:vertical-rl;text-orientation:mixed;border-inline:2px dotted var(--line)}
+.noex{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--bg);border:1px dashed var(--muted);color:var(--muted);width:fit-content}
+.pt{display:grid;grid-template-columns:1.5rem repeat(18,minmax(2.7rem,1fr));gap:3px;min-width:56rem}
+.pt .gh,.pt .ph0{font-size:.72rem;font-weight:700;color:var(--muted);text-align:center;align-self:center}
+.pt .e{aspect-ratio:1/1.08;border-radius:5px;padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.55rem;line-height:1.05;background:color-mix(in srgb,var(--c,var(--muted)) 24%,var(--surface));border:1px solid color-mix(in srgb,var(--c,var(--muted)) 55%,var(--surface));min-width:0;overflow:hidden}
+.pt .e b{font-family:var(--mono);font-size:.98rem;line-height:1.1}
+.pt .e i{font-style:normal;color:var(--muted);font-size:.58rem}
+.pt .e small{font-size:.5rem;color:var(--muted);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pt .e.ph{background:transparent;border-style:dashed;color:var(--muted);font-size:.6rem;text-align:center}
+.pt[data-v=bloque] .e.s{--c:var(--oxi)}.pt[data-v=bloque] .e.p{--c:var(--hid)}.pt[data-v=bloque] .e.d{--c:var(--hox)}.pt[data-v=bloque] .e.f{--c:var(--aci)}
+.pt[data-v=tipo] .e.t-alc{--c:#e0524a}.pt[data-v=tipo] .e.t-ake{--c:#e58a2b}.pt[data-v=tipo] .e.t-tr{--c:#d8b020}.pt[data-v=tipo] .e.t-pt{--c:#6aa84f}.pt[data-v=tipo] .e.t-la{--c:#c0599a}.pt[data-v=tipo] .e.t-ac{--c:#9a5fc0}
+.pt[data-v=tipo] .e.t-mo{--c:#2aa198}.pt[data-v=tipo] .e.t-nm{--c:#3b82d6}.pt[data-v=tipo] .e.t-ha{--c:#6c63d9}.pt[data-v=tipo] .e.t-ng{--c:#8a8fa8}
+.pt[data-v=metal] .e.m1{--c:#d8a020}.pt[data-v=metal] .e.m2{--c:#2aa198}.pt[data-v=metal] .e.m3{--c:#3b82d6}
+.pt[data-v=grupo] .e.g1{--c:#e0524a}.pt[data-v=grupo] .e.g2{--c:#e58a2b}.pt[data-v=grupo] .e.g13{--c:#d8b020}.pt[data-v=grupo] .e.g14{--c:#6aa84f}.pt[data-v=grupo] .e.g15{--c:#2aa198}.pt[data-v=grupo] .e.g16{--c:#3b82d6}.pt[data-v=grupo] .e.g17{--c:#6c63d9}.pt[data-v=grupo] .e.g18{--c:#c0599a}.pt[data-v=grupo] .e.gd{--c:var(--muted)}
+.lg{display:flex;flex-wrap:wrap;gap:6px}
+.lg[hidden]{display:none}
+.lg span{display:inline-flex;gap:6px;align-items:center;padding:3px 10px;border-radius:99px;border:1px solid var(--line);background:var(--surface);font-size:.85rem;font-weight:600}
+.lg span::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--c)}
+.ptw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:10px}
+.vb{display:flex;flex-wrap:wrap;gap:8px}
+button.vbtn{background:var(--surface);color:var(--fg);border:1.5px solid var(--line);padding:6px 14px}
+button.vbtn[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+table.heat{min-width:0;width:auto}
+table.heat th,table.heat td{text-align:center;padding:6px 10px}
+table.heat td.hv{font-family:var(--mono);font-weight:700;background:color-mix(in srgb,var(--fam) calc(var(--p,0) * 1%),var(--surface));min-width:4.4rem}
+table.heat td.hv span{display:block;font-family:var(--body);font-size:.78rem;font-weight:600;color:var(--muted)}
+table.heat td.na{color:var(--muted);font-weight:600}
+.bx{display:inline-block;min-width:2.5rem;height:1.7rem;line-height:1.55rem;text-align:center;border:1.6px solid var(--fam);border-radius:4px;font-family:var(--mono);font-weight:700;margin-right:3px;background:var(--surface)}
+.arrowtbl td{vertical-align:middle}
+.up{color:var(--good)}.dn{color:var(--bad)}
+.tr3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:12px}
+.tr3 .card b{font-family:var(--display)}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opts label{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer}
+.opts input{margin-top:.35rem}
+.opts label.sel{border-color:var(--fg)}
+.opts label.right{border-color:var(--good);background:var(--good-bg)}
+.opts label.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.expl{color:var(--fg);font-size:.97rem}
+.tp{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.qcard{display:grid;grid-template-columns:auto 1fr;gap:0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;list-style:none;border-left:6px solid var(--line)}
+.qcard.ok{border-left-color:var(--good)}.qcard.no{border-left-color:var(--bad)}
+#qs{display:flex;flex-direction:column;gap:12px;padding:0;margin:0}
+.qn{font-family:var(--display);font-weight:800;font-size:1.3rem;color:var(--muted);min-width:1.8rem}
+.qb{display:flex;flex-direction:column;gap:10px;min-width:0}
+.qp{font-size:1.08rem;overflow-wrap:anywhere}
+.qp .f{font-size:1.2rem}
+input.ans-in{font-family:var(--mono);font-weight:700;font-size:1.05rem;width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+input.ans-in:read-only{opacity:.9}
+.fbok{background:var(--good-bg);color:var(--good);padding:10px 12px;border-radius:8px}
+.fbno{background:var(--bad-bg);color:var(--bad);padding:10px 12px;border-radius:8px;overflow-wrap:anywhere}
+.fbno .f.good,.f.good{color:var(--good)}
+.fbno .alt{font-size:.92rem;opacity:.9}
+.fbok .chip,.fbno .chip{margin-top:6px}
+.toolbar{display:flex;flex-wrap:wrap;gap:6px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:8px}
+button.sym{background:var(--surface);color:var(--fg);border:1.5px solid var(--line);font-family:var(--mono);padding:6px 12px;font-size:1.05rem}
+button.main{background:var(--fg);color:var(--bg)}
+button.ghost{background:transparent;color:var(--fg);border-color:var(--fg)}
+button:disabled{opacity:.5;cursor:default}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+#result{background:var(--surface);border:2px solid var(--fg);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:14px}
+#result .big{font-size:1.6rem}
+.info{color:var(--muted)}
+.box{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.box.warn{border-left-color:var(--aci)}.box.ok{border-left-color:var(--good)}.box.bad{border-left-color:var(--bad)}
+.box h3{font-size:1.15rem}
+.box .src{font-size:.9rem;color:var(--muted)}
+.box .ask{background:var(--aci-bg);border-radius:8px;padding:8px 12px}
+.box .cp{align-self:flex-start;background:transparent;color:var(--fg);border-color:var(--fg);padding:6px 12px;font-size:.9rem}
+.prob{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--fam);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.prob .en{font-size:1.05rem}
+.prob .sol{display:flex;flex-direction:column;gap:6px;border-top:1px dashed var(--line);padding-top:10px}
+.prob .sol p{padding-left:12px;border-left:3px solid var(--fam-bg)}
+.prob .res{font-family:var(--mono);font-weight:700;color:var(--fam);font-size:1.08rem}
+.law{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:baseline;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.law .f{font-size:1.15rem;color:var(--fam)}
+.law span.k{align-self:center}
+.formula{font-family:var(--mono);font-weight:700;font-size:1.25rem;color:var(--fam);text-align:center;padding:14px;background:var(--fam-bg);border-radius:10px}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.15}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.frac>span:last-child{padding:0 4px}
+.ok-t{color:var(--good)}.bad-t{color:var(--bad)}
+.note{background:var(--guide-bg);border-radius:8px;padding:10px 14px;color:var(--fg);font-size:.95rem}
+.note b{color:var(--guide)}
+.extra{border:1.5px dashed var(--muted);border-radius:10px;padding:14px 18px;display:flex;flex-direction:column;gap:8px}
+.extra .k{color:var(--muted)}
+.pdfs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:14px}
+.pdfs a{display:flex;flex-direction:column;gap:4px;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);text-decoration:none}
+.pdfs a.pend{border-style:dashed;color:var(--muted)}
+.viewer{width:100%;height:80vh;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{background:var(--surface);color:var(--fg);border:1.5px solid var(--line)}
+.tabs button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.badge{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--guide-bg);color:var(--guide);margin-left:6px;vertical-align:middle}
+.badge.j{background:var(--oxi-bg);color:var(--oxi)}.badge.f{background:var(--sal-bg);color:var(--sal)}.badge.g{background:var(--hid-bg);color:var(--hid)}.badge.x{background:var(--aci-bg);color:var(--aci)}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:12px}
+.cmp .card{border-top:5px solid var(--fam)}
+.cmp .card.j{border-top-color:var(--oxi)}.cmp .card.g{border-top-color:var(--hid)}
+table.cmpt td:first-child{font-weight:700;white-space:nowrap}
+</style></head><body class=""><a href="../../index.html" style="display:block;padding:8px 16px;background:#1b2033;color:#fff;font:600 15px/1.3 system-ui,'Segoe UI',sans-serif;text-decoration:none;position:relative;z-index:60">← Índice principal</a><div class="wrap"><nav class="top"><a href="index.html#examenes">← Índice</a><div class="r"><a href="examen-20.html">← Examen 20</a> <a href="examen-22.html">Examen 22 →</a></div></nav><header><span class="k">Examen global · formulación, naturaleza de la materia y aspectos cuantitativos</span><h1>Examen global 21</h1><p class="lead">El examen tiene dos partes. <b>Parte 1 · Formulación</b>: 20 casos (nombrar o formular). Es eliminatoria: con <b>17 aciertos o menos el examen está suspenso</b>, sea cual sea el resto. <b>Parte 2</b>: cinco ejercicios de <b>2 puntos</b>, del nivel de un examen de verdad, que mezclan los tres temas; los compuestos aparecen <b>por su nombre</b> y no se dice qué apartado es ni qué ley toca. En la parte 2 escribe cada resultado numérico <b>con su unidad</b> (3 cifras significativas) y, debajo, el <b>desarrollo completo</b>: nombre y enunciado de cada ley usada, unidades, pasos y justificación. Al corregir: 1 punto por resultados (un número correcto sin unidad o con la unidad mal vale solo el 40 %) y 1 punto por el desarrollo; en los ejercicios solo de teoría, los 2 puntos son del desarrollo. Datos que debes saber: R = 0,082 atm·L/(K·mol); 1 atm = 760 mmHg = 10⁵ Pa; N<sub>A</sub> = 6,023 · 10²³; 0 °C = 273 K; condiciones estándar 10⁵ Pa y 273,15 K.</p></header><div class="toolbar" role="group" aria-label="Símbolos"><button class="sym" type="button" data-c="₂">₂</button><button class="sym" type="button" data-c="₃">₃</button><button class="sym" type="button" data-c="₄">₄</button><button class="sym" type="button" data-c="₅">₅</button><button class="sym" type="button" data-c="₆">₆</button><button class="sym" type="button" data-c="²">²</button><button class="sym" type="button" data-c="³">³</button><button class="sym" type="button" data-c="⁺">⁺</button><button class="sym" type="button" data-c="⁻">⁻</button><button class="sym" type="button" data-c="·">·</button><button class="sym" type="button" data-c="e">e (·10^)</button></div><section id="fsec"><h2 style="margin:26px 0 6px">Parte 1 · Formulación <small style="font-weight:600;opacity:.7">(eliminatoria: hacen falta 18 de 20)</small></h2><p style="margin:0 0 12px">Nombra o formula cada compuesto. En los nombres vale cualquier nomenclatura de su familia. Las palabras compuestas se escriben sin tilde (<i>tetraoxidosulfato</i>); la tilde solo va cuando la palabra está sola (<i>óxido</i>, <i>dióxido</i>).</p><ol id="fqs"></ol></section><h2 style="margin:30px 0 6px">Parte 2 · Ejercicios</h2><ol id="qs"></ol><div class="actions"><button class="main" id="check" type="button">Corregir examen</button><button class="ghost" id="reset" type="button">Borrar y empezar de nuevo</button></div><section id="result" hidden></section><nav class="top"><a href="index.html#examenes">← Índice</a><div class="r"><a href="examen-20.html">← Examen 20</a> <a href="examen-22.html">Examen 22 →</a></div></nav></div><script>
+(function(){
+  document.querySelectorAll('button.rv').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=document.getElementById(b.dataset.t);
+      var open=t.classList.toggle('shown');
+      t.querySelectorAll('.ans').forEach(function(c){c.hidden=!open});
+      b.textContent=open?'Ocultar respuestas':'Mostrar respuestas';
+    });
+  });
+  document.querySelectorAll('button.cp').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=b.dataset.txt||'';
+      if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent='Copiado';setTimeout(function(){b.textContent=b.dataset.l||'Copiar'},1500)})}
+      else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();b.textContent='Copiado';setTimeout(function(){b.textContent=b.dataset.l||'Copiar'},1500)}
+    });
+  });
+  document.querySelectorAll('.tabs').forEach(function(g){
+    g.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click',function(){
+        g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+        var tgt=document.getElementById(g.dataset.t); if(tgt&&b.dataset.src){tgt.src=b.dataset.src}
+        document.querySelectorAll('[data-pane]').forEach(function(p){p.hidden=p.dataset.pane!==b.dataset.v});
+      });
+    });
+  });
+})();
+const QS=[{"t": "real", "tp": "Ejercicio", "p": "En el laboratorio hay una disolución comercial de amoniaco del 25,0 % en masa y densidad 0,91 g/mL. Calcula su molaridad y su molalidad. ¿Qué volumen de esa disolución hay que tomar para preparar 1000 mL de disolución 0,75 M? (masas atómicas: N = 14, H = 1)", "res": [{"k": "txt", "l": "Fórmula del soluto (sin subíndices, p. ej. H2SO4)", "a": ["NH3", "H3N"]}, {"k": "num", "l": "Molaridad de la disolución comercial", "v": 13.4, "u": ["mol/L", "M", "molar", "mol·L-1", "mol/litro"], "tol": 0.03}, {"k": "num", "l": "Molalidad de la disolución comercial", "v": 19.6, "u": ["mol/kg", "molal", "m", "mol·kg-1"], "tol": 0.03}, {"k": "num", "l": "Volumen de disolución comercial", "v": 56.0, "u": ["mL", "mililitro", "mililitros", "cm3", "cc"], "tol": 0.03}], "ideas": [{"d": "Formular: amoniaco = NH₃ y calcular su masa molar (17 g/mol)", "k": [["masa molar"], ["g/mol"], ["nh3"]]}, {"d": "Base de cálculo: 1 L de disolución comercial pesa 910 g y contiene 227,5 g de soluto", "k": [["1 l"], ["1000 ml"], ["base de calculo"], ["100 g"]]}, {"d": "Molaridad = moles de soluto / litros de disolución", "k": [["litro", "disolucion"], ["mol/l"]]}, {"d": "Molalidad = moles de soluto / kg de disolvente (masa de disolución − masa de soluto)", "k": [["disolvente"], ["mol/kg"]]}, {"d": "Al diluir, los moles de soluto no cambian: M₁·V₁ = M₂·V₂", "k": [["m1"], ["no cambian"], ["mismos moles"], ["v1"]]}, {"d": "Resultados con sus unidades y 3 cifras significativas, recogidos al final", "k": [["unidad"], ["cifras"]]}], "sol": "<p>Amoniaco = <b>NH₃</b>, M = 17 g/mol. En 1 L: 910 g de disolución y 227,5 g de soluto → <b>13,4 mol/L</b>.</p><p>En 100 g: 25,0 g de soluto (1,47 mol) en 75,0 g de agua → <b>19,6 mol/kg</b>.</p><p>Moles necesarios = 0,75 · 1,000 = 0,750 mol → V = 0,750/13,4 = 0,0560 L = <b>56,0 mL</b>.</p>"}, {"t": "real", "tp": "Ejercicio", "p": "<b>a)</b> Explica qué significa que un electrón <b>cambie de órbita</b> según Bohr, con la fórmula <b>ΔE = h·ν</b> y el significado de cada letra.<br><b>b)</b> ¿En qué se basó Rutherford? Explica la <b>radiactividad</b>: qué mineral, qué científicos y qué tipos de radiación hay.", "res": [], "ideas": [{"d": "gana o pierde energía", "k": [["energía"]]}, {"d": "ΔE = h·ν", "k": [["δe = h·ν"]]}, {"d": "1/T", "k": [["1/t"]]}, {"d": "radiactividad", "k": [["radiactividad"]]}, {"d": "pechblenda", "k": [["pechblenda"]]}, {"d": "Becquerel", "k": [["becquerel"]]}, {"d": "Curie", "k": [["curie"]]}, {"d": "uranio", "k": [["uranio"]]}], "sol": "<p><b>a)</b> Cuando un electrón cambia de órbita es porque <b>gana o pierde energía</b>. Esa energía es <b>ΔE = h·ν</b>: <b>ΔE</b> es la diferencia de energía entre las capas de electrones, <b>h</b> la constante de Planck y <b>ν</b> la frecuencia, que es <b>1/T</b>.</p><p><b>b)</b> Rutherford partió del conocimiento de la <b>radiactividad</b>. Un mineral, la <b>pechblenda</b>, llevó a <b>Becquerel</b> y a los <b>Curie</b> a descubrir el <b>uranio</b>. La radiación puede ser de tres tipos: <b>alfa (α), beta (β) y gamma (γ)</b>.</p>"}, {"t": "real", "tp": "Ejercicio", "p": "Se consideran los elementos magnesio (Z = 12), azufre (Z = 16) y rubidio (Z = 37). Escribe la configuración electrónica del rubidio, sitúa el azufre en la tabla periódica, ordena los tres de menor a mayor electronegatividad y escribe la fórmula del compuesto que forman el magnesio y el azufre, indicando el tipo de enlace. Justifica todas las respuestas.", "res": [{"k": "txt", "l": "Configuración electrónica del rubidio", "a": ["1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s1", "1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 5s1", "[Kr] 5s1"]}, {"k": "txt", "l": "Grupo y periodo del azufre (escribe «grupo, periodo»)", "a": ["16, 3", "16 y 3", "grupo 16 periodo 3", "16-3", "16/3", "grupo 16, periodo 3", "grupo 16 y periodo 3"]}, {"k": "txt", "l": "Orden creciente de EN (símbolos, p. ej. Na &lt; Mg &lt; Cl)", "a": ["Rb<Mg<S", "S>Mg>Rb", "Rb, Mg, S", "Rb Mg S", "Rb-Mg-S"]}, {"k": "txt", "l": "Fórmula del compuesto (sin subíndices)", "a": ["MgS"]}, {"k": "txt", "l": "Tipo de enlace", "a": ["iónico", "enlace iónico", "ionico"]}], "ideas": [{"d": "Configuración aplicando mínima energía (menor n + l), Pauli y Hund", "k": [["minima energia"], ["n+l"], ["pauli"], ["hund"], ["madelung"]]}, {"d": "Grupo por el electrón diferenciador y periodo por el mayor valor de n", "k": [["diferenciador"], ["periodo", "nivel"], ["periodo", "n ="]]}, {"d": "La electronegatividad aumenta hacia arriba y hacia la derecha de la tabla", "k": [["arriba", "derecha"]]}, {"d": "Justificación con la ley de Coulomb y el apantallamiento (carga del núcleo y distancia)", "k": [["coulomb"], ["apantalla"]]}, {"d": "Valencias iónicas: el magnesio cede 2 e⁻ y el azufre capta 2 e⁻ para quedar en s²p⁶ (octeto)", "k": [["octeto"], ["s2p6"], ["cede", "capta"], ["gas noble"]]}, {"d": "Enlace iónico: electronegatividades muy distintas (metal con no metal)", "k": [["electronegatividad", "distint"], ["metal", "no metal"]]}], "sol": "<p>Rubidio: <span class=\"f\">1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>6</sup> 4s<sup>2</sup> 3d<sup>10</sup> 4p<sup>6</sup> 5s<sup>1</sup></span> (mínima energía, Pauli y Hund). El azufre tiene el electrón diferenciador en 3p → <b>grupo 16, periodo 3</b>.</p><p>La electronegatividad aumenta hacia arriba y hacia la derecha (menos distancia al núcleo y menos apantallamiento: ley de Coulomb): <b>Rb &lt; Mg &lt; S</b>.</p><p>El magnesio cede 2 e⁻ y el azufre capta 2 e⁻ para llegar a s²p⁶: <b>MgS</b>, enlace <b>iónico</b> (electronegatividades muy distintas).</p>"}, {"t": "real", "tp": "Ejercicio", "p": "Un recipiente rígido de 10,0 L contiene 22,5 g de monóxido de nitrógeno a 30 °C. Calcula la presión que marca el manómetro, en mmHg, y el número de moléculas que hay dentro. Después el recipiente se calienta hasta 95 °C: calcula la nueva presión, en atm (masas atómicas: N = 14, O = 16).", "res": [{"k": "txt", "l": "Fórmula del gas (sin subíndices, p. ej. H2SO4)", "a": ["NO"]}, {"k": "num", "l": "Presión inicial", "v": 1420.0, "u": ["mmHg", "mm Hg", "torr", "mm de Hg"], "tol": 0.03}, {"k": "num", "l": "Número de moléculas", "v": 4.52e+23, "u": ["moléculas", "molecula", "molec", "molec.", ""], "tol": 0.03}, {"k": "num", "l": "Presión final", "v": 2.26, "u": ["atm", "atmosfera", "atmosferas"], "tol": 0.03}], "ideas": [{"d": "Formular: monóxido de nitrógeno = NO y calcular su masa molar (30 g/mol)", "k": [["masa molar"], ["g/mol"], ["no"]]}, {"d": "Ecuación de estado PV = nRT con R = 0,082 atm·L/(K·mol)", "k": [["nrt"], ["0,082"], ["0.082"], ["ecuacion de estado"]]}, {"d": "Temperatura en kelvin (K = °C + 273)", "k": [["kelvin"], ["273"]]}, {"d": "Conversión 1 atm = 760 mmHg", "k": [["760"]]}, {"d": "Nº de moléculas = n · N<sub>A</sub> (6,023 · 10²³)", "k": [["6,023"], ["6.023"], ["avogadro"]]}, {"d": "Volumen constante → ley de Gay-Lussac (isocoro): P₁/T₁ = P₂/T₂", "k": [["lussac"], ["isocor"]]}], "sol": "<p>Monóxido de nitrógeno = <b>NO</b>, M = 30 g/mol → n = 22,5/30 = 0,750 mol.</p><p><b>Ecuación de estado</b>: P = nRT/V = 0,750 · 0,082 · 303 / 10,0 = 1,86 atm = <b>1416 mmHg</b>. Moléculas = n · N<sub>A</sub> = <b>4,52 · 10²³</b>.</p><p>V constante → <b>Gay-Lussac</b>: P₂ = P₁ · T₂/T₁ = 1,86 · 368/303 = <b>2,26 atm</b>.</p>"}, {"t": "real", "tp": "Ejercicio", "p": "El análisis de un compuesto inorgánico da un 86,62 % de plomo y el resto de oxígeno. Determina su fórmula, nómbralo y calcula qué masa del compuesto contiene 2,5 g de plomo (masas atómicas: Pb = 207,2, O = 16).", "res": [{"k": "txt", "l": "Fórmula (sin subíndices)", "a": ["PbO2"]}, {"k": "txt", "l": "Nombre (vale cualquier nomenclatura)", "a": ["óxido de plomo(IV)", "dióxido de plomo", "óxido de plomo(4+)", "óxido plúmbico"]}, {"k": "num", "l": "Masa de compuesto con 2,5 g de plomo", "v": 2.89, "u": ["g", "gramo", "gramos"], "tol": 0.03}], "ideas": [{"d": "En 100 g: gramos de cada elemento → moles de átomos dividiendo entre la masa atómica", "k": [["100 g"], ["masa atomica"], ["at-g"]]}, {"d": "Dividir entre el menor y pasar a números enteros", "k": [["menor"], ["enteros"]]}, {"d": "Reconocer la familia del compuesto para escribir la fórmula en su orden y nombrarlo", "k": [["oxido"], ["sal"], ["acido"], ["hidroxido"], ["familia"]]}, {"d": "Ley de Proust: la proporción en masa de cada elemento es fija", "k": [["proust"], ["proporcion"]]}, {"d": "Factor de conversión: masa molar del compuesto / masa de plomo que contiene", "k": [["factor"], ["masa molar"]]}, {"d": "Resultados con sus unidades y 3 cifras significativas, recogidos al final", "k": [["unidad"], ["cifras"]]}], "sol": "<p>En 100 g, moles de átomos: Pb 0,418; O 0,836. Dividiendo entre el menor y pasando a números enteros → <b>PbO₂</b>: óxido de plomo(IV).</p><p>M = 239,2 g/mol, con 207,2 g de plomo por mol (Proust: proporción fija) → 2,5 · 239,2/207,2 = <b>2,89 g</b>.</p>"}];
+const FQ=[{"dir": "f", "p": "Escribe la fórmula de <b>hidruro de cesio<\/b>", "a": ["CsH"]}, {"dir": "f", "p": "Escribe la fórmula de <b>óxido de plomo(II)<\/b>", "a": ["PbO"]}, {"dir": "n", "p": "Nombra: <span class=\"f\">Ca(HSO<sub>4<\/sub>)<sub>2<\/sub><\/span>", "a": ["hidrogenosulfato de calcio", "hidrogenotetraoxosulfato(VI) de calcio", "bis(hidrogenosulfato) de calcio"]}, {"dir": "n", "p": "Nombra: <span class=\"f\">H<sub>2<\/sub>S<sub>3<\/sub>O<sub>10<\/sub><\/span>", "a": ["ácido trisulfúrico", "dihidrógeno(decaoxidotrisulfato)", "decaoxotrisulfato(VI) de hidrógeno"]}, {"dir": "f", "p": "Escribe la fórmula de <b>dióxido de nitrógeno<\/b>", "a": ["NO2"]}, {"dir": "n", "p": "Nombra: <span class=\"f\">HIO<sub>2<\/sub><\/span>", "a": ["ácido yodoso", "hidrógeno(dioxidoyodato)", "dioxoyodato(III) de hidrógeno"]}, {"dir": "n", "p": "Nombra: <span class=\"f\">KI<\/span>", "a": ["yoduro de potasio"]}, {"dir": "f", "p": "Escribe la fórmula de <b>tetraoxosilicato(IV) de hidrógeno<\/b>", "a": ["H4SiO4"]}, {"dir": "n", "p": "Nombra: <span class=\"f\">NO<sub>2<\/sub><\/span>", "a": ["dióxido de nitrógeno", "óxido de nitrógeno(IV)", "óxido de nitrógeno(4+)"]}, {"dir": "n", "p": "Nombra: <span class=\"f\">CF<sub>4<\/sub><\/span>", "a": ["tetrafluoruro de carbono", "fluoruro de carbono(IV)", "fluoruro de carbono(4+)"]}, {"dir": "f", "p": "Escribe la fórmula de <b>tris(dihidrogenofosfito) de aluminio<\/b>", "a": ["Al(H2PO3)3"]}, {"dir": "n", "p": "Nombra: <span class=\"f\">CaSO<sub>3<\/sub><\/span>", "a": ["sulfito de calcio", "trioxosulfato(IV) de calcio", "trioxidosulfato(2−) de calcio"]}, {"dir": "n", "p": "Nombra: <span class=\"f\">Cr(IO<sub>3<\/sub>)<sub>3<\/sub><\/span>", "a": ["yodato de cromo(III)", "trioxoyodato(V) de cromo(III)", "tris(yodato) de cromo", "tris[trioxidoyodato(1−)] de cromo"]}, {"dir": "f", "p": "Escribe la fórmula de <b>óxido de cobre(I)<\/b>", "a": ["Cu2O"]}, {"dir": "f", "p": "Escribe la fórmula de <b>óxido de azufre(2+)<\/b>", "a": ["SO"]}, {"dir": "f", "p": "Escribe la fórmula de <b>cloruro de cobalto(3+)<\/b>", "a": ["CoCl3"]}, {"dir": "n", "p": "Nombra: <span class=\"f\">BaCrO<sub>4<\/sub><\/span>", "a": ["cromato de bario", "tetraoxocromato(VI) de bario", "tetraoxidocromato(2−) de bario"]}, {"dir": "n", "p": "Nombra: <span class=\"f\">Sn(HS)<sub>4<\/sub><\/span>", "a": ["hidrogenosulfuro de estaño(IV)", "tetrakis[hidrógeno(sulfuro)] de estaño(IV)", "hidrogenosulfuro(1−) de estaño(4+)"]}, {"dir": "f", "p": "Escribe la fórmula de <b>dióxido de diplata<\/b>", "a": ["Ag2O2"]}, {"dir": "f", "p": "Escribe la fórmula de <b>óxido de mercurio(1+)<\/b>", "a": ["Hg2O"]}];
+function fFix(s){return String(s).normalize('NFC').replace(/[₀-₉]/g,function(c){return String(c.charCodeAt(0)-8320)}).replace(/[−–—‐‑]/g,'-')}
+function fFormula(s){return fFix(s).replace(/[\[{]/g,'(').replace(/[\]}]/g,')').replace(/\s+/g,'')}
+function fName(s){s=fFix(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ').trim();s=s.replace(/\s+([\(\[])/g,'$1').replace(/([\(\[])\s+/g,'$1').replace(/\s+([\)\]])/g,'$1');return s.replace(/(^|[\s(\[])monoxido/g,'$1oxido').replace(/(^|[\s(\[])mono(?=[a-z])/g,'$1')}
+function fRight(q,g){if(!g.trim())return false;const n=q.dir==='f'?fFormula:fName,x=n(g);return q.a.some(function(a){return n(a)===x})}
+const FST=[]; let lastIn=null;
+(function(){
+  const fl=document.getElementById('fqs');
+  FQ.forEach(function(q,i){
+    const li=document.createElement('li'); li.className='qcard'; li.id='fq'+i;
+    li.innerHTML='<div class="qn">'+(i+1)+'</div><div class="qb"><div class="qp">'+q.p+'</div><input type="text" id="fr'+i+'" class="ans-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Formulación '+(i+1)+'" placeholder="'+(q.dir==='f'?'Escribe la fórmula':'Escribe el nombre')+'"><div class="qf" id="ff'+i+'"></div></div>';
+    fl.appendChild(li);
+  });
+  document.addEventListener('focusin',function(e){if(e.target.matches&&e.target.matches('input[type=text],textarea'))lastIn=e.target});
+  document.querySelectorAll('button.sym').forEach(function(b){
+    b.addEventListener('mousedown',function(e){e.preventDefault()});
+    b.addEventListener('click',function(){
+      const inp=lastIn; if(!inp||inp.readOnly)return; let c=b.dataset.c; if(c==='e')c='·10^';
+      const a=inp.selectionStart==null?inp.value.length:inp.selectionStart, z=inp.selectionEnd==null?a:inp.selectionEnd;
+      inp.value=inp.value.slice(0,a)+c+inp.value.slice(z); inp.focus(); inp.setSelectionRange(a+c.length,a+c.length);
+    });
+  });
+})();
+function formCount(){return FST.filter(function(x){return x&&x.ok}).length}
+function paintForm(i){
+  const q=FQ[i], st=FST[i], card=document.getElementById('fq'+i), fb=document.getElementById('ff'+i), g=document.getElementById('fr'+i).value;
+  card.classList.remove('ok','no'); card.classList.add(st.ok?'ok':'no');
+  if(st.auto){fb.innerHTML='<div class="fbok"><b>Correcto.</b></div>';return}
+  const alts=q.a.slice(1,7).map(esc).join(' · ');
+  fb.innerHTML='<div class="'+(st.ok?'fbok':'fbno')+'"><b>'+(st.ok?'Contada como buena.':'Fallo.')+'</b> Tu respuesta: <span class="f">'+(g.trim()?esc(g):'(vacía)')+'</span><br>Respuesta correcta: <span class="f good">'+esc(q.a[0])+'</span>'+(alts?'<br><span class="alt">También válido: '+alts+'</span>':'')+
+    '<br><button type="button" class="ghost fman" data-i="'+i+'" style="margin-top:8px;padding:6px 12px;font-size:.9rem">'+(st.ok?'Quitar: no era correcta':'Contar como buena (fallo al teclear, p. ej. 0 por O)')+'</button></div>';
+}
+function gradeForm(){
+  FQ.forEach(function(q,i){const inp=document.getElementById('fr'+i); inp.readOnly=true; const ok=fRight(q,inp.value); FST[i]={ok:ok,auto:ok}; paintForm(i)});
+}
+document.getElementById('fqs').addEventListener('click',function(e){
+  const b=e.target.closest('button.fman'); if(!b)return; const i=+b.dataset.i; FST[i].ok=!FST[i].ok; paintForm(i); renderResult();
+});
+function resetForm(){FST.length=0; FQ.forEach(function(q,i){const inp=document.getElementById('fr'+i); inp.readOnly=false; inp.value=''; document.getElementById('ff'+i).innerHTML=''; document.getElementById('fq'+i).classList.remove('ok','no')})}
+
+const SUP={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁺':'+','⁻':'-'};
+function nf(s){s=String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[−–—]/g,'-');s=s.replace(/[₀-₉]/g,function(c){return String(c.charCodeAt(0)-8320)});return s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]/g,function(c){return SUP[c]}).replace(/<[^>]+>/g,'')}
+function nz(s){return nf(s).replace(/\s+/g,'').replace(/[\[\]\(\)\{\}]/g,'').replace(/\^/g,'').replace(/,/g,'.')}
+function parseRes(s){
+  s=String(s).trim().replace(/[−–—]/g,'-').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]/g,function(c){return SUP[c]});
+  const m=s.match(/^([-+]?\d+(?:[.,]\d+)?(?:\s*(?:[·x*×]\s*10\s*\^?\s*|e)\s*[-+]?\d+)?)\s*(.*)$/i);
+  if(!m) return null;
+  let numtxt=m[1].replace(/\s+/g,'').replace(/[·x*×]10\^?/i,'e').replace(',', '.'); const v=parseFloat(numtxt);
+  if(isNaN(v)) return null;
+  let u=nf(m[2]).replace(/\s+/g,'').replace(/^de/,'').replace(/\.$/,'');
+  return {v:v,u:u};
+}
+function unitOk(u,list){const L=list.map(function(x){return nf(x).replace(/\s+/g,'')}); if(L.indexOf(u)>=0) return true; if(u===''&&L.indexOf('')>=0) return true; return false;}
+function detect(text,ideas){const t=nf(text), ts=t.replace(/\s+/g,'');return ideas.map(function(id){return id.k.some(function(alt){return alt.every(function(kw){const k=nf(kw);return t.indexOf(k)>=0||ts.indexOf(k.replace(/\s+/g,''))>=0})})});}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(new RegExp(String.fromCharCode(60),'g'),'&lt;')}
+function f2(x){return (Math.round(x*100)/100).toString().replace('.',',')}
+const ST={}; let corrected=false;
+const list=document.getElementById('qs');
+QS.forEach(function(q,i){
+  const n=i+1, li=document.createElement('li'); li.className='qcard'; li.id='q'+n;
+  let h='<div class="qn">'+n+'</div><div class="qb"><span class="tp">Ejercicio '+n+' · 2 puntos</span><div class="qp">'+q.p+'</div>';
+  q.res.forEach(function(r,k){
+    h+='<label class="k" for="r'+n+'_'+k+'" style="text-transform:none;letter-spacing:0;font-size:.95rem;margin-top:6px">'+r.l+(r.k==='num'&&r.u.indexOf('')<0?' (escribe el número con su unidad)':'')+':</label>';
+    h+='<input type="text" id="r'+n+'_'+k+'" class="ans-in" style="max-width:22rem" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+(r.k==='num'&&r.u.indexOf('')<0?'p. ej. 3,45 g':'')+'">';
+  });
+  h+='<label class="k" for="x'+n+'" style="text-transform:none;letter-spacing:0;font-size:.95rem;margin-top:8px">'+(q.res.length?'Desarrollo: leyes que usas (nombre y enunciado), unidades, pasos y justificación (1 punto):':'Respuesta razonada (2 puntos):')+'</label><textarea id="x'+n+'" class="ans-x" rows="7" style="width:100%;font:inherit;padding:10px;border-radius:8px;border:1.5px solid var(--line,#999);background:var(--surface,#fff);color:inherit" spellcheck="true"></textarea>';
+  h+='<div class="qf" id="f'+n+'"></div></div>';
+  li.innerHTML=h; list.appendChild(li);
+});
+function scoreEx(i){
+  const q=QS[i], s=ST[i]; if(!s) return 0; if(!q.res.length) return 2*(s.ideas.length?s.ideas.filter(Boolean).length/s.ideas.length:0);
+  let r=0; const share=1/q.res.length;
+  s.res.forEach(function(x){ if(x.val&&x.unit) r+=share; else if(x.val) r+=0.4*share; });
+  const ideasFrac=s.ideas.length?s.ideas.filter(Boolean).length/s.ideas.length:0;
+  return r+ideasFrac;
+}
+function total(){let t=0; QS.forEach(function(q,i){t+=scoreEx(i)}); return t;}
+function nota(){return total();}
+function renderResult(){
+  const res=document.getElementById('result'); const t=total(), nt=nota();
+  const fc=formCount(), fp=fc>=18;
+  let h='<h2>Resultado</h2>'+(fp?'<p class="big"><b>'+f2(nt)+'</b> de 10</p>':'<p class="big" style="color:var(--bad)"><b>Suspenso</b></p><p>Con 17 aciertos o menos en formulación el examen está suspenso, sea cual sea la nota de los ejercicios (en la parte 2 llevas '+f2(nt)+' de 10).</p>');
+  h+='<p><b>Parte 1 · Formulación:</b> '+fc+' de 20 → '+(fp?'superada':'no superada (hacen falta 18)')+'. Si un fallo fue solo al teclear, usa el botón «Contar como buena» de esa pregunta.</p><h3>Parte 2 · Ejercicios</h3>';
+  h+='<div class="tw"><table style="min-width:0"><tr><th>Ejercicio</th><th>Resultados</th><th>Desarrollo</th><th>Puntos</th></tr>';
+  QS.forEach(function(q,i){const s=ST[i]; if(!s) return; const rr=s.res.map(function(x){return x.val?(x.unit?'✓':'✓ sin unidad'):'✗'}).join(' · ')||'—'; h+='<tr><td>'+(i+1)+'</td><td>'+rr+'</td><td>'+s.ideas.filter(Boolean).length+' de '+s.ideas.length+' ideas</td><td><b>'+f2(scoreEx(i))+'</b>'+'</td></tr>'});
+  h+='</table></div><p>Criterio: en cada ejercicio, 1 punto por los resultados (un resultado correcto <b>sin unidad o con unidad equivocada</b> solo vale el 40 %) y 1 punto por el desarrollo (ideas clave). En los ejercicios de teoría, los 2 puntos son del desarrollo.</p>';
+  res.innerHTML=h; res.hidden=false;
+}
+document.getElementById('check').addEventListener('click',function(){
+  if(corrected) return; corrected=true; gradeForm();
+  QS.forEach(function(q,i){
+    const n=i+1, card=document.getElementById('q'+n), fb=document.getElementById('f'+n);
+    const st={res:[],ideas:[]};
+    let h='';
+    q.res.forEach(function(r,k){
+      const inp=document.getElementById('r'+n+'_'+k); inp.readOnly=true; const g=inp.value.trim(); let val=false, unit=false, correct='';
+      if(r.k==='num'){const p=parseRes(g); if(p){const tol=Math.max(Math.abs(r.v)*(r.tol||0.03),1e-9); val=Math.abs(p.v-r.v)<=tol; unit=val&&unitOk(p.u,r.u);} correct=String(r.v).replace('.',',')+(r.u[0]?' '+r.u[0]:'');}
+      else{val=r.a.some(function(a){return nz(a)===nz(g)}); unit=val; correct=r.a[0];}
+      st.res.push({val:val,unit:unit});
+      h+='<p><b>'+r.l+':</b> tu respuesta <span class="f">'+(g?esc(g):'(vacía)')+'</span> → '+(val?(unit?'<span class="good">correcto</span>':'<span style="color:var(--bad)">número correcto pero la unidad falta o está mal (40 %)</span>'):'<span style="color:var(--bad)">incorrecto</span>')+'. Correcto: <span class="f good">'+esc(correct)+'</span>'+((r.k==='txt'&&!val)?' <label style="font-weight:600;white-space:nowrap"><input type="checkbox" class="eqv" data-r="'+k+'"> mi respuesta es equivalente</label>':'')+'</p>';
+    });
+    const xa=document.getElementById('x'+n); xa.readOnly=true; st.ideas=detect(xa.value,q.ideas); ST[i]=st;
+    h+='<div class="expl"><b>Resolución.</b>'+q.sol+'</div>';
+    h+='<p style="margin:10px 0 4px"><b>Ideas que debe tener el desarrollo</b> (marcadas las detectadas; ajústalas con honestidad):</p>';
+    h+=q.ideas.map(function(id,k){return '<label style="display:block;margin:4px 0"><input type="checkbox" data-k="'+k+'"'+(st.ideas[k]?' checked':'')+'> '+id.d+'</label>'}).join('');
+    h+='<p class="sc" id="sc'+i+'"></p>';
+    fb.innerHTML='<div class="fbok" style="border-color:var(--line,#999)">'+h+'</div>';
+    const upd=function(){document.getElementById('sc'+i).innerHTML='Puntos del ejercicio: <b>'+f2(scoreEx(i))+'</b> de 2.'; card.classList.remove('ok','no'); card.classList.add(scoreEx(i)>=1.99?'ok':'no'); renderResult();};
+    fb.querySelectorAll('input[data-k]').forEach(function(c){c.addEventListener('change',function(){st.ideas[+c.dataset.k]=c.checked; upd();})});
+    fb.querySelectorAll('input.eqv').forEach(function(c){c.addEventListener('change',function(){const r=st.res[+c.dataset.r]; r.val=c.checked; r.unit=c.checked; upd();})});
+    upd();
+  });
+  renderResult(); document.getElementById('check').disabled=true; document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'});
+});
+document.getElementById('reset').addEventListener('click',function(){
+  corrected=false; resetForm();
+  QS.forEach(function(q,i){const n=i+1; q.res.forEach(function(r,k){const inp=document.getElementById('r'+n+'_'+k); inp.readOnly=false; inp.value='';}); const xa=document.getElementById('x'+n); xa.readOnly=false; xa.value=''; document.getElementById('f'+n).innerHTML=''; document.getElementById('q'+n).classList.remove('ok','no');});
+  document.getElementById('result').hidden=true; document.getElementById('check').disabled=false; window.scrollTo({top:0,behavior:'smooth'});
+});
+</script></body></html>
