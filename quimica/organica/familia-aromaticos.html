@@ -1,0 +1,231 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Aromáticos (derivados del benceno)</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap"><style>
+:root{
+  --bg:#f6f7fb; --surface:#ffffff; --fg:#1d2233; --muted:#5b6379; --line:#dde1ec;
+  --oxi:#1f5fbf; --oxi-bg:#e4edfb;
+  --hid:#17805a; --hid-bg:#dff3ea;
+  --hox:#c0284f; --hox-bg:#fbe3ea;
+  --aci:#c2570c; --aci-bg:#fdebd9;
+  --sal:#8a3fb0; --sal-bg:#f1e5f8;
+  --guide:#3a4160; --guide-bg:#e8eaf3;
+  --bad:#b3261e; --bad-bg:#fbe4e2; --good:#17805a; --good-bg:#dff3ea;
+
+  --display:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --body:"Source Sans 3","Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --fam:var(--guide); --fam-bg:var(--guide-bg);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12151f; --surface:#1b2030; --fg:#e9ecf6; --muted:#a2a9bf; --line:#2f3650;
+  --oxi:#7fb0ff; --oxi-bg:#1b2b4a;
+  --hid:#5fd0a2; --hid-bg:#173a2e;
+  --hox:#ff8fa8; --hox-bg:#4a1f2d;
+  --aci:#ffa45c; --aci-bg:#4a2b12;
+  --sal:#d29bf0; --sal-bg:#3a2248;
+  --guide:#b9c0e0; --guide-bg:#262c45;
+  --bad:#ff8d85; --bad-bg:#4a1f1c; --good:#5fd0a2; --good-bg:#173a2e;
+ color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151f; --surface:#1b2030; --fg:#e9ecf6; --muted:#a2a9bf; --line:#2f3650;
+  --oxi:#7fb0ff; --oxi-bg:#1b2b4a;
+  --hid:#5fd0a2; --hid-bg:#173a2e;
+  --hox:#ff8fa8; --hox-bg:#4a1f2d;
+  --aci:#ffa45c; --aci-bg:#4a2b12;
+  --sal:#d29bf0; --sal-bg:#3a2248;
+  --guide:#b9c0e0; --guide-bg:#262c45;
+  --bad:#ff8d85; --bad-bg:#4a1f1c; --good:#5fd0a2; --good-bg:#173a2e;
+ color-scheme:dark}
+body.fam-oxi{--fam:var(--oxi);--fam-bg:var(--oxi-bg)}
+body.fam-hid{--fam:var(--hid);--fam-bg:var(--hid-bg)}
+body.fam-hox{--fam:var(--hox);--fam-bg:var(--hox-bg)}
+body.fam-aci{--fam:var(--aci);--fam-bg:var(--aci-bg)}
+body.fam-sal{--fam:var(--sal);--fam-bg:var(--sal-bg)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:62rem;margin-inline:auto;padding-inline:16px;padding-block:20px 56px;display:flex;flex-direction:column;gap:40px}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,6vw,3.1rem);font-weight:800}
+h2{font-size:1.55rem;font-weight:800}
+h3{font-size:1.2rem;font-weight:600}
+h4{font-size:1.02rem;font-weight:600}
+p{margin:0}
+a{color:var(--fg);font-weight:700}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.lead{color:var(--muted);max-width:44rem}
+sub{font-size:.75em}
+.f{font-family:var(--mono);font-weight:700}
+.k{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;font-size:.95rem}
+.top .r{display:flex;gap:8px 18px;flex-wrap:wrap}
+.hero{display:flex;gap:20px;align-items:center;background:var(--fam-bg);color:var(--fam);border-radius:14px;padding:22px}
+.hero svg{flex:none;width:76px;height:76px}
+.hero > div{min-width:0;display:flex;flex-direction:column;gap:8px}
+.hero h1{color:var(--fam)}
+.hero p{color:var(--fg);max-width:42rem}
+.sec{display:flex;flex-direction:column;gap:16px}
+.sh{display:flex;align-items:center;gap:12px}
+.sh::before{content:"";width:12px;height:30px;border-radius:3px;background:var(--fam);flex:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:16px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:16px}
+.tag{display:inline-block;padding:2px 10px;border-radius:6px;font-weight:700;font-size:.88rem;background:var(--fam-bg);color:var(--fam)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:99px;font-weight:700;font-size:.9rem;background:var(--fam-bg);color:var(--fam)}
+.oxi{background:var(--oxi-bg);color:var(--oxi)}.hid{background:var(--hid-bg);color:var(--hid)}
+.hox{background:var(--hox-bg);color:var(--hox)}.aci{background:var(--aci-bg);color:var(--aci)}
+.sal{background:var(--sal-bg);color:var(--sal)}
+.nom{display:inline-block;padding:3px 10px;border:1.5px solid var(--fg);border-radius:6px;font-weight:700;font-size:.9rem;background:var(--surface);color:var(--fg)}
+.pend{border-style:dashed;border-color:var(--muted);color:var(--muted);font-weight:600}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:36rem}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+.cell{white-space:nowrap}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.q b.t{font-family:var(--display);font-size:1.1rem}
+.q.warn{border-color:var(--aci)}
+.q.pending{border-style:dashed;border-color:var(--muted)}
+.steps{display:flex;flex-direction:column;gap:10px;counter-reset:s;padding:0;margin:0;list-style:none}
+.steps li{counter-increment:s;padding:2px 0 2px 42px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--fam);color:var(--bg);font-family:var(--display);font-weight:800;display:grid;place-items:center;font-size:.95rem}
+.ex{background:var(--fam-bg);border-left:5px solid var(--fam);border-radius:8px;padding:12px 14px;color:var(--fg)}
+.ex .f{color:var(--fam)}
+.nomblock{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--fam);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.nomblock > header{display:flex;flex-direction:column;gap:6px}
+.dir{display:flex;flex-direction:column;gap:12px;min-width:0}
+.dir h4{color:var(--fam)}
+.struct{font-family:var(--mono);font-weight:700;background:var(--bg);border-radius:8px;padding:10px 14px;overflow-wrap:anywhere}
+.trap{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0}
+.trap dt{font-family:var(--mono);font-weight:700;color:var(--fam)}
+.trap dd{margin:0}
+button{font:inherit;font-weight:700;border:2px solid transparent;border-radius:8px;padding:10px 14px;cursor:pointer}
+button.rv{background:var(--fg);color:var(--bg)}
+.ptablist{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.ptab{font:inherit;font-weight:700;padding:8px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.ptab.on{background:var(--fam);border-color:var(--fam);color:#fff}
+.ptab:focus-visible{outline:3px solid var(--fam);outline-offset:2px}
+.plabel{margin:0 0 8px;color:var(--muted)}
+.pnote{margin:0 0 10px;color:var(--muted);font-size:.95rem}
+.ptable td{vertical-align:top}.pcell{min-width:15rem;width:55%}
+.prow{display:flex;flex-wrap:wrap;gap:8px}
+input.pin{flex:1 1 100%;min-width:0;font-family:var(--mono);font-weight:700;font-size:1.02rem;padding:9px 11px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+input.pin:read-only{opacity:.9}
+tr.pok input.pin{border-color:var(--good)}tr.pno input.pin{border-color:var(--bad)}
+button.chk{background:var(--fam);color:#fff;padding:8px 14px}
+button.rvr{background:transparent;color:var(--fam);border-color:var(--fam);padding:8px 12px}
+button.main{background:var(--fg);color:var(--bg)}
+button.ghost{background:transparent;color:var(--fg);border-color:var(--fg)}
+.pfb{margin-top:8px;overflow-wrap:anywhere}
+.pfb .ok{display:block;background:var(--good-bg);color:var(--good);padding:8px 10px;border-radius:8px;font-weight:700}
+.pfb .no{display:block;background:var(--bad-bg);color:var(--bad);padding:8px 10px;border-radius:8px}
+.pfb .sw{display:block;background:var(--fam-bg);color:var(--fg);padding:8px 10px;border-radius:8px}
+.pfb .good{color:var(--good)}
+.pact{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.pres{margin-top:12px;background:var(--surface);border:2px solid var(--fg);border-radius:12px;padding:14px 16px;font-size:1.1rem}
+.ans{font-weight:600}
+.pager{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:12px}
+.pager a{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);text-decoration:none}
+.pager a span.k{font-size:.72rem}
+.pager a:hover{border-color:var(--fam)}
+
+body{margin:0}
+.wrap{max-width:62rem}
+.hero0{display:flex;flex-direction:column;gap:12px;padding-block:8px}
+.hero0 h1{font-size:clamp(2.2rem,7vw,3.6rem)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:14px}
+.fcard{display:flex;gap:14px;align-items:center;padding:16px;border-radius:12px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--fg);min-width:0}
+.fcard:hover{border-color:var(--fam)}
+.fcard .ic{width:68px;height:68px;border-radius:16px;display:grid;place-items:center;flex:none;background:var(--fam-bg);color:var(--fam)}
+.fcard .ic svg{width:44px;height:44px}
+.fcard .tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.fcard .tx b{font-family:var(--display);font-size:1.15rem;line-height:1.15}
+.fcard .tx .s{color:var(--muted);font-size:.93rem;line-height:1.3}
+.fcard .tx .n{font-size:.8rem;font-weight:700;color:var(--fam);letter-spacing:.04em;text-transform:uppercase}
+.fcard.oxi{--fam:var(--oxi);--fam-bg:var(--oxi-bg)}.fcard.hid{--fam:var(--hid);--fam-bg:var(--hid-bg)}
+.fcard.hox{--fam:var(--hox);--fam-bg:var(--hox-bg)}.fcard.aci{--fam:var(--aci);--fam-bg:var(--aci-bg)}
+.fcard.sal{--fam:var(--sal);--fam-bg:var(--sal-bg)}.fcard.gd{--fam:var(--guide);--fam-bg:var(--guide-bg)}
+.exgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.2rem,1fr));gap:10px}
+.exgrid a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;border-radius:12px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--fg);--fam:var(--guide);--fam-bg:var(--guide-bg)}
+.exgrid a:hover{border-color:var(--fg)}
+.exgrid .ic svg{width:34px;height:34px;color:var(--guide)}
+.exgrid b{font-family:var(--display);font-size:1.1rem}
+.exgrid span.s{font-size:.8rem;color:var(--muted)}
+.steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:14px}
+.steps3 .card b{font-family:var(--display);font-size:1.05rem}
+.steps3 .num{font-family:var(--display);font-weight:800;font-size:2rem;color:var(--muted);line-height:1}
+.sh0{display:flex;align-items:center;gap:12px}
+.sh0 .bar{width:12px;height:30px;border-radius:3px;background:var(--fg);flex:none}
+
+.qcard{display:grid;grid-template-columns:auto 1fr;gap:0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;list-style:none;border-left:6px solid var(--line)}
+.qcard.ok{border-left-color:var(--good)}.qcard.no{border-left-color:var(--bad)}
+#qs{display:flex;flex-direction:column;gap:12px;padding:0;margin:0}
+.qn{font-family:var(--display);font-weight:800;font-size:1.3rem;color:var(--muted);min-width:1.8rem}
+.qb{display:flex;flex-direction:column;gap:10px;min-width:0}
+.qp{font-size:1.08rem;overflow-wrap:anywhere}
+.qp .f{font-size:1.2rem}
+input.ans-in{font-family:var(--mono);font-weight:700;font-size:1.05rem;width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+input.ans-in:read-only{opacity:.9}
+.fbok{background:var(--good-bg);color:var(--good);padding:10px 12px;border-radius:8px}
+.fbno{background:var(--bad-bg);color:var(--bad);padding:10px 12px;border-radius:8px;overflow-wrap:anywhere}
+.fbno .f.good,.f.good{color:var(--good)}
+.fbno .alt{font-size:.92rem;opacity:.9}
+.fbok .chip,.fbno .chip{margin-top:6px}
+.toolbar{display:flex;flex-wrap:wrap;gap:6px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:8px}
+button.sym{background:var(--surface);color:var(--fg);border:1.5px solid var(--line);font-family:var(--mono);padding:6px 12px;font-size:1.05rem}
+button:disabled{opacity:.5;cursor:default}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+#result{background:var(--surface);border:2px solid var(--fg);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:14px}
+#result .big{font-size:1.6rem}
+.info{color:var(--muted)}
+.mini{padding:4px 12px;font-size:.88rem;margin-top:6px;min-height:0}
+#result[hidden]{display:none}
+svg.mol{max-width:100%;height:auto;overflow:visible;color:var(--fg)}
+svg.mol text{font-family:"JetBrains Mono",ui-monospace,Consolas,"DejaVu Sans Mono",monospace;font-weight:700;font-size:17px;fill:currentColor}
+svg.mol .sb{font-size:11px}
+svg.mol .bd{stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+svg.mol .rh{stroke:var(--fam);stroke-width:3}
+svg.mol .hb{fill:var(--fam-bg);stroke:var(--fam);stroke-width:1}
+svg.mol .hb2{fill:transparent;stroke:var(--fam);stroke-width:1;stroke-dasharray:3 2}
+svg.mol text.th{fill:var(--fam)}
+svg.mol text.nc,svg.mol text.nr{font-size:11px;font-weight:800;fill:#b3261e;font-family:system-ui,sans-serif}
+
+.molbox{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow-x:auto;max-width:100%}
+.qb .molbox{background:var(--bg)}
+.badge{display:inline-block;align-self:flex-start;width:fit-content;padding:2px 10px;border-radius:99px;font-weight:700;font-size:.78rem;letter-spacing:.02em}
+.badge.si{background:var(--good-bg);color:var(--good)}
+.badge.no{border:1.5px dashed var(--muted);color:var(--muted)}
+.fcard .tx .badge{align-self:flex-start;margin-top:4px}
+.fcard.off{opacity:.72;border-style:dashed}
+.why{margin:8px 0 4px;padding-left:20px;color:var(--fg)}
+.why li{margin:2px 0}
+.emsg{font-weight:700}
+.fbno .molbox,.fbok .molbox,.sw .molbox{margin:8px 0}
+.sw{background:var(--fam-bg);padding:10px 12px;border-radius:8px}
+.prow2{display:flex;flex-wrap:wrap;gap:8px}
+.chs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:8px}
+.chopt{display:flex;gap:8px;align-items:center;border:2px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);cursor:pointer}
+.chopt:has(input:checked){border-color:var(--fam)}
+.chopt svg.mol{max-height:150px}
+.chl{font-family:var(--display);font-weight:800}
+.wex{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--fam);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.wex .wpic{background:var(--bg);border-radius:8px;padding:10px;overflow-x:auto}
+.wstep{border-left:4px solid var(--fam);padding:4px 0 4px 12px}
+.wstep b.st{display:block;font-family:var(--display);color:var(--fam)}
+.wbtn{display:flex;gap:8px;flex-wrap:wrap}
+.build{font-family:var(--mono);font-weight:700;background:var(--bg);border-radius:8px;padding:8px 12px;overflow-x:auto;white-space:nowrap}
+.howto{background:var(--guide-bg);border-radius:10px;padding:12px 16px}
+.howto summary{font-weight:700;cursor:pointer}
+.howto code,.f2{font-family:var(--mono);font-weight:700}
+.pcfg{display:flex;flex-direction:column;gap:14px}
+.pcfg fieldset{border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 16px;background:var(--surface)}
+.pcfg legend{font-weight:700;padding:0 6px}
+.pcfg label{display:flex;gap:6px;align-items:center}
+.score{position:sticky;bottom:0;background:var(--bg);padding:10px 0;font-weight:700;border-top:1px solid var(--line)}
+.t2 td,.t2 th{padding:8px 10px}
+.cl{columns:2 20rem;column-gap:24px}
+.cl > *{break-inside:avoid;margin-bottom:12px}
+@media (max-width:600px){body{font-size:16px}.wrap{padding-inline:12px}.qcard{padding:12px;gap:0 8px}.qn{min-width:1.2rem;font-size:1.1rem}}
+</style></head><body class="fam-hid"><a href="../../index.html" style="display:block;padding:8px 16px;background:#1b2033;color:#fff;font:600 15px/1.3 system-ui,'Segoe UI',sans-serif;text-decoration:none;position:relative;z-index:60">← Índice principal</a><div class="wrap"><nav class="top"><a href="index.html">← Índice</a><div class="r"><a href="metodo.html">Método</a><a href="radicales.html">Radicales</a><a href="chuleta.html">Chuleta</a><a href="practica.html">Práctica</a></div></nav><header class="hero"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M24 6l16 9v18l-16 9-16-9V15z"/><circle cx="24" cy="24" r="8"/></svg><div><span class="k">Familia · Hidrocarburos y derivados halogenados</span><h1>Aromáticos (derivados del benceno)</h1><span class="badge no">Todavía no dado en clase</span><p>Compuestos con el anillo de <b>benceno</b> (hexágono con un círculo o con tres dobles enlaces alternos). Se nombran como radicales + <b>benceno</b>.</p></div></header><section class="sec"><div class="sh"><h2>Cómo se reconoce</h2></div><div class="two"><div class="card"><span class="k">En la fórmula</span><p>Hay un hexágono con un círculo dentro (o con dobles alternos), o el grupo C<sub>6</sub>H<sub>5</sub>–.</p></div><div class="card"><span class="k">En el nombre</span><p>Acaba en <b>benceno</b>, o es un nombre propio: tolueno, fenol, anilina…; el radical del benceno es <b>fenil</b>.</p></div></div></section><section class="sec"><div class="sh"><h2>Lo mínimo que hay que saber</h2></div><div class="two"><div class="card"><h3>Un sustituyente</h3><p>Sin número: metilbenceno (<b>tolueno</b>), etilbenceno, etenilbenceno.</p></div>
+<div class="card"><h3>Dos sustituyentes</h3><p>Números 1,2 / 1,3 / 1,4, o bien <b>o-</b> (orto), <b>m-</b> (meta), <b>p-</b> (para): 1,4-dimetilbenceno = p-dimetilbenceno. La IUPAC prefiere los números; el libro acepta los dos.</p></div>
+<div class="card"><h3>Tres o más</h3><p>Números más bajos <b>al conjunto</b> (1,2,4 mejor que 1,3,4) y radicales en orden alfabético. El 1 no siempre es para el primero alfabético: solo si hay empate.</p></div>
+<div class="card"><h3>Radical fenil</h3><p>C<sub>6</sub>H<sub>5</sub>– es <b>fenil</b>. Si la cadena tiene un grupo funcional, el benceno puede quedar como radical: 3-fenilpropanal.</p></div></div></section><section class="sec"><div class="sh"><h2>Los pasos</h2></div><section class="nomblock"><div class="two"><div class="dir"><h4>De fórmula a nombre</h4><ol class="steps"><li>Identifica los radicales que cuelgan del hexágono.</li><li>Numera el anillo para que el conjunto de localizadores sea el más bajo; si hay empate, el 1 para el primero por orden alfabético.</li><li>Radicales en orden alfabético + benceno. Con dos sustituyentes también puedes usar o-, m-, p-.</li></ol></div><div class="dir"><h4>De nombre a fórmula</h4><ol class="steps"><li>Dibuja el hexágono con el círculo.</li><li>Elige un vértice como 1 y numera en un sentido.</li><li>Coloca los radicales en sus números (orto = vértices vecinos; meta = uno en medio; para = enfrente).</li></ol></div></div></section></section><section class="sec"><div class="sh"><h2>Ejemplos resueltos paso a paso</h2></div><p class="lead">Intenta hacerlo tú primero; después destapa los pasos de uno en uno con «Siguiente paso».</p><div class="two"><div class="wex"><span class="k">Ejemplo 1 · nombra</span><div class="wpic"></div><div class="wstep" hidden><b class="st">Cadena principal</b>La estructura principal es el anillo de benceno. Un ciclo manda sobre las cadenas (aunque la cadena tenga más carbonos): las cadenas quedan como radicales.</div><div class="wstep" hidden><b class="st">Numeración</b>En el anillo se empieza a contar por un carbono y en el sentido que dan los localizadores más bajos a los sustituyentes (en conjunto): 1,3 y no 1,5.</div><div class="wstep" hidden><b class="st">Radicales y sustituyentes</b>En el C1: <b>etil</b><br>En el C3: <b>metil</b></div><div class="wstep" hidden><b class="st">Orden alfabético</b>Orden alfabético: etil (e) → metil (m).</div><div class="wstep" hidden><b class="st">Nombre</b><b>1-etil-3-metilbenceno</b><br><span class="info">También vale: m-etilmetilbenceno · meta-etilmetilbenceno · 3-etiltolueno · 3-etil-1-metilbenceno</span></div><div class="wbtn"><button type="button" class="chk next">Siguiente paso</button><button type="button" class="rvr all">Ver todo</button></div><script type="application/json">{"L":{"w":111.0,"h":123.5,"i":[["p",[[34.0,50.0],[60.0,65.0],[60.0,95.0],[34.0,110.0],[8.0,95.0],[8.0,65.0]],[2,8,6,5,4,3],["a","a","a","a","a","a"],1,[34.0,80.0]],["b",34.0,47.0,34.0,35.0,1],["t",28.9,24.0,"CH2–CH3",[1],5.1],["b",62.6,96.5,73.0,102.5,1],["t",76.0,105.5,"CH3",[7],5.1]]},"steps":[{"hl":[2,8,6,5,4,3]},{"hl":[2,8,6,5,4,3],"num":{"2":1,"8":2,"6":3,"5":4,"4":5,"3":6}},{"hl":[2,8,6,5,4,3],"num":{"2":1,"8":2,"6":3,"5":4,"4":5,"3":6}},{},{"hl":[2,8,6,5,4,3],"num":{"2":1,"8":2,"6":3,"5":4,"4":5,"3":6}}]}</script></div><div class="wex"><span class="k">Ejemplo 2 · nombra</span><div class="wpic"></div><div class="wstep" hidden><b class="st">Cadena principal</b>La estructura principal es el anillo de benceno. Un ciclo manda sobre las cadenas (aunque la cadena tenga más carbonos): las cadenas quedan como radicales.</div><div class="wstep" hidden><b class="st">Numeración</b>En el anillo se empieza a contar por un carbono y en el sentido que dan los localizadores más bajos a los sustituyentes (en conjunto): 1,4 y no 2,5.</div><div class="wstep" hidden><b class="st">Radicales y sustituyentes</b>En el C1: <b>metil</b><br>En el C4: <b>propan-2-il (radical ramificado: se numera desde el C unido a la cadena, que es el 1)</b><br>El radical ramificado (con borde discontinuo) se numera desde el carbono que se une a la cadena: <b>propan-2-il</b>.</div><div class="wstep" hidden><b class="st">Orden alfabético</b>Orden alfabético: metil (m) → (propan-2-il) (p).</div><div class="wstep" hidden><b class="st">Nombre</b><b>1-metil-4-(propan-2-il)benceno</b><br><span class="info">También vale: p-metil(propan-2-il)benceno · para-metil(propan-2-il)benceno · 1-metil-4-(1-metiletil)benceno · p-metil(1-metiletil)benceno</span></div><div class="wbtn"><button type="button" class="chk next">Siguiente paso</button><button type="button" class="rvr all">Ver todo</button></div><script type="application/json">{"L":{"w":199.0,"h":130.3,"i":[["p",[[153.5,42.2],[168.5,68.2],[153.5,94.1],[123.5,94.1],[108.5,68.2],[123.5,42.2]],[1,2,3,4,8,9],["a","a","a","a","a","a"],1,[138.5,68.2]],["b",155.0,39.6,161.0,29.2,1],["t",164.0,24.0,"CH3",[0],5.1],["b",122.0,96.7,116.0,107.1,1],["t",8.0,112.3,"CH3–CH(CH3)",[5],99.9]]},"steps":[{"hl":[1,2,3,4,8,9]},{"hl":[1,2,3,4,8,9],"num":{"1":1,"2":2,"3":3,"4":4,"8":5,"9":6}},{"hl":[1,2,3,4,8,9],"hl2":[5,6,7],"num":{"6":1,"5":2,"7":3}},{},{"hl":[1,2,3,4,8,9],"num":{"1":1,"2":2,"3":3,"4":4,"8":5,"9":6}}]}</script></div><div class="wex"><span class="k">Ejemplo 3 · nombra</span><div class="wpic"></div><div class="wstep" hidden><b class="st">Cadena principal</b>La estructura principal es el anillo de benceno. Un ciclo manda sobre las cadenas (aunque la cadena tenga más carbonos): las cadenas quedan como radicales.</div><div class="wstep" hidden><b class="st">Numeración</b>En el anillo se empieza a contar por un carbono y en el sentido que dan los localizadores más bajos a los sustituyentes (en conjunto): 1,2,4 y no 1,2,5.</div><div class="wstep" hidden><b class="st">Radicales y sustituyentes</b>En el C1: <b>metil</b><br>En el C2: <b>metil</b><br>En el C4: <b>etil</b></div><div class="wstep" hidden><b class="st">Orden alfabético</b>Orden alfabético: etil (e) → metil (m). Los multiplicadores di-, tri-, tetra- no cuentan.</div><div class="wstep" hidden><b class="st">Nombre</b><b>4-etil-1,2-dimetilbenceno</b><br><span class="info">También vale: 4-etil-2-metiltolueno</span></div><div class="wbtn"><button type="button" class="chk next">Siguiente paso</button><button type="button" class="rvr all">Ver todo</button></div><script type="application/json">{"L":{"w":111.0,"h":154.0,"i":[["p",[[34.0,50.0],[60.0,65.0],[60.0,95.0],[34.0,110.0],[8.0,95.0],[8.0,65.0]],[5,7,9,2,3,4],["a","a","a","a","a","a"],1,[34.0,80.0]],["b",34.0,47.0,34.0,35.0,1],["t",28.9,24.0,"CH3",[6],5.1],["b",62.6,63.5,73.0,57.5,1],["t",76.0,54.5,"CH3",[8],5.1],["b",34.0,113.0,34.0,125.0,1],["t",28.9,136.0,"CH2–CH3",[1],5.1]]},"steps":[{"hl":[5,7,9,2,3,4]},{"hl":[5,7,9,2,3,4],"num":{"5":1,"7":2,"9":3,"2":4,"3":5,"4":6}},{"hl":[5,7,9,2,3,4],"num":{"5":1,"7":2,"9":3,"2":4,"3":5,"4":6}},{},{"hl":[5,7,9,2,3,4],"num":{"5":1,"7":2,"9":3,"2":4,"3":5,"4":6}}]}</script></div><div class="wex"><span class="k">Ejemplo 4 · nombra</span><div class="wpic"></div><div class="wstep" hidden><b class="st">Cadena principal</b>La estructura principal es el anillo de benceno. Un ciclo manda sobre las cadenas (aunque la cadena tenga más carbonos): las cadenas quedan como radicales.</div><div class="wstep" hidden><b class="st">Numeración</b>En el anillo se empieza a contar por un carbono y en el sentido que dan los localizadores más bajos a los sustituyentes (en conjunto): 1,2,4 y no 1,2,5.</div><div class="wstep" hidden><b class="st">Radicales y sustituyentes</b>En el C1: <b>metil</b><br>En el C2: <b>etenil</b><br>En el C4: <b>etil</b></div><div class="wstep" hidden><b class="st">Orden alfabético</b>Orden alfabético: etenil (e) → etil (e) → metil (m).</div><div class="wstep" hidden><b class="st">Nombre</b><b>2-etenil-4-etil-1-metilbenceno</b><br><span class="info">También vale: 4-etil-1-metil-2-vinilbenceno · 4-etil-1-metil-2-(vinil)benceno · 2-etenil-4-etiltolueno · 4-etil-2-viniltolueno</span></div><div class="wbtn"><button type="button" class="chk next">Siguiente paso</button><button type="button" class="rvr all">Ver todo</button></div><script type="application/json">{"L":{"w":211.3,"h":130.3,"i":[["p",[[112.7,42.2],[127.7,68.2],[112.7,94.1],[82.7,94.1],[67.7,68.2],[82.7,42.2]],[9,2,3,4,7,8],["a","a","a","a","a","a"],1,[97.7,68.2]],["b",114.2,39.6,120.2,29.2,1],["t",123.2,24.0,"CH3",[10],5.1],["b",130.7,68.2,142.7,68.2,1],["t",145.7,68.2,"CH=CH2",[1],5.1],["b",81.2,96.7,75.2,107.1,1],["t",8.0,112.3,"CH3–CH2",[5],59.1]]},"steps":[{"hl":[9,2,3,4,7,8]},{"hl":[9,2,3,4,7,8],"num":{"9":1,"2":2,"3":3,"4":4,"7":5,"8":6}},{"hl":[9,2,3,4,7,8],"num":{"9":1,"2":2,"3":3,"4":4,"7":5,"8":6}},{},{"hl":[9,2,3,4,7,8],"num":{"9":1,"2":2,"3":3,"4":4,"7":5,"8":6}}]}</script></div><div class="wex"><span class="k">Ejemplo 5 · nombra</span><div class="wpic"></div><div class="wstep" hidden><b class="st">Cadena principal</b>La estructura principal es el anillo de benceno. Un ciclo manda sobre las cadenas (aunque la cadena tenga más carbonos): las cadenas quedan como radicales.</div><div class="wstep" hidden><b class="st">Numeración</b>En el anillo se empieza a contar por un carbono y en el sentido que dan los localizadores más bajos a los sustituyentes (en conjunto): 1,3,5 y no 2,4,6.</div><div class="wstep" hidden><b class="st">Radicales y sustituyentes</b>En el C1: <b>etil</b><br>En el C3: <b>metil</b><br>En el C5: <b>propil</b></div><div class="wstep" hidden><b class="st">Orden alfabético</b>Orden alfabético: etil (e) → metil (m) → propil (p).</div><div class="wstep" hidden><b class="st">Nombre</b><b>1-etil-3-metil-5-propilbenceno</b><br><span class="info">También vale: 3-etil-5-propiltolueno · 3-etil-1-metil-5-propilbenceno</span></div><div class="wbtn"><button type="button" class="chk next">Siguiente paso</button><button type="button" class="rvr all">Ver todo</button></div><script type="application/json">{"L":{"w":228.3,"h":123.5,"i":[["p",[[151.4,50.0],[177.4,65.0],[177.4,95.0],[151.4,110.0],[125.4,95.0],[125.4,65.0]],[8,7,5,4,3,11],["a","a","a","a","a","a"],1,[151.4,80.0]],["b",151.4,47.0,151.4,35.0,1],["t",146.3,24.0,"CH2–CH3",[9],5.1],["b",179.9,96.5,190.3,102.5,1],["t",193.3,105.5,"CH3",[6],5.1],["b",122.8,96.5,112.4,102.5,1],["t",8.0,105.5,"CH3–CH2–CH2",[2],96.3]]},"steps":[{"hl":[8,7,5,4,3,11]},{"hl":[8,7,5,4,3,11],"num":{"8":1,"7":2,"5":3,"4":4,"3":5,"11":6}},{"hl":[8,7,5,4,3,11],"num":{"8":1,"7":2,"5":3,"4":4,"3":5,"11":6}},{},{"hl":[8,7,5,4,3,11],"num":{"8":1,"7":2,"5":3,"4":4,"3":5,"11":6}}]}</script></div></div></section><section class="sec"><div class="sh"><h2>Errores típicos</h2></div><dl class="trap"><dt>1</dt><dd>Dar el 1 al primero alfabético aunque el conjunto quede peor: primero el conjunto más bajo.</dd><dt>2</dt><dd>Usar o-, m-, p- con tres sustituyentes: solo sirven con dos.</dd><dt>3</dt><dd>Confundir fenil (C<sub>6</sub>H<sub>5</sub>–) con bencil (C<sub>6</sub>H<sub>5</sub>–CH<sub>2</sub>–).</dd></dl></section><section class="sec quizbox"><div class="sh"><h2>Mini práctica: tapa y comprueba</h2></div><p class="lead">Ocho ejercicios. Comprueba cada uno; si fallas, verás la solución con la cadena marcada y por qué.</p><ol id="mq" class="mq" style="display:flex;flex-direction:column;gap:12px;padding:0;margin:0"></ol><p class="score" id="ms"></p></section><section class="sec"><div class="sh"><h2>Exámenes de esta familia</h2></div><div class="exgrid"><a href="examen-aromaticos-1.html"><span class="ic"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><path d="M16 17l3 3 6-7M16 31h16"/></svg></span><b>Examen de aromáticos 1</b><span class="s">10 preguntas</span></a><a href="examen-aromaticos-2.html"><span class="ic"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><path d="M16 17l3 3 6-7M16 31h16"/></svg></span><b>Examen de aromáticos 2</b><span class="s">10 preguntas</span></a></div></section><div class="pager"><a href="familia-ciclicos.html"><span class="k">Anterior</span><b>Hidrocarburos cíclicos</b></a><a href="familia-halogenados.html"><span class="k">Siguiente</span><b>Derivados halogenados</b></a></div><script>var MQ=[{"t":"n","n":"1,2-dimetilbenceno","fl":"Aromático","L":{"w":111.0,"h":118.0,"i":[["p",[[34.0,50.0],[60.0,65.0],[60.0,95.0],[34.0,110.0],[8.0,95.0],[8.0,65.0]],[2,3,4,5,0,1],["a","a","a","a","a","a"],1,[34.0,80.0]],["b",34.0,47.0,34.0,35.0,1],["t",28.9,24.0,"CH3",[6],5.1],["b",62.6,63.5,73.0,57.5,1],["t",76.0,54.5,"CH3",[7],5.1]]},"hl":[2,3,4,5,0,1],"num":{"2":1,"3":2,"4":3,"5":4,"0":5,"1":6},"w":["La estructura principal es el anillo de benceno. Un ciclo manda sobre las cadenas (aunque la cadena tenga más carbonos): las cadenas quedan como radicales.","En el anillo se empieza a contar por un carbono y en el sentido que dan los localizadores más bajos a los sustituyentes (en conjunto): 1,2 y no 1,6.","Radicales y prefijos: 1-metil, 2-metil."],"a":["1,2-dimetilbenceno","o-dimetilbenceno","orto-dimetilbenceno","2-metiltolueno","o-metiltolueno","orto-metiltolueno","o-xileno"]},{"t":"n","n":"1-etenil-2-etinilbenceno","fl":"Aromático","L":{"w":134.8,"h":102.1,"i":[["p",[[53.0,42.2],[68.0,68.2],[53.0,94.1],[23.0,94.1],[8.0,68.2],[23.0,42.2]],[3,2,1,0,5,4],["a","a","a","a","a","a"],1,[38.0,68.2]],["b",54.5,39.6,60.5,29.2,1],["t",63.5,24.0,"CH=CH2",[6],5.1],["b",71.0,68.2,83.0,68.2,1],["t",86.0,68.2,"C≡CH",[8],5.1]]},"hl":[3,2,1,0,5,4],"num":{"3":1,"2":2,"1":3,"0":4,"5":5,"4":6},"w":["La estructura principal es el anillo de benceno. Un ciclo manda sobre las cadenas (aunque la cadena tenga más carbonos): las cadenas quedan como radicales.","En el anillo se empieza a contar por un carbono y en el sentido que dan los localizadores más bajos a los sustituyentes (en conjunto): 1,2 y no 1,6.","Radicales y prefijos: 1-etenil, 2-etinil.","Orden alfabético: etenil (e) → etinil (e)."],"a":["1-etenil-2-etinilbenceno","o-eteniletinilbenceno","orto-eteniletinilbenceno","1-etinil-2-vinilbenceno","1-etinil-2-(vinil)benceno","o-etinilvinilbenceno","orto-etinilvinilbenceno"]},{"t":"n","n":"1-etinil-2-propilbenceno","fl":"Aromático","L":{"w":195.4,"h":102.1,"i":[["p",[[53.0,42.2],[68.0,68.2],[53.0,94.1],[23.0,94.1],[8.0,68.2],[23.0,42.2]],[3,4,5,0,1,2],["a","a","a","a","a","a"],1,[38.0,68.2]],["b",54.5,39.6,60.5,29.2,1],["t",63.5,24.0,"C≡CH",[6],5.1],["b",71.0,68.2,83.0,68.2,1],["t",86.0,68.2,"CH2–CH2–CH3",[8],5.1]]},"hl":[3,4,5,0,1,2],"num":{"3":1,"4":2,"5":3,"0":4,"1":5,"2":6},"w":["La estructura principal es el anillo de benceno. Un ciclo manda sobre las cadenas (aunque la cadena tenga más carbonos): las cadenas quedan como radicales.","En el anillo se empieza a contar por un carbono y en el sentido que dan los localizadores más bajos a los sustituyentes (en conjunto): 1,2 y no 1,6.","Radicales y prefijos: 1-etinil, 2-propil.","Orden alfabético: etinil (e) → propil (p)."],"a":["1-etinil-2-propilbenceno","o-etinilpropilbenceno","orto-etinilpropilbenceno"]},{"t":"c","n":"1,2,3-trietenil-5-etilbenceno","fl":"Aromático","L":{"w":221.7,"h":123.5,"i":[["p",[[114.2,50.0],[140.2,65.0],[140.2,95.0],[114.2,110.0],[88.2,95.0],[88.2,65.0]],[3,4,5,0,1,2],["a","a","a","a","a","a"],1,[114.2,80.0]],["b",114.2,47.0,114.2,35.0,1],["t",109.1,24.0,"CH=CH2",[6],5.1],["b",142.7,63.5,153.1,57.5,1],["t",156.1,54.5,"CH=CH2",[10],5.1],["b",142.7,96.5,153.1,102.5,1],["t",156.1,105.5,"CH=CH2",[12],5.1],["b",85.6,96.5,75.2,102.5,1],["t",8.0,105.5,"CH3–CH2",[8],59.1]]},"hl":[3,4,5,0,1,2],"num":{"3":1,"4":2,"5":3,"0":4,"1":5,"2":6},"w":["La estructura principal es el anillo de benceno. Un ciclo manda sobre las cadenas (aunque la cadena tenga más carbonos): las cadenas quedan como radicales.","En el anillo se empieza a contar por un carbono y en el sentido que dan los localizadores más bajos a los sustituyentes (en conjunto): 1,2,3,5 y no 1,2,4,6.","Radicales y prefijos: 1-etenil, 2-etenil, 3-etenil, 5-etil.","Orden alfabético: etenil (e) → etil (e). Los multiplicadores di-, tri-, tetra- no cuentan."],"ch":[{"w":141.6,"h":154.0,"i":[["p",[[34.0,50.0],[60.0,65.0],[60.0,95.0],[34.0,110.0],[8.0,95.0],[8.0,65.0]],[4,5,0,1,2,3],["a","a","a","a","a","a"],1,[34.0,80.0]],["b",34.0,47.0,34.0,35.0,1],["t",28.9,24.0,"CH=CH2",[10],5.1],["b",62.6,63.5,73.0,57.5,1],["t",76.0,54.5,"CH=CH2",[12],5.1],["b",62.6,96.5,73.0,102.5,1],["t",76.0,105.5,"CH=CH2",[6],5.1],["b",34.0,113.0,34.0,125.0,1],["t",28.9,136.0,"CH2–CH3",[8],5.1]]},{"w":233.8,"h":130.3,"i":[["p",[[135.2,42.2],[150.2,68.2],[135.2,94.1],[105.2,94.1],[90.2,68.2],[105.2,42.2]],[5,4,3,2,1,0],["a","a","a","a","a","a"],1,[120.2,68.2]],["b",136.7,39.6,142.7,29.2,1],["t",145.7,24.0,"CH=CH2",[10],5.1],["b",153.2,68.2,165.2,68.2,1],["t",168.2,68.2,"CH=CH2",[8],5.1],["b",136.7,96.7,142.7,107.1,1],["t",145.7,112.3,"C≡CH",[12],5.1],["b",87.2,68.2,75.2,68.2,1],["t",8.0,68.2,"CH3–CH2",[6],59.1]]},{"w":215.1,"h":123.5,"i":[["p",[[107.6,50.0],[133.6,65.0],[133.6,95.0],[107.6,110.0],[81.6,95.0],[81.6,65.0]],[3,4,5,0,1,2],["a","a","a","a","a","a"],1,[107.6,80.0]],["b",107.6,47.0,107.6,35.0,1],["t",102.5,24.0,"CH=CH2",[6],5.1],["b",136.1,63.5,146.5,57.5,1],["t",149.5,54.5,"CH=CH2",[8],5.1],["b",136.1,96.5,146.5,102.5,1],["t",149.5,105.5,"CH=CH2",[10],5.1],["b",79.0,96.5,68.6,102.5,1],["t",8.0,105.5,"CH2=CH",[12],52.5]]}]},{"t":"c","n":"1-butil-3-etenil-2-etil-4-(prop-2-enil)benceno","fl":"Aromático","L":{"w":175.5,"h":154.0,"i":[["p",[[34.0,50.0],[60.0,65.0],[60.0,95.0],[34.0,110.0],[8.0,95.0],[8.0,65.0]],[1,2,3,4,5,0],["a","a","a","a","a","a"],1,[34.0,80.0]],["b",34.0,47.0,34.0,35.0,1],["t",28.9,24.0,"CH2–CH2–CH2–CH3",[11],5.1],["b",62.6,63.5,73.0,57.5,1],["t",76.0,54.5,"CH2–CH3",[9],5.1],["b",62.6,96.5,73.0,102.5,1],["t",76.0,105.5,"CH=CH2",[15],5.1],["b",34.0,113.0,34.0,125.0,1],["t",28.9,136.0,"CH2–CH=CH2",[6],5.1]]},"hl":[1,2,3,4,5,0],"num":{"1":1,"2":2,"3":3,"4":4,"5":5,"0":6},"w":["La estructura principal es el anillo de benceno. Un ciclo manda sobre las cadenas (aunque la cadena tenga más carbonos): las cadenas quedan como radicales.","En el anillo se empieza a contar por un carbono y en el sentido que dan los localizadores más bajos a los sustituyentes (en conjunto): 1,2,3,4 y no 1,2,3,6.","Radicales y prefijos: 1-butil, 2-etil, 3-etenil, 4-(prop-2-enil).","Orden alfabético: butil (b) → etenil (e) → etil (e) → (prop-2-enil) (p)."],"ch":[{"w":263.2,"h":130.3,"i":[["p",[[106.1,42.2],[121.1,68.2],[106.1,94.1],[76.1,94.1],[61.1,68.2],[76.1,42.2]],[1,2,3,4,5,0],["a","a","a","a","a","a"],1,[91.1,68.2]],["b",107.6,39.6,113.6,29.2,1],["t",116.6,24.0,"CH2–CH2–CH2–CH3",[8],5.1],["b",124.1,68.2,136.1,68.2,1],["t",139.1,68.2,"CH2–CH3",[6],5.1],["b",107.6,96.7,113.6,107.1,1],["t",116.6,112.3,"CH=CH2",[12],5.1],["b",74.6,96.7,68.6,107.1,1],["t",8.0,112.3,"CH2=CH",[14],52.5]]},{"w":333.3,"h":123.5,"i":[["p",[[144.8,50.0],[170.8,65.0],[170.8,95.0],[144.8,110.0],[118.8,95.0],[118.8,65.0]],[0,1,2,3,4,5],["a","a","a","a","a","a"],1,[144.8,80.0]],["b",144.8,47.0,144.8,35.0,1],["t",139.7,24.0,"CH=CH2",[15],5.1],["b",173.3,63.5,183.7,57.5,1],["t",186.7,54.5,"CH2–CH2–CH2–CH3",[11],5.1],["b",173.3,96.5,183.7,102.5,1],["t",186.7,105.5,"CH2–CH3",[9],5.1],["b",116.2,96.5,105.8,102.5,1],["t",8.0,105.5,"CH2=CH–CH2",[6],89.7]]},{"w":300.4,"h":130.3,"i":[["p",[[143.3,42.2],[158.3,68.2],[143.3,94.1],[113.3,94.1],[98.3,68.2],[113.3,42.2]],[1,2,3,4,5,0],["a","a","a","a","a","a"],1,[128.3,68.2]],["b",144.8,39.6,150.8,29.2,1],["t",153.8,24.0,"CH2–CH2–CH2–CH3",[9],5.1],["b",161.3,68.2,173.3,68.2,1],["t",176.3,68.2,"CH2–CH2–CH3",[15],5.1],["b",144.8,96.7,150.8,107.1,1],["t",153.8,112.3,"CH=CH2",[13],5.1],["b",111.8,96.7,105.8,107.1,1],["t",8.0,112.3,"CH2=CH–CH2",[6],89.7]]}]},{"t":"c","n":"2-etil-1-etinil-3-metilbenceno","fl":"Aromático","L":{"w":148.2,"h":123.5,"i":[["p",[[34.0,50.0],[60.0,65.0],[60.0,95.0],[34.0,110.0],[8.0,95.0],[8.0,65.0]],[4,3,2,1,0,5],["a","a","a","a","a","a"],1,[34.0,80.0]],["b",34.0,47.0,34.0,35.0,1],["t",28.9,24.0,"C≡CH",[6],5.1],["b",62.6,63.5,73.0,57.5,1],["t",76.0,54.5,"CH2–CH3",[9],5.1],["b",62.6,96.5,73.0,102.5,1],["t",76.0,105.5,"CH3",[8],5.1]]},"hl":[4,3,2,1,0,5],"num":{"4":1,"3":2,"2":3,"1":4,"0":5,"5":6},"w":["La estructura principal es el anillo de benceno. Un ciclo manda sobre las cadenas (aunque la cadena tenga más carbonos): las cadenas quedan como radicales.","En el anillo se empieza a contar por un carbono y en el sentido que dan los localizadores más bajos a los sustituyentes (en conjunto): 1,2,3 y no 1,2,6.","Radicales y prefijos: 1-etinil, 2-etil, 3-metil.","Orden alfabético: etil (e) → etinil (e) → metil (m)."],"ch":[{"w":158.2,"h":130.3,"i":[["p",[[53.0,42.2],[68.0,68.2],[53.0,94.1],[23.0,94.1],[8.0,68.2],[23.0,42.2]],[4,3,2,1,0,5],["a","a","a","a","a","a"],1,[38.0,68.2]],["b",54.5,39.6,60.5,29.2,1],["t",63.5,24.0,"CH=CH2",[9],5.1],["b",71.0,68.2,83.0,68.2,1],["t",86.0,68.2,"CH2–CH3",[7],5.1],["b",54.5,96.7,60.5,107.1,1],["t",63.5,112.3,"CH3",[6],5.1]]},{"w":180.7,"h":130.3,"i":[["p",[[98.0,42.2],[113.0,68.2],[98.0,94.1],[68.0,94.1],[53.0,68.2],[68.0,42.2]],[0,5,4,3,2,1],["a","a","a","a","a","a"],1,[83.0,68.2]],["b",99.5,39.6,105.5,29.2,1],["t",108.5,24.0,"CH2–CH3",[9],5.1],["b",99.5,96.7,105.5,107.1,1],["t",108.5,112.3,"C≡CH",[6],5.1],["b",50.0,68.2,38.0,68.2,1],["t",8.0,68.2,"CH3",[8],21.9]]},{"w":121.0,"h":130.3,"i":[["p",[[53.0,42.2],[68.0,68.2],[53.0,94.1],[23.0,94.1],[8.0,68.2],[23.0,42.2]],[4,3,2,1,0,5],["a","a","a","a","a","a"],1,[38.0,68.2]],["b",54.5,39.6,60.5,29.2,1],["t",63.5,24.0,"C≡CH",[6],5.1],["b",71.0,68.2,83.0,68.2,1],["t",86.0,68.2,"CH3",[9],5.1],["b",54.5,96.7,60.5,107.1,1],["t",63.5,112.3,"CH3",[8],5.1]]}]},{"t":"n","n":"1-etil-2-etinilbenceno","fl":"Aromático","L":{"w":135.7,"h":102.1,"i":[["p",[[53.0,42.2],[68.0,68.2],[53.0,94.1],[23.0,94.1],[8.0,68.2],[23.0,42.2]],[0,5,4,3,2,1],["a","a","a","a","a","a"],1,[38.0,68.2]],["b",54.5,39.6,60.5,29.2,1],["t",63.5,24.0,"CH2–CH3",[8],5.1],["b",71.0,68.2,83.0,68.2,1],["t",86.0,68.2,"C≡CH",[6],5.1]]},"hl":[0,5,4,3,2,1],"num":{"0":1,"5":2,"4":3,"3":4,"2":5,"1":6},"w":["La estructura principal es el anillo de benceno. Un ciclo manda sobre las cadenas (aunque la cadena tenga más carbonos): las cadenas quedan como radicales.","En el anillo se empieza a contar por un carbono y en el sentido que dan los localizadores más bajos a los sustituyentes (en conjunto): 1,2 y no 1,6.","Radicales y prefijos: 1-etil, 2-etinil.","Orden alfabético: etil (e) → etinil (e)."],"a":["1-etil-2-etinilbenceno","o-etiletinilbenceno","orto-etiletinilbenceno"]},{"t":"c","n":"2,4-dibutil-1-etinilbenceno","fl":"Aromático","L":{"w":222.6,"h":154.0,"i":[["p",[[34.0,50.0],[60.0,65.0],[60.0,95.0],[34.0,110.0],[8.0,95.0],[8.0,65.0]],[0,1,2,3,4,5],["a","a","a","a","a","a"],1,[34.0,80.0]],["b",34.0,47.0,34.0,35.0,1],["t",28.9,24.0,"C≡CH",[14],5.1],["b",62.6,63.5,73.0,57.5,1],["t",76.0,54.5,"CH2–CH2–CH2–CH3",[6],5.1],["b",34.0,113.0,34.0,125.0,1],["t",28.9,136.0,"CH2–CH2–CH2–CH3",[10],5.1]]},"hl":[0,1,2,3,4,5],"num":{"0":1,"1":2,"2":3,"3":4,"4":5,"5":6},"w":["La estructura principal es el anillo de benceno. Un ciclo manda sobre las cadenas (aunque la cadena tenga más carbonos): las cadenas quedan como radicales.","En el anillo se empieza a contar por un carbono y en el sentido que dan los localizadores más bajos a los sustituyentes (en conjunto): 1,2,4 y no 1,2,5.","Radicales y prefijos: 1-etinil, 2-butil, 4-butil.","Orden alfabético: butil (b) → etinil (e). Los multiplicadores di-, tri-, tetra- no cuentan."],"ch":[{"w":268.9,"h":130.3,"i":[["p",[[89.3,42.2],[104.3,68.2],[89.3,94.1],[59.3,94.1],[44.3,68.2],[59.3,42.2]],[3,4,5,0,1,2],["a","a","a","a","a","a"],1,[74.3,68.2]],["b",90.8,39.6,96.8,29.2,1],["t",99.8,24.0,"CH2–CH2–CH2–CH3",[10],5.1],["b",107.3,68.2,119.3,68.2,1],["t",122.3,68.2,"CH2–CH2–CH2–CH3",[6],5.1],["b",57.8,96.7,51.8,107.1,1],["t",8.0,112.3,"CH≡C",[14],35.7]]},{"w":222.6,"h":123.5,"i":[["p",[[34.0,50.0],[60.0,65.0],[60.0,95.0],[34.0,110.0],[8.0,95.0],[8.0,65.0]],[3,2,1,0,5,4],["a","a","a","a","a","a"],1,[34.0,80.0]],["b",34.0,47.0,34.0,35.0,1],["t",28.9,24.0,"CH2–CH2–CH2–CH3",[10],5.1],["b",62.6,63.5,73.0,57.5,1],["t",76.0,54.5,"C≡CH",[14],5.1],["b",62.6,96.5,73.0,102.5,1],["t",76.0,105.5,"CH2–CH2–CH2–CH3",[6],5.1]]},{"w":344.2,"h":130.3,"i":[["p",[[187.1,42.2],[202.1,68.2],[187.1,94.1],[157.1,94.1],[142.1,68.2],[157.1,42.2]],[1,0,5,4,3,2],["a","a","a","a","a","a"],1,[172.1,68.2]],["b",188.6,39.6,194.6,29.2,1],["t",197.6,24.0,"CH2–CH2–CH2–CH3",[6],5.1],["b",205.1,68.2,217.1,68.2,1],["t",220.1,68.2,"C≡CH",[14],5.1],["b",155.6,96.7,149.6,107.1,1],["t",8.0,112.3,"CH3–CH2–CH2–CH2",[10],133.5]]}]}];</script><script>document.addEventListener("DOMContentLoaded",function(){ORG.examples();ORG.quiz(document.getElementById("mq"),MQ,function(ok,d,n){document.getElementById("ms").textContent="Llevas "+ok+" de "+d+" comprobados ("+n+" en total).";});});</script></div><script src="fparse.js"></script><script src="draw.js"></script><script src="org.js"></script></body></html>

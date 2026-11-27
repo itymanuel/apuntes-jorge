@@ -1,0 +1,235 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Examen de eninos 1</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap"><style>
+:root{
+  --bg:#f6f7fb; --surface:#ffffff; --fg:#1d2233; --muted:#5b6379; --line:#dde1ec;
+  --oxi:#1f5fbf; --oxi-bg:#e4edfb;
+  --hid:#17805a; --hid-bg:#dff3ea;
+  --hox:#c0284f; --hox-bg:#fbe3ea;
+  --aci:#c2570c; --aci-bg:#fdebd9;
+  --sal:#8a3fb0; --sal-bg:#f1e5f8;
+  --guide:#3a4160; --guide-bg:#e8eaf3;
+  --bad:#b3261e; --bad-bg:#fbe4e2; --good:#17805a; --good-bg:#dff3ea;
+
+  --display:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --body:"Source Sans 3","Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --fam:var(--guide); --fam-bg:var(--guide-bg);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12151f; --surface:#1b2030; --fg:#e9ecf6; --muted:#a2a9bf; --line:#2f3650;
+  --oxi:#7fb0ff; --oxi-bg:#1b2b4a;
+  --hid:#5fd0a2; --hid-bg:#173a2e;
+  --hox:#ff8fa8; --hox-bg:#4a1f2d;
+  --aci:#ffa45c; --aci-bg:#4a2b12;
+  --sal:#d29bf0; --sal-bg:#3a2248;
+  --guide:#b9c0e0; --guide-bg:#262c45;
+  --bad:#ff8d85; --bad-bg:#4a1f1c; --good:#5fd0a2; --good-bg:#173a2e;
+ color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151f; --surface:#1b2030; --fg:#e9ecf6; --muted:#a2a9bf; --line:#2f3650;
+  --oxi:#7fb0ff; --oxi-bg:#1b2b4a;
+  --hid:#5fd0a2; --hid-bg:#173a2e;
+  --hox:#ff8fa8; --hox-bg:#4a1f2d;
+  --aci:#ffa45c; --aci-bg:#4a2b12;
+  --sal:#d29bf0; --sal-bg:#3a2248;
+  --guide:#b9c0e0; --guide-bg:#262c45;
+  --bad:#ff8d85; --bad-bg:#4a1f1c; --good:#5fd0a2; --good-bg:#173a2e;
+ color-scheme:dark}
+body.fam-oxi{--fam:var(--oxi);--fam-bg:var(--oxi-bg)}
+body.fam-hid{--fam:var(--hid);--fam-bg:var(--hid-bg)}
+body.fam-hox{--fam:var(--hox);--fam-bg:var(--hox-bg)}
+body.fam-aci{--fam:var(--aci);--fam-bg:var(--aci-bg)}
+body.fam-sal{--fam:var(--sal);--fam-bg:var(--sal-bg)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:62rem;margin-inline:auto;padding-inline:16px;padding-block:20px 56px;display:flex;flex-direction:column;gap:40px}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,6vw,3.1rem);font-weight:800}
+h2{font-size:1.55rem;font-weight:800}
+h3{font-size:1.2rem;font-weight:600}
+h4{font-size:1.02rem;font-weight:600}
+p{margin:0}
+a{color:var(--fg);font-weight:700}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.lead{color:var(--muted);max-width:44rem}
+sub{font-size:.75em}
+.f{font-family:var(--mono);font-weight:700}
+.k{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;font-size:.95rem}
+.top .r{display:flex;gap:8px 18px;flex-wrap:wrap}
+.hero{display:flex;gap:20px;align-items:center;background:var(--fam-bg);color:var(--fam);border-radius:14px;padding:22px}
+.hero svg{flex:none;width:76px;height:76px}
+.hero > div{min-width:0;display:flex;flex-direction:column;gap:8px}
+.hero h1{color:var(--fam)}
+.hero p{color:var(--fg);max-width:42rem}
+.sec{display:flex;flex-direction:column;gap:16px}
+.sh{display:flex;align-items:center;gap:12px}
+.sh::before{content:"";width:12px;height:30px;border-radius:3px;background:var(--fam);flex:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:16px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:16px}
+.tag{display:inline-block;padding:2px 10px;border-radius:6px;font-weight:700;font-size:.88rem;background:var(--fam-bg);color:var(--fam)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:99px;font-weight:700;font-size:.9rem;background:var(--fam-bg);color:var(--fam)}
+.oxi{background:var(--oxi-bg);color:var(--oxi)}.hid{background:var(--hid-bg);color:var(--hid)}
+.hox{background:var(--hox-bg);color:var(--hox)}.aci{background:var(--aci-bg);color:var(--aci)}
+.sal{background:var(--sal-bg);color:var(--sal)}
+.nom{display:inline-block;padding:3px 10px;border:1.5px solid var(--fg);border-radius:6px;font-weight:700;font-size:.9rem;background:var(--surface);color:var(--fg)}
+.pend{border-style:dashed;border-color:var(--muted);color:var(--muted);font-weight:600}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:36rem}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+.cell{white-space:nowrap}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.q b.t{font-family:var(--display);font-size:1.1rem}
+.q.warn{border-color:var(--aci)}
+.q.pending{border-style:dashed;border-color:var(--muted)}
+.steps{display:flex;flex-direction:column;gap:10px;counter-reset:s;padding:0;margin:0;list-style:none}
+.steps li{counter-increment:s;padding:2px 0 2px 42px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--fam);color:var(--bg);font-family:var(--display);font-weight:800;display:grid;place-items:center;font-size:.95rem}
+.ex{background:var(--fam-bg);border-left:5px solid var(--fam);border-radius:8px;padding:12px 14px;color:var(--fg)}
+.ex .f{color:var(--fam)}
+.nomblock{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--fam);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.nomblock > header{display:flex;flex-direction:column;gap:6px}
+.dir{display:flex;flex-direction:column;gap:12px;min-width:0}
+.dir h4{color:var(--fam)}
+.struct{font-family:var(--mono);font-weight:700;background:var(--bg);border-radius:8px;padding:10px 14px;overflow-wrap:anywhere}
+.trap{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0}
+.trap dt{font-family:var(--mono);font-weight:700;color:var(--fam)}
+.trap dd{margin:0}
+button{font:inherit;font-weight:700;border:2px solid transparent;border-radius:8px;padding:10px 14px;cursor:pointer}
+button.rv{background:var(--fg);color:var(--bg)}
+.ptablist{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.ptab{font:inherit;font-weight:700;padding:8px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.ptab.on{background:var(--fam);border-color:var(--fam);color:#fff}
+.ptab:focus-visible{outline:3px solid var(--fam);outline-offset:2px}
+.plabel{margin:0 0 8px;color:var(--muted)}
+.pnote{margin:0 0 10px;color:var(--muted);font-size:.95rem}
+.ptable td{vertical-align:top}.pcell{min-width:15rem;width:55%}
+.prow{display:flex;flex-wrap:wrap;gap:8px}
+input.pin{flex:1 1 100%;min-width:0;font-family:var(--mono);font-weight:700;font-size:1.02rem;padding:9px 11px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+input.pin:read-only{opacity:.9}
+tr.pok input.pin{border-color:var(--good)}tr.pno input.pin{border-color:var(--bad)}
+button.chk{background:var(--fam);color:#fff;padding:8px 14px}
+button.rvr{background:transparent;color:var(--fam);border-color:var(--fam);padding:8px 12px}
+button.main{background:var(--fg);color:var(--bg)}
+button.ghost{background:transparent;color:var(--fg);border-color:var(--fg)}
+.pfb{margin-top:8px;overflow-wrap:anywhere}
+.pfb .ok{display:block;background:var(--good-bg);color:var(--good);padding:8px 10px;border-radius:8px;font-weight:700}
+.pfb .no{display:block;background:var(--bad-bg);color:var(--bad);padding:8px 10px;border-radius:8px}
+.pfb .sw{display:block;background:var(--fam-bg);color:var(--fg);padding:8px 10px;border-radius:8px}
+.pfb .good{color:var(--good)}
+.pact{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.pres{margin-top:12px;background:var(--surface);border:2px solid var(--fg);border-radius:12px;padding:14px 16px;font-size:1.1rem}
+.ans{font-weight:600}
+.pager{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:12px}
+.pager a{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);text-decoration:none}
+.pager a span.k{font-size:.72rem}
+.pager a:hover{border-color:var(--fam)}
+
+body{margin:0}
+.wrap{max-width:62rem}
+.hero0{display:flex;flex-direction:column;gap:12px;padding-block:8px}
+.hero0 h1{font-size:clamp(2.2rem,7vw,3.6rem)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:14px}
+.fcard{display:flex;gap:14px;align-items:center;padding:16px;border-radius:12px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--fg);min-width:0}
+.fcard:hover{border-color:var(--fam)}
+.fcard .ic{width:68px;height:68px;border-radius:16px;display:grid;place-items:center;flex:none;background:var(--fam-bg);color:var(--fam)}
+.fcard .ic svg{width:44px;height:44px}
+.fcard .tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.fcard .tx b{font-family:var(--display);font-size:1.15rem;line-height:1.15}
+.fcard .tx .s{color:var(--muted);font-size:.93rem;line-height:1.3}
+.fcard .tx .n{font-size:.8rem;font-weight:700;color:var(--fam);letter-spacing:.04em;text-transform:uppercase}
+.fcard.oxi{--fam:var(--oxi);--fam-bg:var(--oxi-bg)}.fcard.hid{--fam:var(--hid);--fam-bg:var(--hid-bg)}
+.fcard.hox{--fam:var(--hox);--fam-bg:var(--hox-bg)}.fcard.aci{--fam:var(--aci);--fam-bg:var(--aci-bg)}
+.fcard.sal{--fam:var(--sal);--fam-bg:var(--sal-bg)}.fcard.gd{--fam:var(--guide);--fam-bg:var(--guide-bg)}
+.exgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.2rem,1fr));gap:10px}
+.exgrid a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;border-radius:12px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--fg);--fam:var(--guide);--fam-bg:var(--guide-bg)}
+.exgrid a:hover{border-color:var(--fg)}
+.exgrid .ic svg{width:34px;height:34px;color:var(--guide)}
+.exgrid b{font-family:var(--display);font-size:1.1rem}
+.exgrid span.s{font-size:.8rem;color:var(--muted)}
+.steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:14px}
+.steps3 .card b{font-family:var(--display);font-size:1.05rem}
+.steps3 .num{font-family:var(--display);font-weight:800;font-size:2rem;color:var(--muted);line-height:1}
+.sh0{display:flex;align-items:center;gap:12px}
+.sh0 .bar{width:12px;height:30px;border-radius:3px;background:var(--fg);flex:none}
+
+.qcard{display:grid;grid-template-columns:auto 1fr;gap:0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;list-style:none;border-left:6px solid var(--line)}
+.qcard.ok{border-left-color:var(--good)}.qcard.no{border-left-color:var(--bad)}
+#qs{display:flex;flex-direction:column;gap:12px;padding:0;margin:0}
+.qn{font-family:var(--display);font-weight:800;font-size:1.3rem;color:var(--muted);min-width:1.8rem}
+.qb{display:flex;flex-direction:column;gap:10px;min-width:0}
+.qp{font-size:1.08rem;overflow-wrap:anywhere}
+.qp .f{font-size:1.2rem}
+input.ans-in{font-family:var(--mono);font-weight:700;font-size:1.05rem;width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+input.ans-in:read-only{opacity:.9}
+.fbok{background:var(--good-bg);color:var(--good);padding:10px 12px;border-radius:8px}
+.fbno{background:var(--bad-bg);color:var(--bad);padding:10px 12px;border-radius:8px;overflow-wrap:anywhere}
+.fbno .f.good,.f.good{color:var(--good)}
+.fbno .alt{font-size:.92rem;opacity:.9}
+.fbok .chip,.fbno .chip{margin-top:6px}
+.toolbar{display:flex;flex-wrap:wrap;gap:6px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:8px}
+button.sym{background:var(--surface);color:var(--fg);border:1.5px solid var(--line);font-family:var(--mono);padding:6px 12px;font-size:1.05rem}
+button:disabled{opacity:.5;cursor:default}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+#result{background:var(--surface);border:2px solid var(--fg);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:14px}
+#result .big{font-size:1.6rem}
+.info{color:var(--muted)}
+.mini{padding:4px 12px;font-size:.88rem;margin-top:6px;min-height:0}
+#result[hidden]{display:none}
+svg.mol{max-width:100%;height:auto;overflow:visible;color:var(--fg)}
+svg.mol text{font-family:"JetBrains Mono",ui-monospace,Consolas,"DejaVu Sans Mono",monospace;font-weight:700;font-size:17px;fill:currentColor}
+svg.mol .sb{font-size:11px}
+svg.mol .bd{stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+svg.mol .rh{stroke:var(--fam);stroke-width:3}
+svg.mol .hb{fill:var(--fam-bg);stroke:var(--fam);stroke-width:1}
+svg.mol .hb2{fill:transparent;stroke:var(--fam);stroke-width:1;stroke-dasharray:3 2}
+svg.mol text.th{fill:var(--fam)}
+svg.mol text.nc,svg.mol text.nr{font-size:11px;font-weight:800;fill:#b3261e;font-family:system-ui,sans-serif}
+
+.molbox{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow-x:auto;max-width:100%}
+.qb .molbox{background:var(--bg)}
+.badge{display:inline-block;align-self:flex-start;width:fit-content;padding:2px 10px;border-radius:99px;font-weight:700;font-size:.78rem;letter-spacing:.02em}
+.badge.si{background:var(--good-bg);color:var(--good)}
+.badge.no{border:1.5px dashed var(--muted);color:var(--muted)}
+.fcard .tx .badge{align-self:flex-start;margin-top:4px}
+.fcard.off{opacity:.72;border-style:dashed}
+.why{margin:8px 0 4px;padding-left:20px;color:var(--fg)}
+.why li{margin:2px 0}
+.emsg{font-weight:700}
+.fbno .molbox,.fbok .molbox,.sw .molbox{margin:8px 0}
+.sw{background:var(--fam-bg);padding:10px 12px;border-radius:8px}
+.prow2{display:flex;flex-wrap:wrap;gap:8px}
+.chs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:8px}
+.chopt{display:flex;gap:8px;align-items:center;border:2px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);cursor:pointer}
+.chopt:has(input:checked){border-color:var(--fam)}
+.chopt svg.mol{max-height:150px}
+.chl{font-family:var(--display);font-weight:800}
+.wex{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--fam);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.wex .wpic{background:var(--bg);border-radius:8px;padding:10px;overflow-x:auto}
+.wstep{border-left:4px solid var(--fam);padding:4px 0 4px 12px}
+.wstep b.st{display:block;font-family:var(--display);color:var(--fam)}
+.wbtn{display:flex;gap:8px;flex-wrap:wrap}
+.build{font-family:var(--mono);font-weight:700;background:var(--bg);border-radius:8px;padding:8px 12px;overflow-x:auto;white-space:nowrap}
+.howto{background:var(--guide-bg);border-radius:10px;padding:12px 16px}
+.howto summary{font-weight:700;cursor:pointer}
+.howto code,.f2{font-family:var(--mono);font-weight:700}
+.pcfg{display:flex;flex-direction:column;gap:14px}
+.pcfg fieldset{border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 16px;background:var(--surface)}
+.pcfg legend{font-weight:700;padding:0 6px}
+.pcfg label{display:flex;gap:6px;align-items:center}
+.score{position:sticky;bottom:0;background:var(--bg);padding:10px 0;font-weight:700;border-top:1px solid var(--line)}
+.t2 td,.t2 th{padding:8px 10px}
+.cl{columns:2 20rem;column-gap:24px}
+.cl > *{break-inside:avoid;margin-bottom:12px}
+@media (max-width:600px){body{font-size:16px}.wrap{padding-inline:12px}.qcard{padding:12px;gap:0 8px}.qn{min-width:1.2rem;font-size:1.1rem}}
+</style></head><body class="fam-hid"><a href="../../index.html" style="display:block;padding:8px 16px;background:#1b2033;color:#fff;font:600 15px/1.3 system-ui,'Segoe UI',sans-serif;text-decoration:none;position:relative;z-index:60">← Índice principal</a><div class="wrap"><nav class="top"><a href="index.html#examenes">← Índice</a><div class="r"><a href="examen-eninos-2.html">Examen de eninos 2 →</a></div></nav><header><span class="k">Examen de formulación orgánica</span><h1>Examen de eninos 1</h1><p class="lead">12 preguntas: la mitad piden el nombre y la otra mitad la fórmula. Escribe cada respuesta y pulsa <b>Corregir examen</b> al final. Al corregir no cuentan las mayúsculas, las tildes ni los espacios; valen los nombres alternativos que acepta el libro (isopropil o propan-2-il, vinil o etenil…). Si el corrector no reconoce una respuesta que está bien, usa «Cuenta como buena».</p></header><details class="howto"><summary>Cómo escribir la fórmula (léelo una vez)</summary>
+<ul>
+<li>Escribe la cadena en una línea, con guiones entre carbonos: <code>CH3-CH2-CH2-CH3</code>. Los números pueden ir normales (CH3) o como subíndice (CH₃).</li>
+<li>Doble enlace <code>=</code>, triple <code>≡</code> (botón de la barra; también vale <code>#</code>).</li>
+<li>Las ramas van <b>entre paréntesis justo detrás del carbono que las lleva</b>: <code>CH3-CH(CH3)-CH2-CH3</code>. Dos ramas iguales: <code>C(CH3)2</code>; dos distintas: <code>C(CH3)(CH2-CH3)</code>.</li>
+<li>Da igual empezar por un extremo o por el otro, el orden de las ramas, poner <code>CH3</code> o <code>H3C</code>, <code>COOH</code> o <code>HOOC</code>: se compara la molécula, no el texto.</li>
+<li>Lo que sí cuenta: que cada carbono tenga sus 4 enlaces (los H tienen que estar bien) y que todo esté en su sitio.</li>
+</ul></details><div class="toolbar" role="group" aria-label="Símbolos"><button class="sym" type="button" data-c="CH3">CH₃</button><button class="sym" type="button" data-c="CH2">CH₂</button><button class="sym" type="button" data-c="CH">CH</button><button class="sym" type="button" data-c="C">C</button><button class="sym" type="button" data-c="-">–</button><button class="sym" type="button" data-c="=">=</button><button class="sym" type="button" data-c="≡">≡</button><button class="sym" type="button" data-c="(">(</button><button class="sym" type="button" data-c=")">)</button><button class="sym" type="button" data-c="₂">₂</button><button class="sym" type="button" data-c="₃">₃</button></div><ol id="qs"></ol><div class="actions"><button class="main" id="check" type="button">Corregir examen</button><button class="ghost" id="reset" type="button">Borrar y empezar de nuevo</button></div><section id="result" hidden></section><nav class="top"><a href="index.html#examenes">← Índice</a><div class="r"><a href="examen-eninos-2.html">Examen de eninos 2 →</a></div></nav><script>var QS=[{"t":"n","n":"3-etil-4,7-dimetiloct-3-en-1-ino","fl":"Enino (dobles y triples)","L":{"w":308.4,"h":147.0,"i":[["t",8.0,63.0,"CH",[7],5.1],["n",7,19.1,50.0],["t",48.4,63.0,"C",[6],5.1],["n",6,59.5,50.0],["t",78.6,63.0,"C",[5],5.1],["n",5,89.7,50.0],["b",83.7,74.0,83.7,85.0,1],["t",78.6,96.0,"CH2",[10],5.1],["n",10,71.6,88.0],["t",78.6,129.0,"CH3",[11],5.1],["n",11,71.6,121.0],["b",83.7,107.0,83.7,118.0,1],["t",108.8,63.0,"C",[4],5.1],["n",4,119.9,50.0],["b",113.9,52.0,113.9,41.0,1],["t",108.8,30.0,"CH3",[8],5.1],["n",8,101.8,22.0],["t",139.0,63.0,"CH2",[3],5.1],["n",3,150.1,50.0],["t",186.0,63.0,"CH2",[2],5.1],["n",2,197.1,50.0],["t",233.0,63.0,"CH",[1],5.1],["n",1,244.1,50.0],["b",238.1,74.0,238.1,85.0,1],["t",233.0,96.0,"CH3",[0],5.1],["n",0,226.0,88.0],["t",273.4,63.0,"CH3",[9],5.1],["n",9,284.5,50.0],["b",30.4,63.0,46.4,63.0,3],["b",60.6,63.0,76.6,63.0,1],["b",90.8,63.0,106.8,63.0,2],["b",121.0,63.0,137.0,63.0,1],["b",168.0,63.0,184.0,63.0,1],["b",215.0,63.0,231.0,63.0,1],["b",255.4,63.0,271.4,63.0,1]]},"hl":[7,6,5,4,3,2,1,0],"num":{"7":1,"6":2,"5":3,"4":4,"3":5,"2":6,"1":7,"0":8},"w":["Cadena principal: <b>8 C<\/b>. Hay más de una cadena de 8 C, pero son equivalentes (dan el mismo nombre): da igual cuál se tome.","Se numera para que los <b>dobles y triples enlaces (todos juntos)<\/b> tengan los localizadores más bajos: 1,3 y no 5,7.","Radicales y prefijos: 3-etil, 4-metil, 7-metil.","Orden alfabético: etil (e) → metil (m). Los multiplicadores di-, tri-, tetra- no cuentan.","Primero los dobles («en») y después los triples («ino»); la o de «eno» se quita delante de vocal o de número."],"a":["3-etil-4,7-dimetiloct-3-en-1-ino","3-etil-4,7-dimetil-3-octen-1-ino"]},{"t":"f","n":"7-etil-7,8-dimetilnon-4-en-2-ino","fl":"Enino (dobles y triples)","L":{"w":355.4,"h":147.0,"i":[["t",8.0,63.0,"CH3",[11],5.1],["n",11,19.1,50.0],["t",55.0,63.0,"CH",[10],5.1],["n",10,66.1,50.0],["b",60.1,74.0,60.1,85.0,1],["t",55.0,96.0,"CH3",[12],5.1],["n",12,48.0,88.0],["t",102.0,63.0,"C",[6],5.1],["n",6,113.1,50.0],["b",107.1,74.0,107.1,85.0,1],["t",102.0,96.0,"CH2",[7],5.1],["n",7,95.0,88.0],["t",102.0,129.0,"CH3",[8],5.1],["n",8,95.0,121.0],["b",107.1,107.0,107.1,118.0,1],["b",107.1,52.0,107.1,41.0,1],["t",102.0,30.0,"CH3",[9],5.1],["n",9,95.0,22.0],["t",132.2,63.0,"CH2",[5],5.1],["n",5,143.3,50.0],["t",179.2,63.0,"CH",[4],5.1],["n",4,190.3,50.0],["t",219.6,63.0,"CH",[3],5.1],["n",3,230.7,50.0],["t",260.0,63.0,"C",[2],5.1],["n",2,271.1,50.0],["t",290.2,63.0,"C",[1],5.1],["n",1,301.3,50.0],["t",320.4,63.0,"CH3",[0],5.1],["n",0,331.5,50.0],["b",37.0,63.0,53.0,63.0,1],["b",77.4,63.0,100.0,63.0,1],["b",114.2,63.0,130.2,63.0,1],["b",161.2,63.0,177.2,63.0,1],["b",201.6,63.0,217.6,63.0,2],["b",242.0,63.0,258.0,63.0,1],["b",272.2,63.0,288.2,63.0,3],["b",302.4,63.0,318.4,63.0,1]]},"hl":[0,1,2,3,4,5,6,10,12],"num":{"0":1,"1":2,"2":3,"3":4,"4":5,"5":6,"6":7,"10":8,"12":9},"w":["Cadena principal: <b>9 C<\/b>. Hay más de una cadena de 9 C, pero son equivalentes (dan el mismo nombre): da igual cuál se tome.","Se numera para que los <b>dobles y triples enlaces (todos juntos)<\/b> tengan los localizadores más bajos: 2,4 y no 5,7.","Radicales y prefijos: 7-etil, 7-metil, 8-metil.","Orden alfabético: etil (e) → metil (m). Los multiplicadores di-, tri-, tetra- no cuentan.","Primero los dobles («en») y después los triples («ino»); la o de «eno» se quita delante de vocal o de número."],"lf":"CH3-C≡C-CH=CH-CH2-C(CH2-CH3)(CH3)-CH(CH3)-CH3","g":{"a":["C","C","C","C","C","C","C","C","C","C","C","C","C"],"b":[[0,1,1],[1,2,3],[2,3,1],[3,4,2],[4,5,1],[5,6,1],[6,7,1],[6,9,1],[6,10,1],[7,8,1],[10,11,1],[10,12,1]]}},{"t":"n","n":"3-metilpent-3-en-1-ino","fl":"Enino (dobles y triples)","L":{"w":184.2,"h":81.0,"i":[["t",8.0,63.0,"CH",[0],5.1],["n",0,19.1,50.0],["t",48.4,63.0,"C",[1],5.1],["n",1,59.5,50.0],["t",78.6,63.0,"C",[2],5.1],["n",2,89.7,50.0],["b",83.7,52.0,83.7,41.0,1],["t",78.6,30.0,"CH3",[5],5.1],["n",5,71.6,22.0],["t",108.8,63.0,"CH",[3],5.1],["n",3,119.9,50.0],["t",149.2,63.0,"CH3",[4],5.1],["n",4,160.3,50.0],["b",30.4,63.0,46.4,63.0,3],["b",60.6,63.0,76.6,63.0,1],["b",90.8,63.0,106.8,63.0,2],["b",131.2,63.0,147.2,63.0,1]]},"hl":[0,1,2,3,4],"num":{"0":1,"1":2,"2":3,"3":4,"4":5},"w":["Cadena principal: la más larga, de <b>5 C<\/b>.","Se numera para que los <b>dobles y triples enlaces (todos juntos)<\/b> tengan los localizadores más bajos: 1,3 y no 2,4.","Radicales y prefijos: 3-metil.","Primero los dobles («en») y después los triples («ino»); la o de «eno» se quita delante de vocal o de número."],"a":["3-metilpent-3-en-1-ino","3-metil-3-penten-1-ino","3-metilpenten-1-ino","3-metilpent-3-enino"]},{"t":"f","n":"5-metilhept-1-en-3-ino","fl":"Enino (dobles y triples)","L":{"w":278.2,"h":86.0,"i":[["t",8.0,35.0,"CH3",[6],5.1],["n",6,19.1,22.0],["t",55.0,35.0,"CH2",[5],5.1],["n",5,66.1,22.0],["t",102.0,35.0,"CH",[4],5.1],["n",4,113.1,22.0],["b",107.1,46.0,107.1,57.0,1],["t",102.0,68.0,"CH3",[7],5.1],["n",7,95.0,60.0],["t",142.4,35.0,"C",[3],5.1],["n",3,153.5,22.0],["t",172.6,35.0,"C",[2],5.1],["n",2,183.7,22.0],["t",202.8,35.0,"CH",[1],5.1],["n",1,213.9,22.0],["t",243.2,35.0,"CH2",[0],5.1],["n",0,254.3,22.0],["b",37.0,35.0,53.0,35.0,1],["b",84.0,35.0,100.0,35.0,1],["b",124.4,35.0,140.4,35.0,1],["b",154.6,35.0,170.6,35.0,3],["b",184.8,35.0,200.8,35.0,1],["b",225.2,35.0,241.2,35.0,2]]},"hl":[0,1,2,3,4,5,6],"num":{"0":1,"1":2,"2":3,"3":4,"4":5,"5":6,"6":7},"w":["Cadena principal: la más larga, de <b>7 C<\/b>.","Se numera para que los <b>dobles y triples enlaces (todos juntos)<\/b> tengan los localizadores más bajos: 1,3 y no 4,6.","Radicales y prefijos: 5-metil.","Primero los dobles («en») y después los triples («ino»); la o de «eno» se quita delante de vocal o de número."],"lf":"CH2=CH-C≡C-CH(CH3)-CH2-CH3","g":{"a":["C","C","C","C","C","C","C","C"],"b":[[0,1,2],[1,2,1],[2,3,3],[3,4,1],[4,5,1],[4,7,1],[5,6,1]]}},{"t":"f","n":"7-etil-8,10-dimetilundeca-4,7-dien-2-ino","fl":"Enino (dobles y triples)","L":{"w":426.0,"h":147.0,"i":[["t",8.0,63.0,"CH3",[8],5.1],["n",8,19.1,50.0],["t",55.0,63.0,"C",[7],5.1],["n",7,66.1,50.0],["t",85.2,63.0,"C",[6],5.1],["n",6,96.3,50.0],["t",115.4,63.0,"CH",[5],5.1],["n",5,126.5,50.0],["t",155.8,63.0,"CH",[4],5.1],["n",4,166.9,50.0],["t",196.2,63.0,"CH2",[3],5.1],["n",3,207.3,50.0],["t",243.2,63.0,"C",[2],5.1],["n",2,254.3,50.0],["b",248.3,74.0,248.3,85.0,1],["t",243.2,96.0,"CH2",[13],5.1],["n",13,236.2,88.0],["t",243.2,129.0,"CH3",[14],5.1],["n",14,236.2,121.0],["b",248.3,107.0,248.3,118.0,1],["t",273.4,63.0,"C",[1],5.1],["n",1,284.5,50.0],["b",278.5,52.0,278.5,41.0,1],["t",273.4,30.0,"CH3",[0],5.1],["n",0,266.4,22.0],["t",303.6,63.0,"CH2",[9],5.1],["n",9,314.7,50.0],["t",350.6,63.0,"CH",[10],5.1],["n",10,361.7,50.0],["b",355.7,52.0,355.7,41.0,1],["t",350.6,30.0,"CH3",[12],5.1],["n",12,343.6,22.0],["t",391.0,63.0,"CH3",[11],5.1],["n",11,402.1,50.0],["b",37.0,63.0,53.0,63.0,1],["b",67.2,63.0,83.2,63.0,3],["b",97.4,63.0,113.4,63.0,1],["b",137.8,63.0,153.8,63.0,2],["b",178.2,63.0,194.2,63.0,1],["b",225.2,63.0,241.2,63.0,1],["b",255.4,63.0,271.4,63.0,2],["b",285.6,63.0,301.6,63.0,1],["b",332.6,63.0,348.6,63.0,1],["b",373.0,63.0,389.0,63.0,1]]},"hl":[8,7,6,5,4,3,2,1,9,10,12],"num":{"8":1,"7":2,"6":3,"5":4,"4":5,"3":6,"2":7,"1":8,"9":9,"10":10,"12":11},"w":["Cadena principal: <b>11 C<\/b>. Hay más de una cadena de 11 C, pero son equivalentes (dan el mismo nombre): da igual cuál se tome.","Se numera para que los <b>dobles y triples enlaces (todos juntos)<\/b> tengan los localizadores más bajos: 2,4,7 y no 4,7,9.","Radicales y prefijos: 7-etil, 8-metil, 10-metil.","Orden alfabético: etil (e) → metil (m). Los multiplicadores di-, tri-, tetra- no cuentan.","Se añade una <b>«a»<\/b> al prefijo (undeca-) porque detrás va un localizador múltiple con di/tri.","Primero los dobles («en») y después los triples («ino»); la o de «eno» se quita delante de vocal o de número."],"lf":"CH3-C≡C-CH=CH-CH2-C(CH2-CH3)=C(CH3)-CH2-CH(CH3)-CH3","g":{"a":["C","C","C","C","C","C","C","C","C","C","C","C","C","C","C"],"b":[[0,1,1],[1,2,2],[1,9,1],[2,3,1],[2,13,1],[3,4,1],[4,5,2],[5,6,1],[6,7,3],[7,8,1],[9,10,1],[10,11,1],[10,12,1],[13,14,1]]}},{"t":"n","n":"6-etinil-3-metilnona-1,5-dieno","fl":"Enino (dobles y triples)","L":{"w":382.4,"h":147.0,"i":[["t",8.0,96.0,"CH2",[8],5.1],["n",8,19.1,83.0],["t",55.0,96.0,"CH",[7],5.1],["n",7,66.1,83.0],["t",95.4,96.0,"CH",[1],5.1],["n",1,106.5,83.0],["b",100.5,107.0,100.5,118.0,1],["t",95.4,129.0,"CH3",[0],5.1],["n",0,88.4,121.0],["t",135.8,96.0,"CH2",[2],5.1],["n",2,146.9,83.0],["t",182.8,96.0,"CH",[3],5.1],["n",3,193.9,83.0],["t",223.2,96.0,"C",[4],5.1],["n",4,234.3,83.0],["b",228.3,85.0,228.3,74.0,1],["t",223.2,63.0,"C",[5],5.1],["n",5,216.2,55.0],["t",223.2,30.0,"CH",[6],5.1],["n",6,216.2,22.0],["b",228.3,52.0,228.3,41.0,3],["t",253.4,96.0,"CH2",[9],5.1],["n",9,264.5,83.0],["t",300.4,96.0,"CH2",[10],5.1],["n",10,311.5,83.0],["t",347.4,96.0,"CH3",[11],5.1],["n",11,358.5,83.0],["b",37.0,96.0,53.0,96.0,2],["b",77.4,96.0,93.4,96.0,1],["b",117.8,96.0,133.8,96.0,1],["b",164.8,96.0,180.8,96.0,1],["b",205.2,96.0,221.2,96.0,2],["b",235.4,96.0,251.4,96.0,1],["b",282.4,96.0,298.4,96.0,1],["b",329.4,96.0,345.4,96.0,1]]},"hl":[8,7,1,2,3,4,9,10,11],"num":{"8":1,"7":2,"1":3,"2":4,"3":5,"4":6,"9":7,"10":8,"11":9},"w":["Cadena principal: la más larga, de <b>9 C<\/b>. Ojo: hay dobles o triples enlaces fuera de ella; no importa, manda la longitud y esos enlaces quedan en un radical.","Se numera para que los <b>dobles y triples enlaces (todos juntos)<\/b> tengan los localizadores más bajos: 1,5 y no 4,8.","Radicales y prefijos: 3-metil, 6-etinil.","Orden alfabético: etinil (e) → metil (m).","Se añade una <b>«a»<\/b> al prefijo (nona-) porque detrás va un localizador múltiple con di/tri."],"a":["6-etinil-3-metilnona-1,5-dieno","6-etinil-3-metil-1,5-nonadieno"]},{"t":"f","n":"3-metilhex-1-en-4-ino","fl":"Enino (dobles y triples)","L":{"w":231.2,"h":86.0,"i":[["t",8.0,35.0,"CH3",[5],5.1],["n",5,19.1,22.0],["t",55.0,35.0,"C",[4],5.1],["n",4,66.1,22.0],["t",85.2,35.0,"C",[3],5.1],["n",3,96.3,22.0],["t",115.4,35.0,"CH",[2],5.1],["n",2,126.5,22.0],["b",120.5,46.0,120.5,57.0,1],["t",115.4,68.0,"CH3",[6],5.1],["n",6,108.4,60.0],["t",155.8,35.0,"CH",[1],5.1],["n",1,166.9,22.0],["t",196.2,35.0,"CH2",[0],5.1],["n",0,207.3,22.0],["b",37.0,35.0,53.0,35.0,1],["b",67.2,35.0,83.2,35.0,3],["b",97.4,35.0,113.4,35.0,1],["b",137.8,35.0,153.8,35.0,1],["b",178.2,35.0,194.2,35.0,2]]},"hl":[0,1,2,3,4,5],"num":{"0":1,"1":2,"2":3,"3":4,"4":5,"5":6},"w":["Cadena principal: la más larga, de <b>6 C<\/b>.","Se numera para que los <b>dobles y triples enlaces (todos juntos)<\/b> tengan los localizadores más bajos: 1,4 y no 2,5.","Radicales y prefijos: 3-metil.","Primero los dobles («en») y después los triples («ino»); la o de «eno» se quita delante de vocal o de número."],"lf":"CH2=CH-CH(CH3)-C≡C-CH3","g":{"a":["C","C","C","C","C","C","C"],"b":[[0,1,2],[1,2,1],[2,3,1],[2,6,1],[3,4,3],[4,5,1]]}},{"t":"n","n":"3,5-dimetilhept-3-en-1-ino","fl":"Enino (dobles y triples)","L":{"w":271.6,"h":114.0,"i":[["t",8.0,63.0,"CH",[5],5.1],["n",5,19.1,50.0],["t",48.4,63.0,"C",[4],5.1],["n",4,59.5,50.0],["t",78.6,63.0,"C",[3],5.1],["n",3,89.7,50.0],["b",83.7,52.0,83.7,41.0,1],["t",78.6,30.0,"CH3",[8],5.1],["n",8,71.6,22.0],["t",108.8,63.0,"CH",[2],5.1],["n",2,119.9,50.0],["t",149.2,63.0,"CH",[1],5.1],["n",1,160.3,50.0],["b",154.3,74.0,154.3,85.0,1],["t",149.2,96.0,"CH3",[0],5.1],["n",0,142.2,88.0],["t",189.6,63.0,"CH2",[6],5.1],["n",6,200.7,50.0],["t",236.6,63.0,"CH3",[7],5.1],["n",7,247.7,50.0],["b",30.4,63.0,46.4,63.0,3],["b",60.6,63.0,76.6,63.0,1],["b",90.8,63.0,106.8,63.0,2],["b",131.2,63.0,147.2,63.0,1],["b",171.6,63.0,187.6,63.0,1],["b",218.6,63.0,234.6,63.0,1]]},"hl":[5,4,3,2,1,6,7],"num":{"5":1,"4":2,"3":3,"2":4,"1":5,"6":6,"7":7},"w":["Cadena principal: la más larga, de <b>7 C<\/b>.","Se numera para que los <b>dobles y triples enlaces (todos juntos)<\/b> tengan los localizadores más bajos: 1,3 y no 4,6.","Radicales y prefijos: 3-metil, 5-metil.","Primero los dobles («en») y después los triples («ino»); la o de «eno» se quita delante de vocal o de número."],"a":["3,5-dimetilhept-3-en-1-ino","3,5-dimetil-3-hepten-1-ino","3,5-dimetilhept-3-enino"]},{"t":"f","n":"4-etilhept-1-en-6-ino","fl":"Enino (dobles y triples)","L":{"w":288.4,"h":119.0,"i":[["t",8.0,35.0,"CH",[6],5.1],["n",6,19.1,22.0],["t",48.4,35.0,"C",[5],5.1],["n",5,59.5,22.0],["t",78.6,35.0,"CH2",[4],5.1],["n",4,89.7,22.0],["t",125.6,35.0,"CH",[3],5.1],["n",3,136.7,22.0],["b",130.7,46.0,130.7,57.0,1],["t",125.6,68.0,"CH2",[7],5.1],["n",7,118.6,60.0],["t",125.6,101.0,"CH3",[8],5.1],["n",8,118.6,93.0],["b",130.7,79.0,130.7,90.0,1],["t",166.0,35.0,"CH2",[2],5.1],["n",2,177.1,22.0],["t",213.0,35.0,"CH",[1],5.1],["n",1,224.1,22.0],["t",253.4,35.0,"CH2",[0],5.1],["n",0,264.5,22.0],["b",30.4,35.0,46.4,35.0,3],["b",60.6,35.0,76.6,35.0,1],["b",107.6,35.0,123.6,35.0,1],["b",148.0,35.0,164.0,35.0,1],["b",195.0,35.0,211.0,35.0,1],["b",235.4,35.0,251.4,35.0,2]]},"hl":[0,1,2,3,4,5,6],"num":{"0":1,"1":2,"2":3,"3":4,"4":5,"5":6,"6":7},"w":["Cadena principal: la más larga, de <b>7 C<\/b>.","Las insaturaciones quedan igual desde los dos lados (1,6); en el empate <b>el doble enlace lleva el número más bajo<\/b>: dobles en 1 y no en 6.","Radicales y prefijos: 4-etil.","Primero los dobles («en») y después los triples («ino»); la o de «eno» se quita delante de vocal o de número."],"lf":"CH2=CH-CH2-CH(CH2-CH3)-CH2-C≡CH","g":{"a":["C","C","C","C","C","C","C","C","C"],"b":[[0,1,2],[1,2,1],[2,3,1],[3,4,1],[3,7,1],[4,5,1],[5,6,3],[7,8,1]]}},{"t":"f","n":"5-etenil-5,7-dimetiloct-1-ino","fl":"Enino (dobles y triples)","L":{"w":237.8,"h":213.0,"i":[["t",8.0,96.0,"CH3",[7],5.1],["n",7,19.1,83.0],["t",55.0,96.0,"C",[2],5.1],["n",2,66.1,83.0],["b",60.1,85.0,60.1,74.0,1],["t",55.0,63.0,"CH",[1],5.1],["n",1,48.0,55.0],["t",55.0,30.0,"CH2",[0],5.1],["n",0,48.0,22.0],["b",60.1,52.0,60.1,41.0,2],["b",60.1,107.0,60.1,118.0,1],["t",55.0,129.0,"CH2",[8],5.1],["n",8,48.0,121.0],["t",55.0,162.0,"CH",[9],5.1],["n",9,48.0,154.0],["b",77.4,162.0,93.4,162.0,1],["t",95.4,162.0,"CH3",[10],5.1],["n",10,106.5,149.0],["t",55.0,195.0,"CH3",[11],5.1],["n",11,48.0,187.0],["b",60.1,140.0,60.1,151.0,1],["b",60.1,173.0,60.1,184.0,1],["t",85.2,96.0,"CH2",[3],5.1],["n",3,96.3,83.0],["t",132.2,96.0,"CH2",[4],5.1],["n",4,143.3,83.0],["t",179.2,96.0,"C",[5],5.1],["n",5,190.3,83.0],["t",209.4,96.0,"CH",[6],5.1],["n",6,220.5,83.0],["b",37.0,96.0,53.0,96.0,1],["b",67.2,96.0,83.2,96.0,1],["b",114.2,96.0,130.2,96.0,1],["b",161.2,96.0,177.2,96.0,1],["b",191.4,96.0,207.4,96.0,3]]},"hl":[6,5,4,3,2,8,9,11],"num":{"6":1,"5":2,"4":3,"3":4,"2":5,"8":6,"9":7,"11":8},"w":["Cadena principal: <b>8 C<\/b>. Hay más de una cadena de 8 C, pero son equivalentes (dan el mismo nombre): da igual cuál se tome.","Se numera para que los <b>dobles y triples enlaces (todos juntos)<\/b> tengan los localizadores más bajos: 1 y no 7.","Radicales y prefijos: 5-etenil, 5-metil, 7-metil.","Orden alfabético: etenil (e) → metil (m). Los multiplicadores di-, tri-, tetra- no cuentan."],"lf":"CH≡C-CH2-CH2-C(CH=CH2)(CH3)-CH2-CH(CH3)-CH3","g":{"a":["C","C","C","C","C","C","C","C","C","C","C","C"],"b":[[0,1,2],[1,2,1],[2,3,1],[2,7,1],[2,8,1],[3,4,1],[4,5,1],[5,6,3],[8,9,1],[9,10,1],[9,11,1]]}},{"t":"n","n":"2,5-dimetilhex-1-en-3-ino","fl":"Enino (dobles y triples)","L":{"w":221.0,"h":114.0,"i":[["t",8.0,63.0,"CH2",[0],5.1],["n",0,19.1,50.0],["t",55.0,63.0,"C",[1],5.1],["n",1,66.1,50.0],["b",60.1,74.0,60.1,85.0,1],["t",55.0,96.0,"CH3",[6],5.1],["n",6,48.0,88.0],["t",85.2,63.0,"C",[2],5.1],["n",2,96.3,50.0],["t",115.4,63.0,"C",[3],5.1],["n",3,126.5,50.0],["t",145.6,63.0,"CH",[4],5.1],["n",4,156.7,50.0],["b",150.7,52.0,150.7,41.0,1],["t",145.6,30.0,"CH3",[7],5.1],["n",7,138.6,22.0],["t",186.0,63.0,"CH3",[5],5.1],["n",5,197.1,50.0],["b",37.0,63.0,53.0,63.0,2],["b",67.2,63.0,83.2,63.0,1],["b",97.4,63.0,113.4,63.0,3],["b",127.6,63.0,143.6,63.0,1],["b",168.0,63.0,184.0,63.0,1]]},"hl":[0,1,2,3,4,7],"num":{"0":1,"1":2,"2":3,"3":4,"4":5,"7":6},"w":["Cadena principal: <b>6 C<\/b>. Hay más de una cadena de 6 C, pero son equivalentes (dan el mismo nombre): da igual cuál se tome.","Se numera para que los <b>dobles y triples enlaces (todos juntos)<\/b> tengan los localizadores más bajos: 1,3 y no 3,5.","Radicales y prefijos: 2-metil, 5-metil.","Primero los dobles («en») y después los triples («ino»); la o de «eno» se quita delante de vocal o de número."],"a":["2,5-dimetilhex-1-en-3-ino","2,5-dimetil-1-hexen-3-ino","2,5-dimetilhexen-3-ino","2,5-dimetilhex-1-enino","2,5-dimetilhexenino"]},{"t":"n","n":"4,5-dimetilhept-4-en-2-ino","fl":"Enino (dobles y triples)","L":{"w":257.8,"h":114.0,"i":[["t",8.0,63.0,"CH3",[6],5.1],["n",6,19.1,50.0],["t",55.0,63.0,"CH2",[5],5.1],["n",5,66.1,50.0],["t",102.0,63.0,"C",[4],5.1],["n",4,113.1,50.0],["b",107.1,52.0,107.1,41.0,1],["t",102.0,30.0,"CH3",[8],5.1],["n",8,95.0,22.0],["t",132.2,63.0,"C",[3],5.1],["n",3,143.3,50.0],["b",137.3,74.0,137.3,85.0,1],["t",132.2,96.0,"CH3",[7],5.1],["n",7,125.2,88.0],["t",162.4,63.0,"C",[2],5.1],["n",2,173.5,50.0],["t",192.6,63.0,"C",[1],5.1],["n",1,203.7,50.0],["t",222.8,63.0,"CH3",[0],5.1],["n",0,233.9,50.0],["b",37.0,63.0,53.0,63.0,1],["b",84.0,63.0,100.0,63.0,1],["b",114.2,63.0,130.2,63.0,2],["b",144.4,63.0,160.4,63.0,1],["b",174.6,63.0,190.6,63.0,3],["b",204.8,63.0,220.8,63.0,1]]},"hl":[0,1,2,3,4,5,6],"num":{"0":1,"1":2,"2":3,"3":4,"4":5,"5":6,"6":7},"w":["Cadena principal: la más larga, de <b>7 C<\/b>.","Se numera para que los <b>dobles y triples enlaces (todos juntos)<\/b> tengan los localizadores más bajos: 2,4 y no 3,5.","Radicales y prefijos: 4-metil, 5-metil.","Primero los dobles («en») y después los triples («ino»); la o de «eno» se quita delante de vocal o de número."],"a":["4,5-dimetilhept-4-en-2-ino","4,5-dimetil-4-hepten-2-ino","4,5-dimetilhepten-2-ino"]}];</script></div><script src="fparse.js"></script><script src="draw.js"></script><script src="org.js"></script><script src="run-examen.js"></script></body></html>
