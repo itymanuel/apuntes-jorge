@@ -194,6 +194,7 @@ svg.mol text.nc,svg.mol text.nr{font-size:11px;font-weight:800;fill:#b3261e;font
 .badge{display:inline-block;align-self:flex-start;width:fit-content;padding:2px 10px;border-radius:99px;font-weight:700;font-size:.78rem;letter-spacing:.02em}
 .badge.si{background:var(--good-bg);color:var(--good)}
 .badge.no{border:1.5px dashed var(--muted);color:var(--muted)}
+.badge.mid{background:var(--aci-bg);color:var(--aci)}
 .fcard .tx .badge{align-self:flex-start;margin-top:4px}
 .fcard.off{opacity:.72;border-style:dashed}
 .why{margin:8px 0 4px;padding-left:20px;color:var(--fg)}
@@ -225,25 +226,81 @@ svg.mol text.nc,svg.mol text.nr{font-size:11px;font-weight:800;fill:#b3261e;font
 .cl{columns:2 20rem;column-gap:24px}
 .cl > *{break-inside:avoid;margin-bottom:12px}
 @media (max-width:600px){body{font-size:16px}.wrap{padding-inline:12px}.qcard{padding:12px;gap:0 8px}.qn{min-width:1.2rem;font-size:1.1rem}}
+
+:root{--fin:#8a6200;--fin-bg:#fbefc9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fin:#f2c75c;--fin-bg:#3d2f0c}}
+:root[data-theme="dark"]{--fin:#f2c75c;--fin-bg:#3d2f0c}
+.c-hid{--c:var(--hid);--cbg:var(--hid-bg)}.c-oxi{--c:var(--oxi);--cbg:var(--oxi-bg)}.c-sal{--c:var(--sal);--cbg:var(--sal-bg)}
+.c-hox{--c:var(--hox);--cbg:var(--hox-bg)}.c-aci{--c:var(--aci);--cbg:var(--aci-bg)}.c-fin{--c:var(--fin);--cbg:var(--fin-bg)}.c-gd{--c:var(--guide);--cbg:var(--guide-bg)}
+body.fam-fin{--fam:var(--fin);--fam-bg:var(--fin-bg)}
+.xg{display:flex;flex-direction:column;gap:14px;border-radius:16px;padding:18px;background:var(--cbg);border:1px solid var(--line)}
+.xg > .xh{display:flex;gap:14px;align-items:center}
+.xg > .xh .xi{background:var(--c);color:var(--surface)}
+.xg > .xh h3{color:var(--c);font-size:1.35rem;font-weight:800}
+.xg > .xh p{color:var(--fg);font-size:.95rem;line-height:1.35}
+.xg > .xh .xp{margin-left:auto;font-weight:700;font-size:.85rem;color:var(--c);white-space:nowrap}
+.xfam{display:flex;flex-direction:column;gap:8px}
+.xfam > h4{display:flex;align-items:center;gap:8px;font-size:1rem;color:var(--fg)}
+.xfam > h4 .badge{font-family:var(--body)}
+.xcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15.5rem),1fr));gap:10px}
+a.xc{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--surface);
+ border:1px solid var(--line);border-left:7px solid var(--c);text-decoration:none;color:var(--fg);min-width:0;position:relative}
+a.xc:hover{border-color:var(--c);box-shadow:0 2px 0 var(--c)}
+.xi{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--cbg);color:var(--c)}
+.xi svg{width:40px;height:40px}
+.xt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.xt .xk{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:var(--c)}
+.xt b{font-family:var(--display);font-size:1.12rem;line-height:1.15}
+.xt .xd{font-size:.86rem;color:var(--muted);line-height:1.3}
+.xs{grid-column:1 / -1;display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.xs span{font-size:.8rem;font-weight:700;padding:2px 9px;border-radius:99px;border:1.5px dashed var(--line);color:var(--muted)}
+.xs span.l{border:0;background:var(--cbg);color:var(--c)}
+.xs span.b{border:0;background:var(--good-bg);color:var(--good)}
+.xs span.b.lo{background:var(--bad-bg);color:var(--bad)}
+a.xc.done::after{content:"✓";position:absolute;top:8px;right:10px;font-weight:800;color:var(--good)}
+a.xc.big .xt b{font-size:1.25rem}
+.xjump{display:flex;flex-wrap:wrap;gap:8px}
+.xjump a{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:var(--cbg);color:var(--c);text-decoration:none;font-weight:700;font-size:.92rem;border:1.5px solid var(--c)}
+.xhero{display:flex;gap:18px;align-items:center;background:var(--fam-bg);border-radius:14px;padding:18px 20px;border-left:10px solid var(--fam)}
+.xhero .xi{width:64px;height:64px;background:var(--fam);color:var(--surface)}
+.xhero .xi svg{width:52px;height:52px}
+.xhero > div{display:flex;flex-direction:column;gap:6px;min-width:0}
+.xhero .k{color:var(--fam)}
+.xhero h1{color:var(--fam);font-size:clamp(1.7rem,5vw,2.5rem)}
+.xhero .xs{margin-top:0}
+.xhero .xs span.l{background:var(--surface);color:var(--fam)}
+@media (max-width:600px){.xg{padding:12px}.xg > .xh{flex-wrap:wrap}.xg > .xh .xp{margin-left:0}.xhero{padding:14px;gap:12px}.xhero .xi{width:52px;height:52px}}
 </style></head><body class=""><a href="../../index.html" style="display:block;padding:8px 16px;background:#1b2033;color:#fff;font:600 15px/1.3 system-ui,'Segoe UI',sans-serif;text-decoration:none;position:relative;z-index:60">← Índice principal</a><div class="wrap"><nav class="top"><a href="index.html">← Índice</a><div class="r"><a href="metodo.html">Método</a><a href="radicales.html">Radicales</a><a href="chuleta.html">Chuleta</a><a href="practica.html">Práctica</a></div></nav>
-<header><span class="k">Pendiente</span><h1>Dudas por confirmar con la profesora</h1>
-<p class="lead">Decisiones que el libro no deja claras o hace de dos maneras. Al lado de cada una está el criterio que sigue esta web. Si la profesora dice otra cosa, se cambia.</p></header>
-<div class="q warn"><b class="t">1 · Qué nombre de radical se muestra como solución</b>
-<p>El libro da primero los nombres del tipo <b>propan-2-il</b>, <b>2-metilpropan-2-il</b>, <b>butan-2-il</b> y acepta también isopropil, terc-butil, sec-butil, 1-metiletil… En clase se ha usado <b>isopropil</b> y 1-metiletil.</p>
-<p><b>Criterio:</b> las soluciones muestran la forma del libro (propan-2-il) y al lado las otras; al corregir valen todas. ¿Prefiere la profesora alguna?</p></div>
-<div class="q warn"><b class="t">2 · Localizadores que se pueden quitar</b>
-<p>El libro escribe a veces propeno, metilbutino, butanona, butenodioico… sin números, porque no hay otra posibilidad.</p>
-<p><b>Criterio:</b> las soluciones llevan siempre todos los números (es lo más seguro en un examen). Al corregir se acepta el nombre sin números <b>solo si de verdad no hay otro compuesto que se llame igual</b> (lo comprueba el programa). Por eso «metilpentanodiona» no se acepta: también podría ser la 4-metilpentano-2,3-diona. ¿Los quita la profesora o los quiere siempre?</p></div>
-<div class="q warn"><b class="t">3 · Cadena más larga frente a cadena con más insaturaciones</b>
-<p>El libro sigue la norma de 2020 (manda la cadena más larga aunque tenga menos dobles o triples enlaces), y así lo hace en casi todos los ejemplos. Pero en el ejercicio 21e el solucionario elige una cadena de 8 C con más insaturaciones en lugar de la de 9 C, y en el repaso 4o pasa lo mismo con una cetona.</p>
-<p><b>Criterio:</b> siempre la más larga (es lo que dicen las reglas del libro y lo que se ha hecho en clase: «cadena principal → mayor número de carbonos»).</p></div>
+<header><span class="k">Dudas</span><h1>Dudas por confirmar con la profesora</h1>
+<p class="lead">Decisiones que el libro no deja claras o hace de dos maneras. Al lado de cada una está el criterio que sigue esta web. Las que ya ha contestado Jorge (lo que se hace en clase) están abajo, como resueltas.</p></header>
+<section class="sec"><div class="sh"><h2>Abiertas</h2></div>
 <div class="q warn"><b class="t">4 · Orden alfabético en algunos nombres del libro</b>
 <p>El libro escribe «4-etil-3-metoxi-4,5-dimetiloctanonitrilo», «N,N-dimetil-2-etilpent-3-enamida» y «N-metil-N-fenilanilina», que no siguen el orden alfabético (metil va antes que metoxi; etil antes que metil; fenil antes que metil). En otro ejemplo el propio libro pone metil antes que metoxi.</p>
-<p><b>Criterio:</b> orden alfabético estricto. Si la profesora da por buenos los del libro, se puede usar el botón «Cuenta como buena».</p></div>
-<div class="q warn"><b class="t">5 · Anillos con triples enlaces o dobles enlaces acumulados</b>
-<p>El libro trae algunos anillos que no existen en la realidad (ciclobutino, ciclohexa-1,3-dien-5-ino). Se explican en la página de cíclicos, pero <b>no salen en los ejercicios</b>. ¿Pueden caer en el examen?</p></div>
-<div class="q warn"><b class="t">6 · Tilde de diíno, triíno</b>
-<p>El libro escribe diíno, triíno con tilde (y alguna vez sin ella). La web los escribe con tilde y, al corregir, las tildes no cuentan.</p></div>
+<p><b>Criterio:</b> orden alfabético estricto. Si la profesora da por buenos los del libro, se puede usar el botón «Cuenta como buena». (La profesora no ha dicho nada todavía.)</p></div>
 <div class="q warn"><b class="t">7 · Nombres con «-carbaldehído», «-carboxílico», «-aza-», «-oxa-»</b>
-<p>El libro los menciona para casos con tres o más grupos iguales o con N u O dentro de la cadena. Se aceptan los de -carboxílico/-carbaldehído/-carboxamida al corregir, pero no se piden. Las nomenclaturas con -aza- y -oxa- no se usan en los ejercicios.</p></div>
+<p>El libro los menciona para casos con tres o más grupos iguales o con N u O dentro de la cadena. Se aceptan los de -carboxílico/-carbaldehído/-carboxamida al corregir, pero no se piden. Las nomenclaturas con -aza- y -oxa- no se usan en los ejercicios. (La profesora no ha dicho nada todavía.)</p></div>
+<div class="q warn"><b class="t">8 · Ciclo y cadena con los mismos carbonos (y el benceno)</b>
+<p>En clase manda el que tiene más carbonos: 3-ciclobutil-5-metilocta-1,6-diino (la cadena de 8 C gana al ciclo de 4) y 2-etenil-1-etil-3-metilciclohexano (el ciclo de 6 gana). No se ha visto qué pasa si los dos tienen <b>los mismos C</b> (un ciclohexano con una cadena de 6 C) ni si con el <b>benceno</b> se hace igual (¿heptilbenceno o 1-fenilheptano?).</p>
+<p><b>Criterio:</b> con empate manda el ciclo (es lo que dice el libro) y al benceno se le aplica la misma regla de los carbonos. Al corregir valen las dos formas, y estos casos dudosos no salen en los ejercicios.</p></div>
+<div class="q warn"><b class="t">9 · La «o» de -ano y -eno delante de di-, tri-</b>
+<p>En clase se ha escrito «hept-3-en-1,6-diino» y «3-metilpent-3-en-1,2-diol» (sin la «o»); el libro escribe «hept-3-eno-1,6-diino» y «propano-1,2-diol».</p>
+<p><b>Criterio:</b> con dobles y triples se escribe como en clase (sin «o»); con -ano se deja como en el libro (propano-1,2-diol). Al corregir valen las dos formas en todos los casos.</p></div>
+</section>
+<section class="sec"><div class="sh"><h2>Resueltas</h2></div>
+<div class="q"><b class="t">1 · Qué nombre de radical se usa · RESUELTA</b>
+<p>Respuesta (lo que se hace en clase): <b>los de clase</b> (isopropil, metiletil o 1-metiletil, etenil o vinil, 2-metilpropil o isobutil…). Los que llevan el número del C de unión delante de «-il» (los «-2-il», ver la nota de <a href="radicales.html">radicales</a>) no se han dado en clase y no entran.</p>
+<p><b>Cómo queda la web:</b> las soluciones muestran la forma de clase (isopropil, sec-butil, terc-butil y, si el radical no tiene nombre propio, la forma entre paréntesis tipo (1-metilpropil), (2,3-dimetilbutil)). Al nombrar vale cualquiera de las formas válidas. Al formular, el enunciado puede traer cualquiera de las vistas en clase (unas veces vinil y otras etenil, isopropil o 1-metiletil…), como puede hacer la profesora. Las formas «-2-il» se siguen aceptando al corregir, pero no salen en ningún sitio.</p></div>
+<div class="q"><b class="t">2 · Localizadores que se pueden quitar · RESUELTA</b>
+<p>Respuesta: se pueden quitar <b>solo si no hacen falta para distinguirlo de otros compuestos</b>; ponerlos también vale.</p>
+<p><b>Cómo queda la web:</b> las soluciones llevan todos los números. Al corregir se acepta el nombre sin números solo si de verdad no hay otro compuesto que se llame igual (lo comprueba el programa: «metilpentanodiona» no se acepta, porque también podría ser la 4-metilpentano-2,3-diona). Ponerlos siempre vale (1-metilciclohexano, prop-1-eno).</p></div>
+<div class="q"><b class="t">3 · Cadena más larga frente a cadena con más insaturaciones · RESUELTA</b>
+<p>Respuesta: <b>siempre la más larga</b>; es el método nuevo y el de la profesora. Ejemplo de clase: 7-etenil-4,9,11-trimetildodeca-2,5-diino (la cadena de 12 C, aunque deje fuera el doble enlace).</p>
+<p><b>Cómo queda la web:</b> así se hacía ya. En dos ejercicios del libro (21e y repaso 4o) el solucionario elige una cadena más corta con más insaturaciones: no se sigue.</p></div>
+<div class="q"><b class="t">5 · Anillos con triples enlaces o dobles enlaces acumulados · RESUELTA</b>
+<p>Respuesta: <b>aunque no existan en la realidad, si se pueden formular, entran</b>. En clase: 1-(2-metilpropil)ciclohex-1-en-3,5-diino.</p>
+<p><b>Cómo queda la web:</b> se explican en la página de cíclicos y salen en los ejercicios (ciclohexino, ciclohepta-1,2-dieno, ciclohexa-1,3-dien-5-ino…).</p></div>
+<div class="q"><b class="t">6 · Tilde de diino, triino · RESUELTA</b>
+<p>Respuesta: <b>sin tilde</b> (diino, triino).</p>
+<p><b>Cómo queda la web:</b> se escriben sin tilde en todas partes; al corregir las tildes no cuentan, así que escrito con tilde también se da por bueno.</p></div>
+</section>
 </div></body></html>

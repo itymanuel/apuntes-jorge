@@ -53,7 +53,8 @@ var ORG = (function () {
     var h = '';
     if (q.t === 'n') {
       h += 'Respuesta correcta: <b class="good">' + esc(q.n) + '</b>';
-      var alt = q.a.filter(function (a) { return a !== q.n; }).slice(0, 6);
+      // otras formas válidas (no se enseñan las «-2-il», que no se dan en clase, aunque se acepten)
+      var alt = q.a.filter(function (a) { return a !== q.n && !/-\d+-il|íno|alil|bencil/.test(a); }).slice(0, 6);
       if (alt.length) h += '<br><span class="alt">También vale: ' + alt.map(esc).join(' · ') + '</span>';
     } else if (q.t === 'f') {
       h += 'Solución: <span class="f good">' + subs(q.lf) + '</span>';
@@ -127,6 +128,20 @@ var ORG = (function () {
         h += '</table></div>';
       }
       var res = document.getElementById('result'); res.innerHTML = h; res.hidden = false;
+      save(Math.round(100 * ok / N));
+    }
+    /* nota guardada en el navegador (se ve en las tarjetas de los exámenes) */
+    var savedNow = null;
+    function save(pct) {
+      if (typeof EXFN === 'undefined') return;
+      try {
+        var k = 'orgEx:' + EXFN, r = JSON.parse(localStorage.getItem(k) || 'null') || {b: 0, n: 0};
+        if (savedNow === null) { savedNow = r.b; r.n = (r.n || 0) + 1; }
+        r.l = pct; r.b = Math.max(savedNow, pct); r.t = Date.now();
+        localStorage.setItem(k, JSON.stringify(r));
+        var s = document.querySelector('.xhero .xs');
+        if (s) s.innerHTML = '<span class="l">Última: ' + r.l + ' %</span><span class="b' + (r.b < 50 ? ' lo' : '') + '">Mejor: ' + r.b + ' %</span>' + (r.n > 1 ? '<span class="l">' + r.n + ' veces</span>' : '');
+      } catch (e) {}
     }
     document.getElementById('check').addEventListener('click', function () {
       if (corrected) return; corrected = true; forced = {};
@@ -148,7 +163,7 @@ var ORG = (function () {
       paint(i); result();
     });
     document.getElementById('reset').addEventListener('click', function () {
-      corrected = false; forced = {}; auto = []; givens = [];
+      corrected = false; forced = {}; auto = []; givens = []; savedNow = null;
       cards(list, QS, false);
       document.getElementById('result').hidden = true; document.getElementById('check').disabled = false;
       window.scrollTo({top: 0, behavior: 'smooth'});
