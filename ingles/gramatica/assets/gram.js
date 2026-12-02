@@ -96,6 +96,7 @@ function renderDiff(res){
   return {html:out.join(' '),msg:msg.join(' · ')};
 }
 G.check=check;
+G.exRecord=function(m){try{return JSON.parse(ls('gr-ex-'+m)||'null')}catch(e){return null}};
 /* ---------- estado guardado ---------- */
 function loadState(id){try{return JSON.parse(ls('gr-'+id)||'{}')}catch(e){return {}}}
 function saveState(id,st){ls('gr-'+id,JSON.stringify(st))}
@@ -119,7 +120,7 @@ G.register=function(id,d){
 /* ---------- pintar ---------- */
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
 function bar(cur){
-  var h='<header class="bar"><div class="bar-in"><a class="brand" href="index.html">📗 Gramática</a><nav class="nav"><a href="index.html">🏠 Inicio</a><select id="jump" aria-label="Ir a otro tema"><option value="">Ir a otro tema…</option>';
+  var h='<header class="bar"><div class="bar-in"><a class="brand" href="index.html">📗 Gramática</a><nav class="nav"><a href="index.html">🏠 Inicio</a><a href="index.html#examenes">📝 Exámenes</a><select id="jump" aria-label="Ir a otro tema"><option value="">Ir a otro tema…</option>';
   G.topics.forEach(function(t){h+='<option value="'+t.id+'.html"'+(t.id===cur?' selected':'')+'>'+t.n+'. '+esc(t.title)+'</option>'});
   h+='</select></nav><button type="button" class="ib" id="themebtn" title="Claro / oscuro" aria-label="Cambiar tema claro u oscuro">🌓</button></div></header>';
   return h;
@@ -130,7 +131,7 @@ function wireBar(){
 }
 G.initIndex=function(){
   var app=document.getElementById('app');
-  var h=bar('')+'<main class="wrap"><div class="hero"><h1>Gramática y Use of English</h1><p>Materiales del cuaderno de clase pasados a la web. En cada tema encuentras la <b>teoría</b>, los <b>ejercicios de clase</b>, <b>ejercicios extra</b> nuevos y los <b>ejercicios de PAU</b> del cuaderno. Escribes la respuesta, la página la corrige y te marca <b>en qué has fallado</b>.</p></div><section><h2>Temas</h2><div class="tiles" style="margin-top:12px" id="tiles"></div></section>';
+  var h=bar('')+'<main class="wrap"><div class="hero"><h1>Gramática y Use of English</h1><p>Materiales del cuaderno de clase pasados a la web. En cada tema encuentras la <b>teoría</b>, los <b>ejercicios de clase</b>, <b>ejercicios extra</b> nuevos y los <b>ejercicios de PAU</b> del cuaderno. Escribes la respuesta, la página la corrige y te marca <b>en qué has fallado</b>.</p></div><section id="examenes"><h2>📝 Exámenes</h2><p class="muted small" style="margin-top:4px">Preguntas mezcladas de varios temas, <b>sin decir de qué tema es cada una</b>, como en el examen. Se corrige todo al final.</p><div class="xtiles" id="xtiles"></div></section><section><h2>Temas</h2><div class="tiles" style="margin-top:12px" id="tiles"></div></section>';
   h+='<section class="box tip"><h3>Cómo se corrige</h3><ul style="margin:6px 0;padding-left:1.2rem"><li>Escribes <b>solo lo que falta</b>: la frase empieza con las palabras que da el cuaderno. Si pegas la frase entera, también vale.</li><li>Da igual mayúsculas, punto final y contracciones (<i>isn’t</i> = <i>is not</i>). En los ejercicios donde las comas o el punto y coma importan, se tienen en cuenta.</li><li>Si fallas, ves tu frase con lo que <del style="color:var(--bad)">sobra</del> o está mal y lo que <ins style="color:var(--good);text-decoration:none"><b>＋falta</b></ins>, más la respuesta modelo.</li><li>Puede haber otras respuestas correctas que la página no conozca: si crees que la tuya vale, pulsa <b>«Mi respuesta también es válida»</b> o consúltalo con la profesora.</li><li>Tu progreso se guarda <b>solo en este navegador</b>.</li></ul><p style="margin-top:8px"><button class="btn ghost sm" id="resetall" type="button">Borrar todo mi progreso</button></p></section>';
   h+='<p class="foot">Los ejercicios de PAU son los del cuaderno (con la convocatoria al lado). Las respuestas modelo las he redactado yo: no son las oficiales.</p></main>';
   app.innerHTML=h; wireBar();
@@ -139,11 +140,19 @@ G.initIndex=function(){
     var d=G.data[t.id]; if(!d)return;
     var s=G.stateOf(t.id,d);
     var a=el('a','tile');a.href=t.id+'.html';a.style.setProperty('--h',t.h);
-    a.innerHTML='<h3><span class="num">'+t.n+'</span> '+t.icon+' '+esc(t.title)+'</h3><p>'+esc(t.blurb)+'</p><div class="cnt">'+d.clase.length+' de clase · '+d.extra.length+' extra · '+d.evau.length+' PAU</div><div class="meter" title="'+s.ok+' bien · '+s.no+' mal"><i style="width:'+(s.tot?Math.round(100*s.ok/s.tot):0)+'%"></i></div><div class="cnt">'+s.ok+' acertados de '+s.tot+'</div>';
+    a.innerHTML=(t.dado?'<span class="dado">✔ Ya dado en clase</span>':'')+'<h3><span class="num">'+t.n+'</span> '+t.icon+' '+esc(t.title)+'</h3><p>'+esc(t.blurb)+'</p><div class="cnt">'+d.clase.length+' de clase · '+d.extra.length+' extra · '+d.evau.length+' PAU</div><div class="meter" title="'+s.ok+' bien · '+s.no+' mal"><i style="width:'+(s.tot?Math.round(100*s.ok/s.tot):0)+'%"></i></div><div class="cnt">'+s.ok+' acertados de '+s.tot+'</div>';
     tiles.appendChild(a);
   });
-  document.getElementById('resetall').addEventListener('click',function(){if(confirm('¿Borrar todas las respuestas guardadas en este navegador?')){G.topics.forEach(function(t){try{localStorage.removeItem('gr-'+t.id)}catch(e){}});location.reload()}});
+  var dados=G.topics.filter(function(t){return t.dado}), xt=document.getElementById('xtiles');
+  [['clase','examen-clase.html','🎯 Examen de lo dado en clase','Solo los temas '+dados.map(function(t){return t.n}).join(', ')+' ('+dados.map(function(t){return esc(t.title)}).join(' · ')+'), con ejercicios de clase, extra y de PAU.'],
+   ['custom','examen.html','🧪 Examen personalizable','Tú eliges los temas, de dónde salen las preguntas (clase, extra, PAU), cuántas y si hay tiempo límite.']].forEach(function(x){
+    var r=G.exRecord(x[0]), a=el('a','xtile'+(x[0]==='clase'?' main':''));a.href=x[1];
+    a.innerHTML='<h3>'+x[2]+'</h3><p>'+x[3]+'</p><div class="xs">'+(r?'<span>Última: <b>'+r.l+' %</b></span><span>Mejor: <b>'+r.b+' %</b></span><span>'+r.n+(r.n===1?' vez':' veces')+'</span>':'<span>Todavía no lo has hecho en este navegador</span>')+'</div>';
+    xt.appendChild(a);
+  });
+  document.getElementById('resetall').addEventListener('click',function(){if(confirm('¿Borrar todas las respuestas guardadas en este navegador (también las notas de los exámenes)?')){G.topics.forEach(function(t){try{localStorage.removeItem('gr-'+t.id)}catch(e){}});['clase','custom'].forEach(function(m){try{localStorage.removeItem('gr-ex-'+m);localStorage.removeItem('gr-exrun-'+m)}catch(e){}});location.reload()}});
 };
+G.u={ls:ls,esc:esc,marked:marked,renderDiff:renderDiff,bar:bar,wireBar:wireBar,el:el};
 G.initTopic=function(id){
   var d=G.data[id], t=G.topics.filter(function(x){return x.id===id})[0], app=document.getElementById('app');
   if(!d||!t){app.textContent='No se han cargado los datos del tema.';return}

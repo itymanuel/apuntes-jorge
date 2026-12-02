@@ -140,8 +140,17 @@ h1:focus { outline: none; }
 .card .last { grid-column: 2; margin-top: .55rem; font-size: .95rem; color: var(--muted); }
 .card .last.done { color: var(--ok); font-weight: 700; }
 .bar-track { display: block; height: .5rem; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
-.bar-fill { height: 100%; background: var(--ok); border-radius: 99px; width: 0; }
+.bar-fill { display: block; height: 100%; background: var(--ok); border-radius: 99px; width: 0; }
 .card .bar-track { margin-top: .3rem; }
+
+/* Colecciones */
+.coll { margin-top: 2.2rem; }
+.coll:first-of-type { margin-top: 0; }
+.coll-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; margin-bottom: .9rem; padding-bottom: .5rem; border-bottom: 2px solid var(--line); }
+.coll-head h2 { font-size: clamp(1.4rem, 4vw, 1.8rem); }
+.coll-head h2 .chip { margin-left: .5rem; vertical-align: middle; font-family: var(--font-body); }
+.coll-head p { color: var(--muted); }
+.coll-head p strong { color: var(--ink); }
 
 /* ===== Cabeceras de examen ===== */
 .topline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; margin-bottom: 1rem; }
@@ -258,7 +267,7 @@ const EXAMS = [
   titulo: "El cumpleaños de Lucía",
   tema: "Una fiesta en familia",
   texto: `
-El [[sabado|sábado|c|Es una palabra esdrújula (sá-ba-do): las esdrújulas siempre llevan tilde.]] pasado fue el [[cumple años|cumpleaños|p|Es una sola palabra: cumpleaños.]] de mi prima [[Lucia|Lucía|c|Hiato: la í es la sílaba fuerte y lleva tilde (Lu-cí-a).]] y toda la familia nos reunimos en su casa. Cuando [[llegue|llegué|c|Es una palabra aguda acabada en vocal: lleva tilde.]], [[habían|había|c|El verbo haber, cuando indica que algo existe, va siempre en singular: había globos, había muchas personas.]] globos de colores por todas partes y la mesa estaba llena de [[vocadillos|bocadillos|c|Se escribe con b, porque viene de «boca».]]. Mi tía Carmen me [[pregunto|preguntó|c|Es una palabra aguda acabada en vocal: lleva tilde.]][[; ¿quieres ayudarme a colgar la guirnalda?|: «¿Quieres ayudarme a colgar la guirnalda?»|c|Después de un verbo como «preguntó» van dos puntos, no punto y coma. La pregunta empieza con mayúscula y se pone entre comillas.]] Le dije que [[si|sí|c|Cuando se usa para decir que sí, lleva tilde.]], aunque no sabía [[como|cómo|c|Es una pregunta indirecta («cómo se hacía»): lleva tilde.]] se hacía. Mi [[tio|tío|c|Hiato: la í es la sílaba fuerte y lleva tilde.]], que es muy alto, [[tubo|tuvo|c|«Tuvo» es del verbo tener. «Tubo» es un cilindro.]] que subirse a una silla [[por que|porque|c|Para dar una causa se escribe junto y sin tilde: porque.]] yo no llegaba al techo.
+El [[sabado|sábado|c|Es una palabra esdrújula (sá-ba-do): las esdrújulas siempre llevan tilde.]] pasado fue el [[cumple años|cumpleaños|p|Es una sola palabra: cumpleaños.]] de mi prima [[Lucia|Lucía|c|Hiato: la í es la sílaba fuerte y lleva tilde (Lu-cí-a).]] y toda la familia nos reunimos en su casa. Cuando [[llegue|llegué|c|Es una palabra aguda acabada en vocal: lleva tilde.]], [[habían|había|c|El verbo haber, cuando indica que algo existe, va siempre en singular: había globos, había muchas personas.]] globos de colores por todas partes y la mesa estaba llena de [[vocadillos|bocadillos|c|Se escribe con b, porque viene de «boca».]]. Mi tía Carmen me [[pregunto|preguntó|c|Es una palabra aguda acabada en vocal: lleva tilde.]][[; ¿quieres ayudarme a colgar la guirnalda?|: «¿Quieres ayudarme a colgar la guirnalda?».|c|Después de un verbo como «preguntó» van dos puntos, no punto y coma. La pregunta empieza con mayúscula, se pone entre comillas y, si la oración acaba ahí, lleva punto después de las comillas.]] Le dije que [[si|sí|c|Cuando se usa para decir que sí, lleva tilde.]], aunque no sabía [[como|cómo|c|Es una pregunta indirecta («cómo se hacía»): lleva tilde.]] se hacía. Mi [[tio|tío|c|Hiato: la í es la sílaba fuerte y lleva tilde.]], que es muy alto, [[tubo|tuvo|c|«Tuvo» es del verbo tener. «Tubo» es un cilindro.]] que subirse a una silla [[por que|porque|c|Para dar una causa se escribe junto y sin tilde: porque.]] yo no llegaba al techo.
 
 A las cinco de la tarde [[llego|llegó|c|Es una palabra aguda acabada en vocal: lleva tilde.]] el pastel. Lucía [[soplo|sopló|c|Es una palabra aguda acabada en vocal: lleva tilde.]] las velas y pidió un deseo en voz baja, pero todos [[sabiamos|sabíamos|c|Hiato: la í es la sílaba fuerte y lleva tilde (sa-bí-a-mos).]] [[que|qué|c|Es una pregunta indirecta («qué había pedido»): lleva tilde.]] había pedido: un perro. [[Despues|Después|c|Es una palabra aguda acabada en -s: lleva tilde.]] abrió los regalos. Yo le [[abía|había|c|El verbo haber siempre se escribe con h.]] comprado un libro de aventuras y ella me [[dió|dio|c|Los monosílabos no llevan tilde: dio, fue, vio, fui.]] un abrazo enorme. Mi hermano pequeño, en cambio, se puso a llorar porque quería abrir también los paquetes de [[los de más|los demás|p|«Los demás» significa «los otros». «De más» significa «de sobra»: he puesto sal de más.]].
 
@@ -294,7 +303,7 @@ Entramos juntos en clase de Lengua. El profesor, [[Don|don|p|Los tratamientos co
 
 A la [[ora|hora|c|Hora lleva h. «Ora» es del verbo orar (rezar).]] del recreo encontré por fin a Daniel. Le pregunté: «[[Dónde estabas?|¿Dónde estabas?|c|Las preguntas se abren con ¿ y se cierran con ?.]]». Me dijo que a [[el|él|c|Es el pronombre personal (= a ese chico): lleva tilde. «El» artículo no la lleva: el libro.]] también le había tocado en la misma clase que Alba y exclamó: «[[Qué suerte!|¡Qué suerte!|c|Las exclamaciones se abren con ¡ y se cierran con !.]]». Volvimos a casa contentos.
 
-Al llegar, mi madre me preguntó[[; ¿has hecho amigos?|: «¿Has hecho amigos?»|c|Después de un verbo como «preguntó» van dos puntos, no punto y coma. La pregunta empieza con mayúscula y se pone entre comillas.]] Le contesté que ya tenía tres. Creo que este curso va a ser mejor de lo que pensaba.
+Al llegar, mi madre me preguntó[[; ¿has hecho amigos?|: «¿Has hecho amigos?».|c|Después de un verbo como «preguntó» van dos puntos, no punto y coma. La pregunta empieza con mayúscula, se pone entre comillas y, si la oración acaba ahí, lleva punto después de las comillas.]] Le contesté que ya tenía tres. Creo que este curso va a ser mejor de lo que pensaba.
 `
 },
 {
@@ -400,6 +409,174 @@ Por cierto, ¿recuerdas a mi [[ex profesor|exprofesor|p|El prefijo ex- (el que y
 
 Lucas
 `
+},
+{
+  id: 11, nivel: 1,
+  titulo: "El torneo de videojuegos",
+  tema: "Seis mandos, una tormenta y una final",
+  texto: `
+El [[Viernes|viernes|c|Los días de la semana se escriben con minúscula.]] por la tarde organizamos un torneo de videojuegos en casa de Álex. [[Eramos|Éramos|c|Es esdrújula (É-ra-mos): las esdrújulas siempre llevan tilde, también con mayúscula.]] seis y cada uno trajo su mando. La madre de Álex nos dejó el [[salon|salón|c|Es aguda acabada en -n: lleva tilde.]] con una condición: que no [[gritaramos|gritáramos|c|Es esdrújula (gri-tá-ra-mos): siempre lleva tilde.]]. [[Asique|Así que|c|Se escribe en dos palabras: así que. Truco: si puedes decir «así pues», van separadas.]] prometimos portarnos bien, aunque ella no se lo [[crelló|creyó|c|El verbo creer hace creyó, con y: creyó, leyó, oyó. Nunca con ll.]] del todo.
+
+Álex [[enchufo|enchufó|c|Es aguda acabada en vocal: lleva tilde. Sin tilde, «enchufo» es «yo enchufo».]] la consola y [[elijió|eligió|c|Elegir se escribe con g delante de e, i: eligió, elegimos. Solo cambia a j delante de a, o: elijo, elija.]] el juego de fútbol. Primero jugamos Hugo y yo. Iba ganando dos a cero, pero en el último minuto Hugo marcó tres goles seguidos. Le pregunté[[; ¿has hecho trampa?|: «¿Has hecho trampa?».|c|Después de «le pregunté» van dos puntos, no punto y coma. La pregunta va entre comillas y empieza con mayúscula. Como la oración acaba ahí, va punto después de las comillas.]] Él se [[rió|rio|p|Desde 2010, «rio» se escribe sin tilde: para la ortografía es una sola sílaba, como fue, dio o vio.]] y me dijo que era [[cuestion|cuestión|c|Es aguda acabada en -n: lleva tilde.]] de [[tactica|táctica|c|Es esdrújula (tác-ti-ca): siempre lleva tilde.]].
+
+Luego le tocó a Marta, que es la mejor de todos, y ganó cuatro partidas seguidas. [[Derrepente|De repente|c|Se escribe en dos palabras y con una sola r: de repente.]], se fue la luz y la pantalla se quedó en negro. [[Habia|Había|c|Hiato: la í es la sílaba fuerte y lleva tilde (ha-bí-a).]] una tormenta muy fuerte y todo el barrio se quedó a oscuras. [[Tubimos|Tuvimos|c|Es del verbo tener y se escribe con v: tuve, tuvo, tuvimos. «Tubo» con b es un cilindro.]] que esperar casi media [[ora|hora|c|Hora (de reloj) lleva h. «Ora» es del verbo orar.]]. Mientras tanto, Hugo [[cojió|cogió|c|Coger se escribe con g: cogió, cogemos. Solo cambia a j delante de a, o: cojo, coja.]] una baraja [[de el|del|c|«De» + «el» se une siempre: del.]] cajón y jugamos a las cartas con las linternas de los móviles.
+
+Cuando [[volvio|volvió|c|Es aguda acabada en vocal: lleva tilde.]] la luz, el torneo [[continuo|continuó|p|Es aguda acabada en vocal: lleva tilde (con-ti-nuó). Sin tilde, «continuo» es un adjetivo: un ruido continuo.]]. La final fue entre Marta y yo. Estaba tan [[nerbioso|nervioso|c|Se escribe con v: nervio, nervioso.]] que me sudaban las manos y perdí por un solo gol. Marta levantó el mando como si fuera una copa y dijo: «[[Gracias chicos|Gracias, chicos|p|Cuando nombramos a la persona a la que hablamos (vocativo), se separa con coma: Gracias, chicos.]], ha sido el mejor torneo de la [[istoria|historia|c|Historia lleva h, como histórico.]]». [[A el|Al|c|«A» + «el» se une siempre: al.]] final, la madre de Álex trajo pizza para todos y nadie se [[acordo|acordó|c|Es aguda acabada en vocal: lleva tilde.]] de que habíamos gritado [[muchisimo|muchísimo|c|Es esdrújula (mu-chí-si-mo): siempre lleva tilde.]]. [[Aver|A ver|c|«A ver» (de mirar o comprobar) se escribe en dos palabras.]] si el mes que viene [[tambien|también|c|Es aguda acabada en -n: lleva tilde.]] nos deja repetir.
+`
+},
+{
+  id: 12, nivel: 1,
+  titulo: "Mi primer concierto",
+  tema: "Entradas pagadas con mis ahorros",
+  texto: `
+Hace un mes [[consegui|conseguí|c|Es aguda acabada en vocal: lleva tilde.]] dos entradas para el concierto de mi grupo favorito. Las compré con el dinero que [[avía|había|c|El verbo haber siempre lleva h y se escribe con b: había.]] ahorrado durante todo el verano, [[asi que|así que|c|«Así» es aguda acabada en vocal: lleva tilde. Y va separado de «que».]] para mí eran un tesoro. Invité a mi amigo Leo, que [[tanbién|también|c|Antes de b y p se escribe siempre m: también, tampoco, ambos.]] es fan, y quedamos en ir juntos en el [[autobus|autobús|c|Es aguda acabada en -s: lleva tilde.]] de las siete.
+
+El [[Sábado|sábado|c|Los días de la semana se escriben con minúscula.]] llegamos dos horas antes y ya había una cola enorme. «[[Haber|A ver|c|«A ver» (de mirar o comprobar) va separado y sin h. «Haber» es el verbo: puede haber cola.]] si abren pronto», decía Leo, que no paraba de mirar el [[relog|reloj|c|Reloj termina en j. En plural: relojes.]]. Por fin se abrieron las puertas y corrimos [[hasia|hacia|c|«Hacia» (dirección) se escribe con c.]] el escenario. Nos colocamos en la tercera fila, justo delante [[de el|del|c|«De» + «el» se une siempre: del.]] guitarrista.
+
+Cuando se apagaron las luces, el [[publico|público|c|Es esdrújula (pú-bli-co): lleva tilde. «Publico» es «yo publico» y «publicó» es «él publicó».]] empezó a gritar. La cantante salió vestida de rojo y [[saludo|saludó|c|Es aguda acabada en vocal: lleva tilde.]] a todo el mundo: «¡[[Hola Madrid|Hola, Madrid|p|Cuando nombramos a quien hablamos (vocativo), va separado con coma: Hola, Madrid.]]!». Durante dos horas cantamos, saltamos y nos quedamos sin voz. En una canción lenta, todos encendimos la linterna del móvil y el pabellón parecía un cielo lleno de [[estreyas|estrellas|c|Se escribe con ll: estrella.]].
+
+A la salida [[ubo|hubo|c|Es del verbo haber: lleva h.]] tanta gente que perdimos el último autobús. Mi padre [[tubo|tuvo|c|«Tuvo» es del verbo tener y va con v. «Tubo» con b es un cilindro.]] que venir a buscarnos en coche. Cuando nos [[vió|vio|c|Los monosílabos no llevan tilde: vio, fue, dio, vi.]], nos preguntó[[; ¿qué tal ha ido?|: «¿Qué tal ha ido?».|c|Después de «preguntó» van dos puntos, no punto y coma. La pregunta va entre comillas y con mayúscula. Como la oración acaba ahí, va punto después de las comillas.]] Leo, que estaba afónico, [[contesto|contestó|c|Es aguda acabada en vocal: lleva tilde.]] con el pulgar hacia arriba. Luego le preguntó a mi padre: «¿Tú [[fuistes|fuiste|p|La forma correcta es «fuiste», sin -s final: tú fuiste, tú dijiste, tú viniste.]] alguna vez a un concierto así?».
+
+Mi padre [[sonrio|sonrió|c|Es aguda acabada en vocal: lleva tilde.]] y nos contó que sí, hace muchos años, y que [[todavia|todavía|c|Hiato: la í es la sílaba fuerte y lleva tilde (to-da-ví-a).]] guarda la entrada en un [[cajon|cajón|c|Es aguda acabada en -n: lleva tilde.]]. [[Despues|Después|c|Es aguda acabada en -s: lleva tilde.]] puso la radio y [[bolvimos|volvimos|c|Volver se escribe con v.]] a casa cantando los tres. Ha sido la mejor noche de mi vida. [[Ojala|Ojalá|c|Es aguda acabada en vocal: lleva tilde.]] [[halla|haya|p|«Haya» es del verbo haber (que haya). «Halla» es del verbo hallar (encontrar). Truco: si puedes poner «encuentra», es halla.]] otro concierto pronto.
+`
+},
+{
+  id: 13, nivel: 1,
+  titulo: "Mudanza al quinto piso",
+  tema: "Cajas, un ascensor roto y un vecino nuevo",
+  texto: `
+En [[Julio|julio|c|Los meses se escriben con minúscula.]] nos mudamos a un piso nuevo en el centro. Mi madre [[empaqueto|empaquetó|c|Es aguda acabada en vocal: lleva tilde.]] la cocina, mi padre los libros y yo mi [[avitación|habitación|c|Habitación lleva h y b, como habitar y habitante.]]. Al final [[teniamos|teníamos|c|Hiato: la í es la sílaba fuerte y lleva tilde (te-ní-a-mos).]] más de cincuenta cajas, y algunas pesaban [[cómo|como|p|Aquí «como» compara (pesaban como piedras): no lleva tilde. Solo la lleva en preguntas y exclamaciones: ¿cómo estás?]] piedras.
+
+El día de la mudanza, el ascensor se [[estropeo|estropeó|c|Es aguda acabada en vocal: lleva tilde.]]. Vivimos en un quinto, [[asique|así que|c|Se escribe en dos palabras: así que. Truco: si puedes decir «así pues», van separadas.]] tuvimos que subirlo todo por la escalera. A mitad de camino me senté en un escalón y [[dije; ¿por qué no nos mudamos a un bajo?|dije: «¿Por qué no nos mudamos a un bajo?».|c|Después de «dije» van dos puntos, no punto y coma. La pregunta va entre comillas y empieza con mayúscula. Como la oración acaba ahí, va punto después de las comillas.]] Mi madre se [[hechó|echó|c|«Echar» (echarse a reír) no lleva h. «Hecho» es del verbo hacer.]] a [[reir|reír|c|Hiato: la í es la sílaba fuerte y lleva tilde (re-ír).]].
+
+[[Entonses|Entonces|c|Entonces se escribe con c.]] se abrió una puerta y salió un chico de mi edad. Se llamaba Iker y [[vivia|vivía|c|Hiato: la í es la sílaba fuerte y lleva tilde (vi-ví-a).]] en el piso de al lado. «¿Os ayudo?», [[pregunto|preguntó|c|Es aguda acabada en vocal: lleva tilde.]]. Sin esperar respuesta, [[cojió|cogió|c|Coger se escribe con g: cogió, cogemos. Solo cambia a j delante de a, o: cojo.]] una caja y la subió de dos en dos escalones. [[Despues|Después|c|Es aguda acabada en -s: lleva tilde.]] [[bajo|bajó|p|Aquí es el verbo en pasado (él bajó): aguda acabada en vocal, lleva tilde. Sin tilde, «bajo» es «yo bajo» o «una persona baja».]] su [[ermano|hermano|c|Hermano lleva h.]] y entre todos lo subimos en una hora.
+
+Por la noche, la casa era un caos: cajas por todas partes, ropa [[en cima de|encima de|c|«Encima» se escribe en una sola palabra.]] las sillas y ni una cuchara [[linpia|limpia|c|Antes de p y b siempre se escribe m: limpia, también, ambos.]]. Pedimos pizza y cenamos sentados en el suelo [[de el|del|c|«De» + «el» se une siempre: del.]] salón. Mi padre [[invito|invitó|c|Es aguda acabada en vocal: lleva tilde.]] a Iker y hablamos de series, de música y del instituto. Resulta que [[bamos|vamos|c|«Vamos» es del verbo ir: se escribe con v, como voy, vas, van.]] a ir a la misma clase. [[Talvez|Tal vez|c|Se escribe en dos palabras: tal vez.]] no ha sido tan mala idea mudarnos [[aqui|aquí|c|Es aguda acabada en vocal: lleva tilde.]].
+
+Antes de irse, Iker me dijo: «[[Hasta mañana vecino|Hasta mañana, vecino|p|Cuando nombramos a la persona a la que hablamos (vocativo), se separa con coma: Hasta mañana, vecino.]]». Me fui a dormir agotado pero contento. Mi cama aún no estaba montada, [[a sí|así|p|«Así» es una sola palabra y lleva tilde (aguda acabada en vocal).]] que dormí en un [[colchon|colchón|c|Es aguda acabada en -n: lleva tilde.]] en el suelo, rodeado de cajas. Fue la primera noche en mi nueva [[abitación|habitación|c|Habitación lleva h, como habitar. Es la misma palabra del principio, escrita mal de otra manera: ¡ojo!]].
+`
+},
+{
+  id: 14, nivel: 2,
+  titulo: "Viaje de fin de curso",
+  tema: "Cinco días en Roma con la clase",
+  texto: `
+En [[Abril|abril|c|Los meses se escriben con minúscula.]] hicimos el viaje de fin de curso a Roma. Salimos [[de el|del|c|«De» + «el» se une siempre: del.]] aeropuerto a las seis de la mañana y la mitad de la clase se [[durmio|durmió|c|Es aguda acabada en vocal: lleva tilde.]] en el avión. Yo no pude, porque era la primera vez que [[viajava|viajaba|c|El imperfecto de los verbos en -ar se escribe con b: viajaba, cantaba, jugaban.]] al [[estrangero|extranjero|c|Se escribe con x y con j: extranjero.]].
+
+El primer día visitamos el Coliseo. La guía nos [[conto|contó|c|Es aguda acabada en vocal: lleva tilde.]] que allí luchaban los gladiadores delante de miles de personas. Mi amigo Dani, que siempre está de broma, preguntó si los gladiadores [[tenian|tenían|c|Hiato: la í es la sílaba fuerte y lleva tilde (te-ní-an).]] vacaciones. Nadie se rio, [[a parte de|aparte de|p|«Aparte» (además de, excepto) se escribe en una sola palabra: aparte de él.]] él.
+
+Por la tarde fuimos a la Fontana de Trevi. Dicen que, si [[hechas|echas|c|«Echar» (tirar, lanzar) no lleva h: echas una moneda. «Hecho» es del verbo hacer.]] una moneda de espaldas, [[volveras|volverás|c|Es aguda acabada en -s: lleva tilde.]] a Roma. Yo eché dos, por si acaso. Lo mejor del viaje fue, [[sobretodo|sobre todo|p|«Sobre todo» (especialmente) va en dos palabras. «Sobretodo» junto es un abrigo.]], la comida: pizza, pasta y unos helados [[buenisimos|buenísimos|c|Es esdrújula (bue-ní-si-mos): siempre lleva tilde.]].
+
+La tercera noche, [[Dani y Rubén, se escaparon|Dani y Rubén se escaparon|p|Nunca se pone coma entre el sujeto (Dani y Rubén) y su verbo (se escaparon), aunque el sujeto sea largo.]] de la habitación para comprar patatas en una tienda que estaba [[alado|al lado|c|Se escribe en dos palabras: al lado.]] del hotel. El profesor los pilló en el pasillo y les [[dijo; ¿se puede saber qué hacéis aquí?|dijo: «¿Se puede saber qué hacéis aquí?».|c|Después de «les dijo» van dos puntos, no punto y coma. La pregunta va entre comillas y empieza con mayúscula. Como la oración acaba ahí, va punto después de las comillas.]] Dani [[contesto|contestó|c|Es aguda acabada en vocal: lleva tilde.]] muy serio que se [[aburrian|aburrían|c|Hiato: la í es la sílaba fuerte y lleva tilde (a-bu-rrí-an).]]. Al día siguiente tuvieron que [[recojer|recoger|c|Recoger se escribe con g, como coger. Solo cambia a j delante de a, o: recojo.]] las bandejas del desayuno de todo el grupo.
+
+El último día, antes de ir al aeropuerto, no encontraba mi cartera. La busqué por todas partes [[asta|hasta|c|«Hasta» lleva h. «Asta» es el palo de una bandera.]] que apareció en el fondo de la maleta, debajo de los calcetines sucios. ¡Qué [[verguenza|vergüenza|c|Lleva diéresis (ver-güen-za): sin ella, la u no sonaría.]]! En el avión de vuelta, Dani me preguntó: «¿Tú [[dijistes|dijiste|p|La forma correcta es «dijiste», sin -s final: tú dijiste, tú fuiste, tú hiciste.]] que [[volverias|volverías|c|Hiato: la í es la sílaba fuerte y lleva tilde (vol-ve-rí-as).]]?». Le contesté que sí, [[porsupuesto|por supuesto|c|Se escribe en dos palabras: por supuesto.]]. Para algo [[heché|eché|c|«Echar» no lleva h: eché dos monedas.]] dos monedas en la fuente. [[Mas|Más|c|Cuando indica cantidad, «más» lleva tilde. «Mas» sin tilde significa «pero».]] de una semana [[despues|después|c|Es aguda acabada en -s: lleva tilde.]], [[aun|aún|p|Lleva tilde cuando significa «todavía»: aún sueño con aquella pizza. Sin tilde significa «incluso»: aun así.]] sueño con aquella pizza.
+`
+},
+{
+  id: 15, nivel: 2,
+  titulo: "Mi primer trabajo de verano",
+  tema: "Camarero en el chiringuito de mi tío",
+  texto: `
+Este verano [[trabaje|trabajé|c|Es aguda acabada en vocal: lleva tilde. Sin tilde, «trabaje» es «que yo trabaje».]] por primera vez. Mi tío Ramón tiene un chiringuito en la playa y me [[ofrecio|ofreció|c|Es aguda acabada en vocal: lleva tilde.]] ayudarle en [[Agosto|agosto|c|Los meses se escriben con minúscula.]]. Me pagaba poco, pero me pareció una oportunidad [[increible|increíble|c|Hiato: la í es la sílaba fuerte y lleva tilde (in-cre-í-ble).]].
+
+El primer día [[llegue|llegué|c|Es aguda acabada en vocal: lleva tilde.]] a las nueve. Mi tío me dio un delantal y me [[explico|explicó|c|Es aguda acabada en vocal: lleva tilde.]] cómo [[llebar|llevar|c|Llevar se escribe con v.]] la bandeja sin tirar nada. Parece fácil, pero no lo es: en la segunda mesa se me [[callo|cayó|c|«Cayó» es del verbo caer. «Calló» es del verbo callar (no hablar).]] un vaso de zumo encima de una señora. Menos mal que era de naranja y no de tomate.
+
+Por la tarde [[havía|había|c|El verbo haber siempre se escribe con h y con b: había.]] tanta gente que no [[dava|daba|c|El imperfecto de los verbos en -ar se escribe con b: daba, estaba, llevaba.]] abasto. Un cliente me pidió cuatro cafés y dos [[tes|tés|p|El té (la bebida) lleva tilde para distinguirlo de te (pronombre: te quiero). En plural la mantiene: tés.]]. Otro me [[gritó; ¿me traes la cuenta o qué?|gritó: «¿Me traes la cuenta o qué?».|c|Después de «gritó» van dos puntos, no punto y coma. La pregunta va entre comillas y empieza con mayúscula. Como la oración acaba ahí, va punto después de las comillas.]] Mi tío me dijo que no me lo tomara mal, que [[asi|así|c|Es aguda acabada en vocal: lleva tilde.]] es la [[ostelería|hostelería|c|Hostelería lleva h, como hotel y hostal.]].
+
+[[A el|Al|c|«A» + «el» se une siempre: al.]] tercer día ya me sabía el menú de memoria. Aprendí a preparar granizados, a partir el [[yelo|hielo|c|Hielo se escribe con h y con i: hielo, helado, helar.]] y a sonreír aunque [[estubiera|estuviera|c|Las formas de estar con este sonido van con v: estuve, estuvo, estuviera.]] agotado. Un [[Domingo|domingo|c|Los días de la semana se escriben con minúscula.]] vinieron mis padres y me [[trageron|trajeron|c|Los verbos acabados en -traer hacen el pasado con j: traje, trajo, trajeron.]] una gorra porque decían que me iba a quemar.
+
+Una tarde apareció un grupo de chicos de mi instituto. Uno de ellos me miró y dijo: «¿[[Enserio|En serio|c|Se escribe en dos palabras: en serio, igual que en broma.]] trabajas aquí?». Se sentaron, empezaron a hacer ruido y mi tío les dijo: «[[Callaros|Callaos|p|El imperativo de vosotros con «os» pierde la d: callaos, sentaos, levantaos. «Callaros» (con r) es incorrecto.]] un poco, chicos, que hay más clientes». [[Asique|Así que|c|Se escribe en dos palabras: así que.]] se callaron y me dejaron una buena propina.
+
+El último día, mi tío me dio un sobre con el sueldo y un abrazo. Con el dinero me compré unas [[sapatillas|zapatillas|c|Zapato y zapatilla se escriben con z.]]. Ahora estoy en clase y, aunque parezca raro, [[hecho|echo|p|«Echar de menos» se escribe sin h: echo de menos. «Hecho» es del verbo hacer.]] de menos el chiringuito. [[Osea|O sea|c|Se escribe en dos palabras: o sea.]], echo de menos la playa, no los vasos rotos. [[Haber|A ver|c|«A ver» (de comprobar) va separado y sin h. «Haber» es el verbo.]] si el verano que viene mi tío me vuelve a llamar. [[Mi tío y mi tía, dicen|Mi tío y mi tía dicen|p|Nunca se pone coma entre el sujeto (mi tío y mi tía) y el verbo (dicen).]] que sí, pero que tengo que practicar con la bandeja.
+`
+},
+{
+  id: 16, nivel: 2,
+  titulo: "La feria de ciencias",
+  tema: "Un volcán, un dron y una profesora salpicada",
+  texto: `
+Para la feria de ciencias del instituto, Nora, Samuel y yo decidimos construir un volcán que [[hechara|echara|c|«Echar» (lanzar) no lleva h. «Hecho» es del verbo hacer.]] lava. Bueno, lava de verdad no: era una [[reación|reacción|c|Lleva cc: reacción. Truco: si en la familia hay una palabra con -ct- (reactivo), se escribe cc.]] [[quimica|química|c|Es esdrújula (quí-mi-ca): siempre lleva tilde.]] con vinagre y bicarbonato. Estuvimos dos semanas [[travajando|trabajando|c|Trabajar se escribe con b.]] por las tardes en el garaje de Samuel.
+
+La montaña la hicimos con [[periodicos|periódicos|c|Es esdrújula (pe-rió-di-cos): siempre lleva tilde.]] viejos y pegamento, y la pintamos de gris oscuro. Nora [[dibujo|dibujó|c|Es aguda acabada en vocal: lleva tilde. Sin tilde, «dibujo» es un nombre: un dibujo.]] unas grietas rojas que parecían de fuego. [[Quedo|Quedó|c|Es aguda acabada en vocal: lleva tilde. Sin tilde, «quedo» es «yo quedo».]] tan bien que la madre de Samuel quiso hacerle una foto.
+
+El día de la feria, el [[jimnasio|gimnasio|c|Gimnasio se escribe con g.]] estaba lleno de mesas. [[Abía|Había|c|El verbo haber siempre se escribe con h.]] un robot que [[servia|servía|c|Hiato: la í es la sílaba fuerte y lleva tilde (ser-ví-a).]] agua, una maqueta del sistema solar y hasta un dron que [[volava|volaba|c|Volar se escribe con v, pero el imperfecto de los verbos en -ar termina en -aba: volaba.]] solo. Cuando llegó el jurado, Samuel [[empezo|empezó|c|Es aguda acabada en vocal: lleva tilde.]] a explicar el proyecto, pero se puso tan nervioso que se le [[olvido|olvidó|c|Es aguda acabada en vocal: lleva tilde.]] todo.
+
+[[Asique|Así que|c|Se escribe en dos palabras: así que. Truco: si puedes decir «así pues», van separadas.]] seguí yo. Les conté [[porque|por qué|c|Es una pregunta indirecta («por qué reaccionan»): dos palabras y con tilde.]] el vinagre y el bicarbonato reaccionan juntos y les [[pregunté; ¿quieren verlo?|pregunté: «¿Quieren verlo?».|c|Después de «les pregunté» van dos puntos, no punto y coma. La pregunta va entre comillas y empieza con mayúscula. Como la oración acaba ahí, va punto después de las comillas.]] Eché el vinagre y la lava salió con tanta fuerza que [[salpico|salpicó|c|Es aguda acabada en vocal: lleva tilde.]] a una profesora. [[Talvez|Tal vez|c|Se escribe en dos palabras: tal vez.]] pusimos demasiado bicarbonato. La profesora, en vez de enfadarse, se [[rió|rio|p|Desde 2010, «rio» se escribe sin tilde: para la ortografía es una sola sílaba, como fue, dio o vio.]] y dijo que era el volcán más realista de la feria.
+
+No ganamos el primer premio, [[si no|sino|c|«Sino» (junto) contrapone: no A, sino B. «Si no» (separado) es una condición: si no vienes, me enfado.]] el segundo. El primero fue para el dron, que [[ademas|además|c|Es aguda acabada en -s: lleva tilde.]] [[grabava|grababa|c|Grabar se escribe con b, y el imperfecto de los verbos en -ar termina en -aba: grababa.]] vídeos desde el aire. [[A parte|Aparte|p|«Aparte» (además de) se escribe en una sola palabra: aparte del diploma.]] del diploma, nos dieron un microscopio para el laboratorio [[de el|del|c|«De» + «el» se une siempre: del.]] instituto.
+
+Nora ya está pensando en el proyecto del año que viene: un horno solar que caliente la comida como un [[micro ondas|microondas|p|Los prefijos como micro- se escriben unidos a la palabra: microondas, microbús.]]. Samuel dice que esta vez hablará él, aunque se tenga que aprender el discurso de memoria. Yo solo espero que no [[halla|haya|p|«Haya» es del verbo haber (que haya). «Halla» es del verbo hallar (encontrar).]] más profesoras salpicadas. [[Mi compañera Nora y su hermano, han|Mi compañera Nora y su hermano han|p|Nunca se pone coma entre el sujeto (Nora y su hermano) y el verbo (han hecho).]] hecho ya los primeros dibujos del horno.
+`
+},
+{
+  id: 17, nivel: 2,
+  titulo: "Aprendiendo a esquiar",
+  tema: "Tres días de nieve y muchas caídas",
+  texto: `
+En las vacaciones de Navidad fuimos a esquiar a la sierra con mis primos. Yo no había esquiado nunca, [[asíque|así que|c|Se escribe en dos palabras: así que. Truco: si puedes decir «así pues», van separadas.]] mis padres me apuntaron a un curso de tres días. La monitora, que se llamaba Irene, nos [[reunio|reunió|c|Es aguda acabada en vocal: lleva tilde.]] a los principiantes [[a bajo|abajo|p|«Abajo» se escribe en una sola palabra, igual que arriba o adelante.]] del todo, junto a la pista más fácil. [[Hacia|Hacía|p|«Hacía» (del verbo hacer) lleva tilde: hacía frío. «Hacia» indica dirección: hacia la pista.]] un [[frio|frío|c|Hiato: la í es la sílaba fuerte y lleva tilde (frí-o).]] tremendo y no paraba de [[nebar|nevar|c|Nevar se escribe con v, como nieve.]].
+
+Lo primero que nos [[enseño|enseñó|c|Es aguda acabada en vocal: lleva tilde. Sin tilde, «enseño» es «yo enseño».]] fue a caernos. «Si os [[caeis|caéis|c|Es aguda acabada en -s: lleva tilde (ca-éis).]], doblad las rodillas y no [[estireis|estiréis|c|Es aguda acabada en -s: lleva tilde (es-ti-réis).]] los brazos», nos dijo. Yo me caí unas veinte veces. En una de ellas se me [[enrredaron|enredaron|p|Después de n, l o s, la r suena fuerte pero se escribe una sola: enredar, alrededor, Israel.]] los esquís y acabé con la cara en la nieve.
+
+[[Mi primo Álvaro y su hermana, bajaron|Mi primo Álvaro y su hermana bajaron|p|Nunca se pone coma entre el sujeto (mi primo Álvaro y su hermana) y el verbo (bajaron).]] a mi lado como si nada. Álvaro me [[gritó; ¿quieres que te ayude?|gritó: «¿Quieres que te ayude?».|c|Después de «me gritó» van dos puntos, no punto y coma. La pregunta va entre comillas y empieza con mayúscula. Como la oración acaba ahí, va punto después de las comillas.]] Le dije que no, que podía yo solo. Me [[levante|levanté|c|Es aguda acabada en vocal: lleva tilde.]] y lo intenté otra vez. Mi prima me animó desde lejos: «¡[[Ánimo campeón|Ánimo, campeón|p|Cuando nombramos a la persona a la que hablamos (vocativo), se separa con coma: Ánimo, campeón.]]!».
+
+El segundo día ya bajaba la pista verde sin caerme. Por la tarde subimos [[a el|al|c|«A» + «el» se une siempre: al.]] remonte por primera vez. Desde arriba se [[veian|veían|c|Hiato: la í es la sílaba fuerte y lleva tilde (ve-í-an).]] los pueblos [[de el|del|c|«De» + «el» se une siempre: del.]] valle, pequeños como de juguete. El tercer día, Irene nos [[dirijió|dirigió|c|Dirigir se escribe con g: dirigió, dirigimos. Solo cambia a j delante de a y o: dirijo.]] por una pista azul. Yo [[hiba|iba|c|El verbo ir no lleva h ni b: iba, ibas, íbamos.]] el último del grupo, pero llegué sin caerme ni una sola vez.
+
+Por las tardes, [[despues|después|c|Es aguda acabada en -s: lleva tilde.]] de esquiar, [[tomabamos|tomábamos|c|Es esdrújula (to-má-ba-mos): lleva tilde.]] un chocolate caliente en la cafetería. En la tienda me compré un [[pinguino|pingüino|c|Lleva diéresis (pin-güi-no) para que suene la u.]] de peluche con gorro de lana. El [[ultimo|último|c|Es esdrújula (úl-ti-mo): siempre lleva tilde.]] día, Irene nos dio un diploma y nos dijo que [[habiamos|habíamos|c|Hiato: la í es la sílaba fuerte y lleva tilde (ha-bí-a-mos).]] mejorado [[muchisimo|muchísimo|c|Es esdrújula (mu-chí-si-mo): siempre lleva tilde.]]. Me dolían las piernas, los brazos y hasta las orejas, pero ya estoy deseando volver. [[Talvez|Tal vez|c|Se escribe en dos palabras: tal vez.]] el año que viene pueda bajar con mis primos [[sinque|sin que|c|Se escribe en dos palabras: sin que.]] tengan que esperarme.
+`
+},
+{
+  id: 18, nivel: 3,
+  titulo: "La radio del instituto",
+  tema: "Entrevista a una escritora",
+  texto: `
+Este trimestre me apunté a la radio del instituto. Cada [[Jueves|jueves|c|Los días de la semana se escriben con minúscula.]] hacemos un programa de media hora que se oye por los altavoces [[de el|del|c|«De» + «el» se une siempre: del.]] patio durante el recreo. Yo me encargo de las entrevistas.
+
+La semana pasada entrevistamos a Lucía Ferrer, una [[ex alumna|exalumna|p|El prefijo ex- se escribe unido a la palabra: exalumna, exnovio, expresidente.]] del instituto que acaba de sacar su primera novela. Antes de la entrevista preparé el [[guión|guion|p|Desde 2010, «guion» va sin tilde: para la ortografía es una sola sílaba, como «truhan» o «rio».]] con mucho cuidado y lo repasé con mi compañera Inés.
+
+Lucía llegó puntual. Nada más sentarse, le [[pregunté; ¿cuándo empezó a escribir?|pregunté: «¿Cuándo empezó a escribir?».|c|Después de «le pregunté» van dos puntos, no punto y coma. La pregunta va entre comillas y empieza con mayúscula. Como la oración acaba ahí, va punto después de las comillas.]] Me [[contesto|contestó|c|Es aguda acabada en vocal: lleva tilde.]] que de pequeña, en un cuaderno que todavía guarda. «Mi primera historia la [[publique|publiqué|c|Es aguda acabada en vocal: lleva tilde (pu-bli-qué). «Publique» sin tilde es «que yo publique».]] en la revista del instituto, con catorce años», nos [[conto|contó|c|Es aguda acabada en vocal: lleva tilde.]].
+
+Le pregunté [[tambien|también|c|Es aguda acabada en -n: lleva tilde.]] [[porque|por qué|c|Es una pregunta indirecta: se escribe en dos palabras y con tilde.]] su novela usa un [[lenguage|lenguaje|c|Las palabras acabadas en -aje se escriben con j: lenguaje, viaje, garaje.]] tan sencillo. «Porque quiero que me entienda todo el mundo, [[sobretodo|sobre todo|p|«Sobre todo» (especialmente) va en dos palabras. «Sobretodo» junto es un abrigo.]] la gente joven», [[respondio|respondió|c|Es aguda acabada en vocal: lleva tilde.]]. Al final, Inés le preguntó si tenía algún consejo para los que quieren escribir. Lucía se rio y dijo: «[[Leed mucho chicos|Leed mucho, chicos|p|Cuando nombramos a las personas a las que hablamos (vocativo), se separan con coma: Leed mucho, chicos.]], y no tengáis miedo [[a el|al|c|«A» + «el» se une siempre: al.]] papel en blanco».
+
+El programa fue un éxito. El [[publico|público|c|Es esdrújula (pú-bli-co): siempre lleva tilde.]] del patio [[aplaudio|aplaudió|c|Es aguda acabada en vocal: lleva tilde.]] y al día siguiente el director [[publico|publicó|p|Aquí es «él publicó» (pasado): aguda acabada en vocal, con tilde. Hay tres palabras: público (la gente), publico (yo) y publicó (él).]] la entrevista en la web. [[Asique|Así que|c|Se escribe en dos palabras: así que.]] ahora todo el mundo me para por los pasillos. Inés se burla de mí: «¿No [[dijistes|dijiste|p|La forma correcta es «dijiste», sin -s final: tú dijiste, tú fuiste, tú hiciste.]] que te daba [[verguenza|vergüenza|c|Lleva diéresis (ver-güen-za): sin ella, la u no sonaría.]] hablar en [[publico|público|c|Es esdrújula (pú-bli-co): siempre lleva tilde. Fíjate en que «publico» aparece tres veces en el texto, con dos correcciones distintas.]]?».
+
+La próxima semana entrevistaremos a la entrenadora del equipo de baloncesto, que ahora se [[haya|halla|p|«Se halla» es del verbo hallar (encontrarse, estar). «Haya» es del verbo haber: que haya sitio.]] en Valencia con la selección. [[Mis compañeros de la radio y yo, estamos|Mis compañeros de la radio y yo estamos|p|Nunca se pone coma entre el sujeto (mis compañeros y yo) y el verbo (estamos), aunque el sujeto sea largo.]] preparando las preguntas. Esta vez no voy a [[improbisar|improvisar|c|Improvisar se escribe con v.]] nada: quiero que todo salga perfecto, aunque [[se que|sé que|c|Es del verbo saber (yo sé): lleva tilde. Truco: si puedes poner «sabes», lleva tilde.]] siempre hay sorpresas.
+`
+},
+{
+  id: 19, nivel: 3,
+  titulo: "El debate de clase",
+  tema: "¿Móviles en el instituto: sí o no?",
+  texto: `
+El [[Miércoles|miércoles|c|Los días de la semana se escriben con minúscula.]] tuvimos un debate en clase de Lengua sobre si deberían prohibirse los móviles en el instituto. La profesora nos [[dividio|dividió|c|Es aguda acabada en vocal: lleva tilde.]] en dos grupos: unos a favor y otros en contra. A [[mi|mí|c|Después de una preposición (a mí, para mí), el pronombre lleva tilde. «Mi» sin tilde va delante de un nombre: mi móvil.]] me tocó defender los móviles, aunque yo no [[sabia|sabía|c|Hiato: la í es la sílaba fuerte y lleva tilde (sa-bí-a).]] muy bien [[que|qué|c|Es una pregunta indirecta («qué decir»): lleva tilde.]] decir.
+
+Clara [[hablo|habló|c|Es aguda acabada en vocal: lleva tilde. Sin tilde, «hablo» es «yo hablo».]] la primera. Dijo que el móvil nos distrae y que, por su culpa, dormimos menos y leemos menos. Según ella, [[proivirlos|prohibirlos|c|Prohibir lleva h y b: prohibir, prohibido.]] sería lo mejor para todos. Luego me tocó a mí. Estaba tan nervioso que me [[temblava|temblaba|c|El imperfecto de los verbos en -ar se escribe con b: temblaba, estaba, hablaba.]] la voz. Expliqué que el problema no es el móvil, [[si no|sino|c|«Sino» (junto) contrapone: no es A, sino B. «Si no» (separado) es una condición.]] el uso que le damos: sirve para buscar [[imformación|información|c|Antes de f se escribe n, no m: información, enfadar, confiar. La m solo va antes de p y b.]], hacer fotos de la pizarra o consultar el diccionario.
+
+Entonces Marcos levantó la mano y me [[preguntó; ¿y tú cuántas horas lo usas al día?|preguntó: «¿Y tú cuántas horas lo usas al día?».|c|Después de «me preguntó» van dos puntos, no punto y coma. La pregunta va entre comillas y empieza con mayúscula. Como la oración acaba ahí, va punto después de las comillas.]] Me quedé en blanco. [[Tenia|Tenía|c|Hiato: la í es la sílaba fuerte y lleva tilde (te-ní-a).]] que decir la verdad: más de cuatro. Todos se rieron, y hasta la profesora tuvo que aguantarse la risa. Aun así, seguí con mis argumentos. Puse el ejemplo de mi [[avuela|abuela|c|Abuela se escribe con b.]], que vive en un pueblo y gracias al [[movil|móvil|c|Es llana acabada en -l (mó-vil): lleva tilde, como fácil o árbol.]] nos ve todos los [[Domingos|domingos|c|Los días de la semana se escriben con minúscula, también en plural.]].
+
+Cuando terminamos, la profesora [[esplicó|explicó|c|Se escribe con x: explicar, explicó.]] que, para convencer, no basta con tener razón: hay que saber explicarla sin gritar. «[[Con que|Conque|p|«Conque» (junto) significa «así que»: conque ya lo sabéis. «Con que» es preposición + que: me conformo con que vengas.]] ya lo sabéis: argumentos, no gritos», dijo. [[Ademas|Además|c|Es aguda acabada en -s: lleva tilde.]] nos pidió que no interrumpiéramos a los [[de más|demás|p|«Los demás» (los otros) se escribe junto. «De más» separado significa «de sobra»: hay dos sillas de más.]].
+
+Al final votamos y ganaron ellos por un solo voto, [[asique|así que|c|Se escribe en dos palabras: así que.]] no me puedo quejar. [[Clara y los de su grupo, celebraron|Clara y los de su grupo celebraron|p|Nunca se pone coma entre el sujeto (Clara y los de su grupo) y el verbo (celebraron).]] la victoria como si hubieran ganado la Liga. A la salida, Marcos me dijo: «No lo [[hicistes|hiciste|p|La forma correcta es «hiciste», sin -s final: tú hiciste, tú dijiste, tú fuiste.]] nada [[mal compañero|mal, compañero|p|Cuando nombramos a quien hablamos (vocativo), se separa con coma: nada mal, compañero.]]».
+
+[[Mas alla|Más allá|c|«Más» (cantidad) lleva tilde, y «allá» es aguda acabada en vocal: más allá.]] [[de el|del|c|«De» + «el» se une siempre: del.]] resultado, aprendí que es mejor preparar un debate que improvisarlo. La próxima vez buscaré datos, contrastaré las fuentes y llegaré con el móvil apagado. Bueno, [[almenos|al menos|c|Se escribe en dos palabras: al menos.]] en silencio. Mi hermana me regaló una pelota [[anti estrés|antiestrés|p|Los prefijos como anti- se escriben unidos a la palabra: antiestrés, antivirus, antirrobo.]] con una nota: «Para [[tí|ti|p|«Ti» nunca lleva tilde: para ti, a ti. No hay otro «ti» del que distinguirlo.]], para el próximo debate». Creo que la voy a necesitar.
+`
+},
+{
+  id: 20, nivel: 3,
+  titulo: "Diario de la semana de exámenes",
+  tema: "Cinco exámenes y muy pocas horas de sueño",
+  texto: `
+Lunes. Empieza la semana de [[examenes|exámenes|c|Es esdrújula (e-xá-me-nes): lleva tilde. En singular, «examen», no.]]. Hoy tocaba Matemáticas y anoche solo [[dormi|dormí|c|Es aguda acabada en vocal: lleva tilde.]] cinco horas. El [[exámen|examen|p|Es llana acabada en -n: no lleva tilde. En plural sí, porque se vuelve esdrújula: exámenes.]] tenía seis problemas: los cuatro primeros me salieron bien, pero en el quinto me [[equivoque|equivoqué|c|Es aguda acabada en vocal: lleva tilde.]] al despejar la x. [[Haber|A ver|c|«A ver» (de comprobar) va separado y sin h. «Haber» es el verbo.]] qué nota saco.
+
+Martes. Física y Química. En el desayuno, mi madre me [[preguntó; ¿has repasado las fórmulas?|preguntó: «¿Has repasado las fórmulas?».|c|Después de «me preguntó» van dos puntos, no punto y coma. La pregunta va entre comillas y empieza con mayúscula. Como la oración acaba ahí, va punto después de las comillas.]] Le dije que sí, aunque no era del todo verdad. En el autobús [[subrrayé|subrayé|p|Después de sub- la r suena fuerte pero se escribe una sola: subrayar, como alrededor o Enrique.]] las más importantes y las repetí en voz baja hasta que me las [[aprendi|aprendí|c|Es aguda acabada en vocal: lleva tilde.]]. Creo que me salió bien, sobre todo el problema de las [[fuersas|fuerzas|c|Fuerza se escribe con z, como forzar.]].
+
+Miércoles. Día sin examen, en teoría de descanso. Por la tarde quedé con Sergio en la [[viblioteca|biblioteca|c|Biblioteca se escribe con b, como libro.]]. Él me dejó sus esquemas de Historia y yo le ayudé con la [[redación|redacción|c|Lleva cc: redacción, de redactar. Truco: si en la familia hay -ct-, se escribe cc.]] de Lengua. [[Estabamos|Estábamos|c|Es esdrújula (es-tá-ba-mos): lleva tilde.]] tan concentrados que no nos dimos cuenta de que ya [[hiban|iban|c|El verbo ir no lleva h ni b: iba, iban, íbamos.]] a cerrar. [[Huí|Hui|p|Desde 2010, «hui» se escribe sin tilde, como «fui»: para la ortografía es una sola sílaba.]] corriendo para no perder el autobús.
+
+Jueves. Examen de Historia. La primera pregunta era: «Explica el [[por qué|porqué|p|Cuando es un nombre (el porqué = el motivo), se escribe junto y con tilde.]] de la Revolución francesa». Escribí dos [[paginas|páginas|c|Es esdrújula (pá-gi-nas): siempre lleva tilde.]] enteras. A la salida, Sergio me dijo: «¿[[Tu|Tú|c|Es el pronombre personal (tú mismo): lleva tilde. «Tu» sin tilde va delante de un nombre: tu esquema.]] [[pusistes|pusiste|p|La forma correcta es «pusiste», sin -s final: tú pusiste, tú dijiste, tú fuiste.]] lo de la toma de la Bastilla?». Le dije que sí. [[Aun|Aún|p|Lleva tilde cuando significa «todavía»: aún me duele. Sin tilde significa «incluso»: aun así.]] me duele la mano de tanto escribir.
+
+Viernes. Último examen: Inglés. Fue el más fácil, [[asique|así que|c|Se escribe en dos palabras: así que. Truco: si puedes decir «así pues», van separadas.]] salí [[de el|del|c|«De» + «el» se une siempre: del.]] aula con una sonrisa enorme. Por la tarde fuimos [[a el|al|c|«A» + «el» se une siempre: al.]] cine a celebrarlo. La película era [[malisima|malísima|c|Es esdrújula (ma-lí-si-ma): siempre lleva tilde.]], pero me [[dió|dio|c|Los monosílabos no llevan tilde: dio, vio, fue, fui.]] igual.
+
+Sábado. Ya tengo la nota de Matemáticas: un siete. [[Mi padre y mi madre, se pusieron|Mi padre y mi madre se pusieron|p|Nunca se pone coma entre el sujeto (mi padre y mi madre) y el verbo (se pusieron).]] tan contentos que me dejaron elegir la cena. [[Escojí|Escogí|c|Escoger se escribe con g; solo cambia a j delante de a y o: escojo, escoja.]] pizza, claro. Ahora solo me queda esperar las [[de más|demás|p|«Las demás» (las otras) se escribe junto. «De más» separado significa «de sobra».]] notas. Espero que no [[aya|haya|c|«Haya» es del verbo haber y lleva h. «Aya» (sin h) es una niñera.]] sorpresas. Por cierto, querido diario: [[enserio|en serio|c|Se escribe en dos palabras: en serio, igual que en broma.]], la próxima vez empiezo a estudiar un mes antes. Bueno, una semana.
+`
 }
 ];
 
@@ -489,7 +666,7 @@ Lucas
 
     app.appendChild(h("header", { class: "hero" },
       h("h1", null, "Caza-", h("span", { class: "pen", text: "errores" })),
-      h("p", { class: "lede", text: "Diez textos con faltas de ortografía escondidas. Lee con calma, apunta en un papel las que encuentres y después comprueba cuántas has cazado." })
+      h("p", { class: "lede", text: "Veinte textos con faltas de ortografía escondidas, en dos colecciones de diez. Lee con calma, apunta en un papel las que encuentres y después comprueba cuántas has cazado." })
     ));
 
     app.appendChild(h("ol", { class: "steps" },
@@ -504,8 +681,32 @@ Lucas
       done ? h("span", null, "Media de tu último intento: ", h("strong", { text: Math.round(sum / done) + " %" })) : null
     ));
 
+    var COLECCIONES = [
+      { titulo: "Colección 1", desde: 1, hasta: 10, nueva: false },
+      { titulo: "Colección 2", desde: 11, hasta: 20, nueva: true }
+    ];
+    COLECCIONES.forEach(function (col) {
+      var items = [];
+      parsed.forEach(function (p, i) { if (p.exam.id >= col.desde && p.exam.id <= col.hasta) items.push({ p: p, i: i }); });
+      if (!items.length) return;
+      var cDone = 0, cSum = 0, porNivel = { 1: 0, 2: 0, 3: 0 };
+      items.forEach(function (it) { var r = store[it.p.exam.id]; if (r) { cDone++; cSum += r.pct; } porNivel[it.p.exam.nivel]++; });
+      var sec = h("section", { class: "coll", "aria-labelledby": "coll-" + col.desde });
+      sec.appendChild(h("div", { class: "coll-head" },
+        h("h2", { id: "coll-" + col.desde }, col.titulo + " · exámenes " + col.desde + " a " + col.hasta, col.nueva ? h("span", { class: "chip", text: "Nueva" }) : null),
+        h("p", null, porNivel[1] + " fáciles, " + porNivel[2] + " medios y " + porNivel[3] + " difíciles · ",
+          h("strong", { text: cDone + " de " + items.length }), " hechos",
+          cDone ? " · media " : "", cDone ? h("strong", { text: Math.round(cSum / cDone) + " %" }) : null)
+      ));
+      sec.appendChild(buildGrid(items));
+      app.appendChild(sec);
+    });
+  }
+
+  function buildGrid(items) {
     var ul = h("ul", { class: "grid" });
-    parsed.forEach(function (p, i) {
+    items.forEach(function (it) {
+      var p = it.p, i = it.i;
       var ex = p.exam, r = store[ex.id];
       var dots = h("span", { class: "dots", "aria-hidden": "true" });
       for (var d = 1; d <= 3; d++) dots.appendChild(h("i", { class: d <= ex.nivel ? "on" : "" }));
@@ -525,7 +726,7 @@ Lucas
       btn.setAttribute("aria-label", "Examen " + ex.id + ": " + ex.titulo + ". Nivel " + NIVELES[ex.nivel] + ". " + p.errors.length + " errores." + (r ? " Último intento " + r.pct + " por ciento." : ""));
       ul.appendChild(h("li", null, btn));
     });
-    app.appendChild(ul);
+    return ul;
   }
 
   /* ---------- Examen ---------- */

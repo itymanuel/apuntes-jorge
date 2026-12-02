@@ -203,10 +203,11 @@ svg.mol text.nc,svg.mol text.nr{font-size:11px;font-weight:800;fill:#b3261e;font
 .fbno .molbox,.fbok .molbox,.sw .molbox{margin:8px 0}
 .sw{background:var(--fam-bg);padding:10px 12px;border-radius:8px}
 .prow2{display:flex;flex-wrap:wrap;gap:8px}
-.chs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:8px}
+.chs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:8px}
 .chopt{display:flex;gap:8px;align-items:center;border:2px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);cursor:pointer}
 .chopt:has(input:checked){border-color:var(--fam)}
-.chopt svg.mol{max-height:150px}
+.chopt svg.mol{flex:0 1 auto;min-width:0;max-width:100%;height:auto}
+.chopt{min-width:0}
 .chl{font-family:var(--display);font-weight:800}
 .wex{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--fam);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
 .wex .wpic{background:var(--bg);border-radius:8px;padding:10px;overflow-x:auto}
