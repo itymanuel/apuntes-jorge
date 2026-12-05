@@ -24,10 +24,16 @@ var ORG = (function () {
   }
   function input(q, i, pre) {
     if (q.t === 'c') {
-      var h = '<div class="chs" role="radiogroup" aria-label="Opciones de la pregunta ' + (i + 1) + '">';
+      /* las cuatro opciones a la MISMA escala (la que hace caber la más ancha), en 2 columnas o en 1 si alguna es ancha;
+         nunca por debajo de la letra mínima (--smin): si no cabe, se desliza dentro de la tarjeta */
+      var sv = q._ord.map(function (k) { return drawMol(k === 0 ? q.L : q.ch[k - 1], {}); });
+      var ws = sv.map(function (x) { return +((x.match(/ width="(\d+)"/) || [0, 300])[1]); });
+      var mw = Math.max.apply(null, ws);
+      var h = '<div class="chs' + (mw > 400 ? ' one' : '') + '" role="radiogroup" aria-label="Opciones de la pregunta ' + (i + 1) + '">';
       q._ord.forEach(function (k, j) {
-        var L = k === 0 ? q.L : q.ch[k - 1];
-        h += '<label class="chopt"><input type="radio" name="' + pre + 'c' + i + '" value="' + k + '"><span class="chl">' + 'ABCD'[j] + '</span>' + drawMol(L, {}) + '</label>';
+        var st = 'width:calc(100% * ' + ws[j] + ' / ' + mw + ');max-width:' + ws[j] + 'px;min-width:calc(' + ws[j] + 'px * var(--smin,0))';
+        h += '<label class="chopt"><input type="radio" name="' + pre + 'c' + i + '" value="' + k + '"><span class="chl">' + 'ABCD'[j] + '</span><span class="chv">' +
+          sv[j].replace(/ style="[^"]*"/, ' style="' + st + '"') + '</span></label>';
       });
       return h + '</div>';
     }
@@ -437,7 +443,7 @@ var ORG = (function () {
   }
   /* ajustes recordados de una página (orgCfg:<nombre>) */
   function cfg(name, v) { return store('orgCfg:' + name, v); }
-  var api = {exam: exam, quiz: quiz, examples: examples, normName: normName, shuffle: shuffle, rng: rng, esc: esc, store: store, cfg: cfg,
+  var api = {exam: exam, quiz: quiz, input: input, examples: examples, normName: normName, shuffle: shuffle, rng: rng, esc: esc, store: store, cfg: cfg,
              hard: hardList, setHard: setHard, FAMT: FAMT, repQS: null};
   return api;
 })();

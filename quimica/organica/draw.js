@@ -122,5 +122,5 @@ function drawMol(L, opt) {
   nums.forEach(function (n) { out.push('<text class="' + n[3] + '" x="' + n[0].toFixed(1) + '" y="' + n[1].toFixed(1) + '">' + n[2] + '</text>'); });
   if (!isFinite(bx[0])) bx = [0, 0, L.w, L.h];
   var M = 6, x0 = bx[0] - M, y0 = bx[1] - M, w = bx[2] - bx[0] + 2 * M, h = bx[3] - bx[1] + 2 * M;
-  return '<svg class="mol" viewBox="' + x0.toFixed(1) + ' ' + y0.toFixed(1) + ' ' + w.toFixed(1) + ' ' + h.toFixed(1) + '" width="' + w.toFixed(0) + '" height="' + h.toFixed(0) + '" role="img" aria-label="fórmula">' + out.join('') + '</svg>';
+  return '<svg class="mol" viewBox="' + x0.toFixed(1) + ' ' + y0.toFixed(1) + ' ' + w.toFixed(1) + ' ' + h.toFixed(1) + '" width="' + w.toFixed(0) + '" height="' + h.toFixed(0) + '" style="min-width:calc(' + w.toFixed(0) + 'px * var(--smin,0))" role="img" aria-label="fórmula">' + out.join('') + '</svg>';
 }
