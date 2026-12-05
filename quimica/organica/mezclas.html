@@ -1,0 +1,436 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Examen de mezclas a tu medida</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap"><style>
+:root{
+  --bg:#f6f7fb; --surface:#ffffff; --fg:#1d2233; --muted:#5b6379; --line:#dde1ec;
+  --oxi:#1f5fbf; --oxi-bg:#e4edfb;
+  --hid:#17805a; --hid-bg:#dff3ea;
+  --hox:#c0284f; --hox-bg:#fbe3ea;
+  --aci:#c2570c; --aci-bg:#fdebd9;
+  --sal:#8a3fb0; --sal-bg:#f1e5f8;
+  --guide:#3a4160; --guide-bg:#e8eaf3;
+  --bad:#b3261e; --bad-bg:#fbe4e2; --good:#17805a; --good-bg:#dff3ea;
+
+  --display:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --body:"Source Sans 3","Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --fam:var(--guide); --fam-bg:var(--guide-bg);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12151f; --surface:#1b2030; --fg:#e9ecf6; --muted:#a2a9bf; --line:#2f3650;
+  --oxi:#7fb0ff; --oxi-bg:#1b2b4a;
+  --hid:#5fd0a2; --hid-bg:#173a2e;
+  --hox:#ff8fa8; --hox-bg:#4a1f2d;
+  --aci:#ffa45c; --aci-bg:#4a2b12;
+  --sal:#d29bf0; --sal-bg:#3a2248;
+  --guide:#b9c0e0; --guide-bg:#262c45;
+  --bad:#ff8d85; --bad-bg:#4a1f1c; --good:#5fd0a2; --good-bg:#173a2e;
+ color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151f; --surface:#1b2030; --fg:#e9ecf6; --muted:#a2a9bf; --line:#2f3650;
+  --oxi:#7fb0ff; --oxi-bg:#1b2b4a;
+  --hid:#5fd0a2; --hid-bg:#173a2e;
+  --hox:#ff8fa8; --hox-bg:#4a1f2d;
+  --aci:#ffa45c; --aci-bg:#4a2b12;
+  --sal:#d29bf0; --sal-bg:#3a2248;
+  --guide:#b9c0e0; --guide-bg:#262c45;
+  --bad:#ff8d85; --bad-bg:#4a1f1c; --good:#5fd0a2; --good-bg:#173a2e;
+ color-scheme:dark}
+body.fam-oxi{--fam:var(--oxi);--fam-bg:var(--oxi-bg)}
+body.fam-hid{--fam:var(--hid);--fam-bg:var(--hid-bg)}
+body.fam-hox{--fam:var(--hox);--fam-bg:var(--hox-bg)}
+body.fam-aci{--fam:var(--aci);--fam-bg:var(--aci-bg)}
+body.fam-sal{--fam:var(--sal);--fam-bg:var(--sal-bg)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:62rem;margin-inline:auto;padding-inline:16px;padding-block:20px 56px;display:flex;flex-direction:column;gap:40px}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,6vw,3.1rem);font-weight:800}
+h2{font-size:1.55rem;font-weight:800}
+h3{font-size:1.2rem;font-weight:600}
+h4{font-size:1.02rem;font-weight:600}
+p{margin:0}
+a{color:var(--fg);font-weight:700}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.lead{color:var(--muted);max-width:44rem}
+sub{font-size:.75em}
+.f{font-family:var(--mono);font-weight:700}
+.k{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;font-size:.95rem}
+.top .r{display:flex;gap:8px 18px;flex-wrap:wrap}
+.hero{display:flex;gap:20px;align-items:center;background:var(--fam-bg);color:var(--fam);border-radius:14px;padding:22px}
+.hero svg{flex:none;width:76px;height:76px}
+.hero > div{min-width:0;display:flex;flex-direction:column;gap:8px}
+.hero h1{color:var(--fam)}
+.hero p{color:var(--fg);max-width:42rem}
+.sec{display:flex;flex-direction:column;gap:16px}
+.sh{display:flex;align-items:center;gap:12px}
+.sh::before{content:"";width:12px;height:30px;border-radius:3px;background:var(--fam);flex:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:16px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:16px}
+.tag{display:inline-block;padding:2px 10px;border-radius:6px;font-weight:700;font-size:.88rem;background:var(--fam-bg);color:var(--fam)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:99px;font-weight:700;font-size:.9rem;background:var(--fam-bg);color:var(--fam)}
+.oxi{background:var(--oxi-bg);color:var(--oxi)}.hid{background:var(--hid-bg);color:var(--hid)}
+.hox{background:var(--hox-bg);color:var(--hox)}.aci{background:var(--aci-bg);color:var(--aci)}
+.sal{background:var(--sal-bg);color:var(--sal)}
+.nom{display:inline-block;padding:3px 10px;border:1.5px solid var(--fg);border-radius:6px;font-weight:700;font-size:.9rem;background:var(--surface);color:var(--fg)}
+.pend{border-style:dashed;border-color:var(--muted);color:var(--muted);font-weight:600}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:36rem}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+.cell{white-space:nowrap}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.q b.t{font-family:var(--display);font-size:1.1rem}
+.q.warn{border-color:var(--aci)}
+.q.pending{border-style:dashed;border-color:var(--muted)}
+.steps{display:flex;flex-direction:column;gap:10px;counter-reset:s;padding:0;margin:0;list-style:none}
+.steps li{counter-increment:s;padding:2px 0 2px 42px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--fam);color:var(--bg);font-family:var(--display);font-weight:800;display:grid;place-items:center;font-size:.95rem}
+.ex{background:var(--fam-bg);border-left:5px solid var(--fam);border-radius:8px;padding:12px 14px;color:var(--fg)}
+.ex .f{color:var(--fam)}
+.nomblock{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--fam);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.nomblock > header{display:flex;flex-direction:column;gap:6px}
+.dir{display:flex;flex-direction:column;gap:12px;min-width:0}
+.dir h4{color:var(--fam)}
+.struct{font-family:var(--mono);font-weight:700;background:var(--bg);border-radius:8px;padding:10px 14px;overflow-wrap:anywhere}
+.trap{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0}
+.trap dt{font-family:var(--mono);font-weight:700;color:var(--fam)}
+.trap dd{margin:0}
+button{font:inherit;font-weight:700;border:2px solid transparent;border-radius:8px;padding:10px 14px;cursor:pointer}
+button.rv{background:var(--fg);color:var(--bg)}
+.ptablist{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.ptab{font:inherit;font-weight:700;padding:8px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.ptab.on{background:var(--fam);border-color:var(--fam);color:#fff}
+.ptab:focus-visible{outline:3px solid var(--fam);outline-offset:2px}
+.plabel{margin:0 0 8px;color:var(--muted)}
+.pnote{margin:0 0 10px;color:var(--muted);font-size:.95rem}
+.ptable td{vertical-align:top}.pcell{min-width:15rem;width:55%}
+.prow{display:flex;flex-wrap:wrap;gap:8px}
+input.pin{flex:1 1 100%;min-width:0;font-family:var(--mono);font-weight:700;font-size:1.02rem;padding:9px 11px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+input.pin:read-only{opacity:.9}
+tr.pok input.pin{border-color:var(--good)}tr.pno input.pin{border-color:var(--bad)}
+button.chk{background:var(--fam);color:#fff;padding:8px 14px}
+button.rvr{background:transparent;color:var(--fam);border-color:var(--fam);padding:8px 12px}
+button.main{background:var(--fg);color:var(--bg)}
+button.ghost{background:transparent;color:var(--fg);border-color:var(--fg)}
+.pfb{margin-top:8px;overflow-wrap:anywhere}
+.pfb .ok{display:block;background:var(--good-bg);color:var(--good);padding:8px 10px;border-radius:8px;font-weight:700}
+.pfb .no{display:block;background:var(--bad-bg);color:var(--bad);padding:8px 10px;border-radius:8px}
+.pfb .sw{display:block;background:var(--fam-bg);color:var(--fg);padding:8px 10px;border-radius:8px}
+.pfb .good{color:var(--good)}
+.pact{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.pres{margin-top:12px;background:var(--surface);border:2px solid var(--fg);border-radius:12px;padding:14px 16px;font-size:1.1rem}
+.ans{font-weight:600}
+.pager{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:12px}
+.pager a{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);text-decoration:none}
+.pager a span.k{font-size:.72rem}
+.pager a:hover{border-color:var(--fam)}
+
+body{margin:0}
+.wrap{max-width:62rem}
+.hero0{display:flex;flex-direction:column;gap:12px;padding-block:8px}
+.hero0 h1{font-size:clamp(2.2rem,7vw,3.6rem)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:14px}
+.fcard{display:flex;gap:14px;align-items:center;padding:16px;border-radius:12px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--fg);min-width:0}
+.fcard:hover{border-color:var(--fam)}
+.fcard .ic{width:68px;height:68px;border-radius:16px;display:grid;place-items:center;flex:none;background:var(--fam-bg);color:var(--fam)}
+.fcard .ic svg{width:44px;height:44px}
+.fcard .tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.fcard .tx b{font-family:var(--display);font-size:1.15rem;line-height:1.15}
+.fcard .tx .s{color:var(--muted);font-size:.93rem;line-height:1.3}
+.fcard .tx .n{font-size:.8rem;font-weight:700;color:var(--fam);letter-spacing:.04em;text-transform:uppercase}
+.fcard.oxi{--fam:var(--oxi);--fam-bg:var(--oxi-bg)}.fcard.hid{--fam:var(--hid);--fam-bg:var(--hid-bg)}
+.fcard.hox{--fam:var(--hox);--fam-bg:var(--hox-bg)}.fcard.aci{--fam:var(--aci);--fam-bg:var(--aci-bg)}
+.fcard.sal{--fam:var(--sal);--fam-bg:var(--sal-bg)}.fcard.gd{--fam:var(--guide);--fam-bg:var(--guide-bg)}
+.exgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.2rem,1fr));gap:10px}
+.exgrid a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;border-radius:12px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--fg);--fam:var(--guide);--fam-bg:var(--guide-bg)}
+.exgrid a:hover{border-color:var(--fg)}
+.exgrid .ic svg{width:34px;height:34px;color:var(--guide)}
+.exgrid b{font-family:var(--display);font-size:1.1rem}
+.exgrid span.s{font-size:.8rem;color:var(--muted)}
+.steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:14px}
+.steps3 .card b{font-family:var(--display);font-size:1.05rem}
+.steps3 .num{font-family:var(--display);font-weight:800;font-size:2rem;color:var(--muted);line-height:1}
+.sh0{display:flex;align-items:center;gap:12px}
+.sh0 .bar{width:12px;height:30px;border-radius:3px;background:var(--fg);flex:none}
+
+.qcard{display:grid;grid-template-columns:auto 1fr;gap:0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;list-style:none;border-left:6px solid var(--line)}
+.qcard.ok{border-left-color:var(--good)}.qcard.no{border-left-color:var(--bad)}
+#qs{display:flex;flex-direction:column;gap:12px;padding:0;margin:0}
+.qn{font-family:var(--display);font-weight:800;font-size:1.3rem;color:var(--muted);min-width:1.8rem}
+.qb{display:flex;flex-direction:column;gap:10px;min-width:0}
+.qp{font-size:1.08rem;overflow-wrap:anywhere}
+.qp .f{font-size:1.2rem}
+input.ans-in{font-family:var(--mono);font-weight:700;font-size:1.05rem;width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+input.ans-in:read-only{opacity:.9}
+.fbok{background:var(--good-bg);color:var(--good);padding:10px 12px;border-radius:8px}
+.fbno{background:var(--bad-bg);color:var(--bad);padding:10px 12px;border-radius:8px;overflow-wrap:anywhere}
+.fbno .f.good,.f.good{color:var(--good)}
+.fbno .alt{font-size:.92rem;opacity:.9}
+.fbok .chip,.fbno .chip{margin-top:6px}
+.toolbar{display:flex;flex-wrap:wrap;gap:6px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:8px}
+button.sym{background:var(--surface);color:var(--fg);border:1.5px solid var(--line);font-family:var(--mono);padding:6px 12px;font-size:1.05rem}
+button:disabled{opacity:.5;cursor:default}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+#result{background:var(--surface);border:2px solid var(--fg);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:14px}
+#result .big{font-size:1.6rem}
+.info{color:var(--muted)}
+.mini{padding:4px 12px;font-size:.88rem;margin-top:6px;min-height:0}
+#result[hidden]{display:none}
+svg.mol{max-width:100%;height:auto;overflow:visible;color:var(--fg)}
+svg.mol text{font-family:"JetBrains Mono",ui-monospace,Consolas,"DejaVu Sans Mono",monospace;font-weight:700;font-size:17px;fill:currentColor}
+svg.mol .sb{font-size:11px}
+svg.mol .bd{stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+svg.mol .rh{stroke:var(--fam);stroke-width:3}
+svg.mol .hb{fill:var(--fam-bg);stroke:var(--fam);stroke-width:1}
+svg.mol .hb2{fill:transparent;stroke:var(--fam);stroke-width:1;stroke-dasharray:3 2}
+svg.mol text.th{fill:var(--fam)}
+svg.mol text.nc,svg.mol text.nr{font-size:11px;font-weight:800;fill:#b3261e;font-family:system-ui,sans-serif}
+
+.molbox{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow-x:auto;max-width:100%}
+.qb .molbox{background:var(--bg)}
+.badge{display:inline-block;align-self:flex-start;width:fit-content;padding:2px 10px;border-radius:99px;font-weight:700;font-size:.78rem;letter-spacing:.02em}
+.badge.si{background:var(--good-bg);color:var(--good)}
+.badge.no{border:1.5px dashed var(--muted);color:var(--muted)}
+.badge.mid{background:var(--aci-bg);color:var(--aci)}
+.fcard .tx .badge{align-self:flex-start;margin-top:4px}
+.fcard.off{opacity:.72;border-style:dashed}
+.why{margin:8px 0 4px;padding-left:20px;color:var(--fg)}
+.why li{margin:2px 0}
+.emsg{font-weight:700}
+.fbno .molbox,.fbok .molbox,.sw .molbox{margin:8px 0}
+.sw{background:var(--fam-bg);padding:10px 12px;border-radius:8px}
+.prow2{display:flex;flex-wrap:wrap;gap:8px}
+.chs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:8px}
+.chopt{display:flex;gap:8px;align-items:center;border:2px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);cursor:pointer}
+.chopt:has(input:checked){border-color:var(--fam)}
+.chopt svg.mol{flex:0 1 auto;min-width:0;max-width:100%;height:auto}
+.chopt{min-width:0}
+.chl{font-family:var(--display);font-weight:800}
+.wex{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--fam);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.wex .wpic{background:var(--bg);border-radius:8px;padding:10px;overflow-x:auto}
+.wstep{border-left:4px solid var(--fam);padding:4px 0 4px 12px}
+.wstep b.st{display:block;font-family:var(--display);color:var(--fam)}
+.wbtn{display:flex;gap:8px;flex-wrap:wrap}
+.build{font-family:var(--mono);font-weight:700;background:var(--bg);border-radius:8px;padding:8px 12px;overflow-x:auto;white-space:nowrap}
+.howto{background:var(--guide-bg);border-radius:10px;padding:12px 16px}
+.howto summary{font-weight:700;cursor:pointer}
+.howto code,.f2{font-family:var(--mono);font-weight:700}
+.pcfg{display:flex;flex-direction:column;gap:14px}
+.pcfg fieldset{border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 16px;background:var(--surface)}
+.pcfg legend{font-weight:700;padding:0 6px}
+.pcfg label{display:flex;gap:6px;align-items:center}
+.score{position:sticky;bottom:0;background:var(--bg);padding:10px 0;font-weight:700;border-top:1px solid var(--line)}
+.t2 td,.t2 th{padding:8px 10px}
+.cl{columns:2 20rem;column-gap:24px}
+.cl > *{break-inside:avoid;margin-bottom:12px}
+.xbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);padding:6px 0;display:flex;flex-direction:column;gap:6px;border-bottom:1px solid var(--line)}
+.xbar .toolbar{position:static;padding:0}
+.xst{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.xcount{font-weight:700}.xcount.all{color:var(--good)}
+.xclock{font-family:var(--mono);font-weight:700}
+.xchn{font-size:.85rem;font-weight:700;color:var(--aci)}
+#xtimer.on{border-color:var(--fam);color:var(--fam)}
+.xdraft,.xwarn{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;border-radius:10px;background:var(--guide-bg);border:1.5px solid var(--guide)}
+.xwarn{background:var(--aci-bg);border-color:var(--aci)}
+.xdraft[hidden],.xwarn[hidden]{display:none}
+.xlink{margin:6px 0 4px;font-size:.92rem}
+button.hard{margin-left:4px}button.hard.on{border-color:var(--aci);color:var(--aci)}
+.rep{display:flex;flex-direction:column;gap:12px;border-top:3px dashed var(--line);padding-top:16px}
+.rep[hidden]{display:none}
+#pqs{display:flex;flex-direction:column;gap:12px;padding:0;margin:0}
+.presult{background:var(--surface);border:2px solid var(--fg);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.presult[hidden]{display:none}
+.molbox[tabindex]{cursor:zoom-in}
+.molbox[tabindex]:focus-visible{outline:3px solid var(--fam);outline-offset:2px}
+.zoomov{position:fixed;inset:0;z-index:10000;background:rgba(10,12,20,.72);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px}
+.zoomin{background:var(--surface);border-radius:12px;padding:16px;max-width:100%;max-height:85vh;overflow:auto}
+.zoomin svg{width:min(92vw,900px);height:auto;max-height:78vh}
+.chpanel{position:fixed;top:0;right:0;bottom:0;width:min(520px,100vw);z-index:9000;overflow:hidden;background:var(--surface);border-left:2px solid var(--line);display:flex;flex-direction:column;box-shadow:-6px 0 24px rgba(0,0,0,.25)}
+.chpanel[hidden]{display:none}
+.chpanel .chh{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.chpanel .chw{font-size:.85rem;color:var(--aci);font-weight:600;flex:1 1 14rem}
+.chpanel iframe{flex:1 1 auto;min-height:0;border:0;width:100%}
+.mfs{display:flex;flex-direction:column;gap:10px;width:100%}
+.mfg{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.mfg > .k{flex-basis:100%;font-weight:700;color:var(--muted);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+.mfb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%;padding-top:6px;border-top:1px dashed var(--line)}
+.pcfg select{font:inherit;padding:4px 8px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg)}
+.mxav{padding:10px 14px;border-radius:10px;background:var(--good-bg);margin:0}
+.mxav.warn{background:var(--aci-bg)}.mxav.bad{background:var(--bad-bg)}
+.hl{display:flex;flex-direction:column;gap:4px;padding-left:20px;max-height:18rem;overflow:auto}
+.hl .hs{font-size:.82rem;color:var(--muted)}
+.mzlink{margin:0}.mzlink .fcard{max-width:46rem}
+.embed body > a:first-of-type,.embed nav.top,.embed .ej-bar{display:none !important}
+.xbar.done .toolbar{display:none}
+@media (max-width:600px){.xbar .toolbar{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}.xbar button.sym{flex:none;padding:4px 10px}
+.xst{gap:4px 6px}.xst .mini{padding:3px 7px;font-size:.8rem}.xcount{font-size:.86rem}.xchn{flex-basis:100%}}
+@media (max-width:600px){body{font-size:16px}.wrap{padding-inline:12px}.qcard{padding:12px;gap:0 8px}.qn{min-width:1.2rem;font-size:1.1rem}}
+
+:root{--fin:#8a6200;--fin-bg:#fbefc9;--mez:#0b746f;--mez-bg:#d6f2ef}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fin:#f2c75c;--fin-bg:#3d2f0c;--mez:#5fd6cf;--mez-bg:#0f3533}}
+:root[data-theme="dark"]{--fin:#f2c75c;--fin-bg:#3d2f0c;--mez:#5fd6cf;--mez-bg:#0f3533}
+.c-mez{--c:var(--mez);--cbg:var(--mez-bg)}body.fam-mez{--fam:var(--mez);--fam-bg:var(--mez-bg)}.fcard.mez{--fam:var(--mez);--fam-bg:var(--mez-bg)}
+.xfilt{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.xfilt button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.xfilt .xfn{font-size:.9rem;color:var(--muted);font-weight:600}
+a.xc[hidden],.xfam[hidden],.xg[hidden],.sec[hidden]{display:none}
+.c-hid{--c:var(--hid);--cbg:var(--hid-bg)}.c-oxi{--c:var(--oxi);--cbg:var(--oxi-bg)}.c-sal{--c:var(--sal);--cbg:var(--sal-bg)}
+.c-hox{--c:var(--hox);--cbg:var(--hox-bg)}.c-aci{--c:var(--aci);--cbg:var(--aci-bg)}.c-fin{--c:var(--fin);--cbg:var(--fin-bg)}.c-gd{--c:var(--guide);--cbg:var(--guide-bg)}
+body.fam-fin{--fam:var(--fin);--fam-bg:var(--fin-bg)}
+.xg{display:flex;flex-direction:column;gap:14px;border-radius:16px;padding:18px;background:var(--cbg);border:1px solid var(--line)}
+.xg > .xh{display:flex;gap:14px;align-items:center}
+.xg > .xh .xi{background:var(--c);color:var(--surface)}
+.xg > .xh h3{color:var(--c);font-size:1.35rem;font-weight:800}
+.xg > .xh p{color:var(--fg);font-size:.95rem;line-height:1.35}
+.xg > .xh .xp{margin-left:auto;font-weight:700;font-size:.85rem;color:var(--c);white-space:nowrap}
+.xfam{display:flex;flex-direction:column;gap:8px}
+.xfam > h4{display:flex;align-items:center;gap:8px;font-size:1rem;color:var(--fg)}
+.xfam > h4 .badge{font-family:var(--body)}
+.xcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15.5rem),1fr));gap:10px}
+a.xc{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--surface);
+ border:1px solid var(--line);border-left:7px solid var(--c);text-decoration:none;color:var(--fg);min-width:0;position:relative}
+a.xc:hover{border-color:var(--c);box-shadow:0 2px 0 var(--c)}
+.xi{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--cbg);color:var(--c)}
+.xi svg{width:40px;height:40px}
+.xt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.xt .xk{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:var(--c)}
+.xt b{font-family:var(--display);font-size:1.12rem;line-height:1.15}
+.xt .xd{font-size:.86rem;color:var(--muted);line-height:1.3}
+.xs{grid-column:1 / -1;display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.xs span{font-size:.8rem;font-weight:700;padding:2px 9px;border-radius:99px;border:1.5px dashed var(--line);color:var(--muted)}
+.xs span.l{border:0;background:var(--cbg);color:var(--c)}
+.xs span.b{border:0;background:var(--good-bg);color:var(--good)}
+.xs span.b.lo{background:var(--bad-bg);color:var(--bad)}
+a.xc.done::after{content:"✓";position:absolute;top:8px;right:10px;font-weight:800;color:var(--good)}
+a.xc.big .xt b{font-size:1.25rem}
+.xjump{display:flex;flex-wrap:wrap;gap:8px}
+.xjump a{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:var(--cbg);color:var(--c);text-decoration:none;font-weight:700;font-size:.92rem;border:1.5px solid var(--c)}
+.xhero{display:flex;gap:18px;align-items:center;background:var(--fam-bg);border-radius:14px;padding:18px 20px;border-left:10px solid var(--fam)}
+.xhero .xi{width:64px;height:64px;background:var(--fam);color:var(--surface)}
+.xhero .xi svg{width:52px;height:52px}
+.xhero > div{display:flex;flex-direction:column;gap:6px;min-width:0}
+.xhero .k{color:var(--fam)}
+.xhero h1{color:var(--fam);font-size:clamp(1.7rem,5vw,2.5rem)}
+.xhero .xs{margin-top:0}
+.xhero .xs span.l{background:var(--surface);color:var(--fam)}
+@media (max-width:600px){.xg{padding:12px}.xg > .xh{flex-wrap:wrap}.xg > .xh .xp{margin-left:0}.xhero{padding:14px;gap:12px}.xhero .xi{width:52px;height:52px}}
+</style><script>if(window.self!==window.top)document.documentElement.className+=" embed"</script></head><body class="fam-mez"><a href="../../index.html" style="display:block;padding:8px 16px;background:#1b2033;color:#fff;font:600 15px/1.3 system-ui,'Segoe UI',sans-serif;text-decoration:none;position:relative;z-index:60">← Índice principal</a><div class="wrap"><nav class="top"><a href="index.html">← Índice</a><div class="r"><a href="metodo.html">Método</a><a href="radicales.html">Radicales</a><a href="chuleta.html">Chuleta</a><a href="practica.html">Práctica</a><a href="mezclas.html">Mezclas</a></div></nav><header class="xhero" data-ex="mezclas.html"><span class="xi"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="24" r="11"/><circle cx="30" cy="24" r="11"/><path d="M24 15v18" stroke-dasharray="2 3"/></svg></span><div><span class="k">Mezclas de familias</span><h1>Examen de mezclas a tu medida</h1><p>Compuestos con grupos de varias familias en la misma molécula</p><span class="xs"><span>Todavía no lo has hecho en este navegador</span></span></div></header><p class="lead">Cada compuesto lleva <b>en la misma molécula</b> grupos o rasgos de al menos dos de las familias que elijas, y de ninguna otra (por ejemplo, alqueno + alcohol + halógeno: 4-clorohex-2-en-1-ol). Eliges qué familias se pueden mezclar, cuántas como mínimo y como máximo en cada compuesto, el nivel y cuántas preguntas. Se corrige como los demás exámenes: no ves la solución hasta corregir y, si fallas, ves por qué. Tu última nota y la mejor se guardan en este navegador. Hay 2889 compuestos de mezcla distintos.</p><details class="howto"><summary>¿Qué cuenta como «familia» en un compuesto?</summary><ul><li><b>Dobles y triples enlaces</b>: los C=C y C≡C de la cadena o de un radical (etenil, prop-2-inil…). Un enino ya mezcla alquenos y alquinos.</li><li><b>Anillos</b>: un ciclo de carbonos. Sus propios dobles o triples enlaces cuentan como «cíclico» (el ciclohexeno no es una mezcla).</li><li><b>Benceno</b>: un anillo aromático (también fenil y bencil).</li><li><b>Halógenos</b> y cada <b>grupo funcional</b>: –OH, –O– (el O de un éster no cuenta como éter), C=O de aldehído o cetona, –COOH o su sal, –COO– de éster, aminas, amidas, nitrilos y –NO₂.</li><li>Los <b>alcanos</b> son la base de todo: no cuentan como familia.</li><li>Repasa la <a href="prioridad.html">tabla de prioridad</a>: lo primero en una mezcla es saber qué grupo manda.</li></ul></details><div class="xdraft" id="mxdraft" role="status" hidden></div><div class="pcfg" id="mxcfg"><fieldset><legend>Familias que se pueden mezclar</legend><div class="mfs"><div class="mfg"><span class="k">Hidrocarburos y halógenos</span><label><input type="checkbox" name="mf" value="alquenos" checked> Dobles enlaces C=C (alquenos) <span class="badge si">clase</span></label><label><input type="checkbox" name="mf" value="alquinos" checked> Triples enlaces C≡C (alquinos) <span class="badge si">clase</span></label><label><input type="checkbox" name="mf" value="ciclicos" checked> Anillos (cíclicos) <span class="badge si">clase</span></label><label><input type="checkbox" name="mf" value="aromaticos" checked> Benceno (aromáticos) <span class="badge si">clase</span></label><label><input type="checkbox" name="mf" value="halogenados"> Halógenos: F, Cl, Br, I <span class="badge mid">empezado</span></label></div><div class="mfg"><span class="k">Oxigenados</span><label><input type="checkbox" name="mf" value="alcoholes" checked> Alcoholes y fenoles (–OH) <span class="badge si">clase</span></label><label><input type="checkbox" name="mf" value="eteres" checked> Éteres (–O–) <span class="badge si">clase</span></label><label><input type="checkbox" name="mf" value="carbonilos" checked> Aldehídos y cetonas (C=O) <span class="badge si">clase</span></label><label><input type="checkbox" name="mf" value="acidos" checked> Ácidos y sales (–COOH) <span class="badge si">clase</span></label><label><input type="checkbox" name="mf" value="esteres" checked> Ésteres (–COO–) <span class="badge si">clase</span></label></div><div class="mfg"><span class="k">Nitrogenados</span><label><input type="checkbox" name="mf" value="aminas"> Aminas (–NH₂) <span class="badge no">todavía no</span></label><label><input type="checkbox" name="mf" value="amidas"> Amidas (–CONH₂) <span class="badge no">todavía no</span></label><label><input type="checkbox" name="mf" value="nitrilos"> Nitrilos (–C≡N) <span class="badge no">todavía no</span></label><label><input type="checkbox" name="mf" value="nitro"> Nitroderivados (–NO₂) <span class="badge no">todavía no</span></label></div></div><div class="mfb" role="group" aria-label="Atajos"><span>Atajos:</span><button type="button" class="ghost mini" data-set="clase">Solo lo dado en clase</button><button type="button" class="ghost mini" data-set="todo">Todo</button><button type="button" class="ghost mini" data-set="hc">Hidrocarburos</button><button type="button" class="ghost mini" data-set="ox">Oxigenados</button><button type="button" class="ghost mini" data-set="ni">Nitrogenados</button><button type="button" class="ghost mini" data-set="nada">Ninguna</button></div></fieldset><fieldset><legend>Familias distintas en cada compuesto</legend><label>Mínimo <select id="mmin"><option>2</option><option>3</option><option>4</option></select></label><label>Máximo <select id="mmax"><option>2</option><option selected>3</option><option>4</option></select></label></fieldset><fieldset><legend>Nivel</legend><label><input type="radio" name="lv" value="1"> Básico</label><label><input type="radio" name="lv" value="2"> Medio</label><label><input type="radio" name="lv" value="3"> Difícil (nivel de clase)</label><label><input type="radio" name="lv" value="0" checked> Mezclado</label></fieldset><fieldset><legend>Número de preguntas</legend><label><input type="radio" name="nn" value="10"> 10</label><label><input type="radio" name="nn" value="15"> 15</label><label><input type="radio" name="nn" value="20" checked> 20</label><label><input type="radio" name="nn" value="30"> 30</label></fieldset><fieldset><legend>Qué te piden</legend><label><input type="radio" name="tp" value="m" checked> Mitad nombrar, mitad formular</label><label><input type="radio" name="tp" value="n"> Solo nombrar</label><label><input type="radio" name="tp" value="f"> Solo formular</label></fieldset><p class="mxav" id="mxav" aria-live="polite"></p><div class="actions"><button type="button" class="main" id="go">Empezar el examen</button></div></div><section class="sec" id="mxexam" hidden><div class="sh"><h2 id="mxtitle">Mezclas a tu medida</h2></div><p class="lead" id="mxsub"></p><div id="mxhow"><details class="howto"><summary>Cómo escribir la fórmula (léelo una vez)</summary>
+<ul>
+<li>Escribe la cadena en una línea, con guiones entre carbonos: <code>CH3-CH2-CH2-CH3</code>. Los números pueden ir normales (CH3) o como subíndice (CH₃).</li>
+<li>Doble enlace <code>=</code>, triple <code>≡</code> (botón de la barra; también vale <code>#</code>).</li>
+<li>Las ramas van <b>entre paréntesis justo detrás del carbono que las lleva</b>: <code>CH3-CH(CH3)-CH2-CH3</code>. Dos ramas iguales: <code>C(CH3)2</code>; dos distintas: <code>C(CH3)(CH2-CH3)</code>.</li>
+<li>Da igual empezar por un extremo o por el otro, el orden de las ramas, poner <code>CH3</code> o <code>H3C</code>, <code>COOH</code> o <code>HOOC</code>: se compara la molécula, no el texto.</li>
+<li>Lo que sí cuenta: que cada carbono tenga sus 4 enlaces (los H tienen que estar bien) y que todo esté en su sitio.</li>
+</ul></details></div><div class="xbar" id="xbar"><div class="xst"><span class="xcount" id="xcount" aria-live="polite">0 de 0 respondidas</span><button type="button" class="ghost mini" id="xtimer" aria-pressed="false" title="Muestra u oculta el tiempo que llevas">⏱ Cronómetro</button><span class="xclock" id="xclock" hidden></span><button type="button" class="ghost mini" id="xchul" title="Abre la chuleta al lado (el intento se guarda como práctica)">Chuleta</button><span class="xchn" id="xchn" hidden>Con chuleta: cuenta como práctica</span></div><div class="toolbar" role="group" aria-label="Símbolos"><button class="sym" type="button" data-c="CH3">CH₃</button><button class="sym" type="button" data-c="CH2">CH₂</button><button class="sym" type="button" data-c="CH">CH</button><button class="sym" type="button" data-c="C">C</button><button class="sym" type="button" data-c="-">–</button><button class="sym" type="button" data-c="=">=</button><button class="sym" type="button" data-c="≡">≡</button><button class="sym" type="button" data-c="(">(</button><button class="sym" type="button" data-c=")">)</button><button class="sym" type="button" data-c="₂">₂</button><button class="sym" type="button" data-c="₃">₃</button><button class="sym" type="button" data-c="OH">OH</button><button class="sym" type="button" data-c="CHO">CHO</button><button class="sym" type="button" data-c="CO">CO</button><button class="sym" type="button" data-c="COOH">COOH</button><button class="sym" type="button" data-c="COO">COO</button><button class="sym" type="button" data-c="NH2">NH₂</button><button class="sym" type="button" data-c="O">O</button><button class="sym" type="button" data-c="N">N</button><button class="sym" type="button" data-c="Cl">Cl</button><button class="sym" type="button" data-c="Br">Br</button><button class="sym" type="button" data-c="C6H5">C₆H₅</button></div></div><ol id="qs"></ol><div class="actions"><button class="main" id="check" type="button">Corregir examen</button><button class="ghost" id="reset" type="button">Borrar mis respuestas</button><button class="ghost" id="again" type="button">Otro examen con lo mismo</button><button class="ghost" id="newcfg" type="button">Cambiar la selección</button></div><section id="result" hidden></section><section class="rep" id="rep" hidden><h2>Repaso de las que has fallado</h2><p class="lead">Solo las preguntas falladas, otra vez. No cambia la nota del examen: en «Mis notas» se guarda como práctica.</p><ol id="pqs"></ol><div class="actions"><button class="main" id="pcheck" type="button">Corregir el repaso</button></div><section id="presult" class="presult" hidden></section></section></section><script>var MZ={"tags":["alquenos","alquinos","ciclicos","aromaticos","halogenados","alcoholes","eteres","carbonilos","acidos","esteres","aminas","amidas","nitrilos","nitro"],"names":{"alquenos":"alqueno","alquinos":"alquino","ciclicos":"ciclo","aromaticos":"benceno","halogenados":"halógeno","alcoholes":"alcohol","eteres":"éter","carbonilos":"aldehído o cetona","acidos":"ácido","esteres":"éster","aminas":"amina","amidas":"amida","nitrilos":"nitrilo","nitro":"nitro"},"cnt":{"3,1":12,"3,2":12,"3,3":12,"5,1":9,"5,2":11,"5,3":9,"9,1":11,"9,2":12,"9,3":11,"17,1":12,"17,2":12,"17,3":12,"33,1":12,"33,2":12,"33,3":12,"65,1":12,"65,2":10,"65,3":8,"129,1":12,"129,2":12,"129,3":12,"257,1":12,"257,2":12,"257,3":12,"513,1":12,"513,2":12,"513,3":12,"6,1":9,"6,2":11,"6,3":8,"10,1":11,"10,2":12,"10,3":10,"18,1":12,"18,2":12,"18,3":12,"34,1":12,"34,2":12,"34,3":12,"66,1":12,"66,2":9,"66,3":10,"130,1":12,"130,2":12,"130,3":12,"258,1":12,"258,2":12,"258,3":12,"514,1":12,"514,2":12,"514,3":12,"12,1":4,"12,2":11,"12,3":11,"20,1":7,"20,2":10,"20,3":7,"36,1":10,"36,2":11,"36,3":11,"68,1":8,"68,2":5,"68,3":7,"132,1":9,"132,2":10,"132,3":8,"260,1":12,"260,2":12,"260,3":12,"516,1":12,"516,2":12,"516,3":12,"24,1":5,"24,2":8,"24,3":10,"40,1":12,"40,2":11,"40,3":12,"72,1":3,"72,2":9,"72,3":5,"136,1":12,"136,2":12,"136,3":12,"264,1":11,"264,2":11,"264,3":11,"520,1":10,"520,2":12,"520,3":12,"48,1":12,"48,2":12,"48,3":12,"80,1":12,"80,2":8,"80,3":8,"144,1":12,"144,2":12,"144,3":12,"272,1":12,"272,2":12,"272,3":12,"528,1":12,"528,2":12,"528,3":12,"96,1":12,"96,2":10,"96,3":10,"160,1":12,"160,2":12,"160,3":12,"288,1":12,"288,2":12,"288,3":12,"544,1":12,"544,2":12,"544,3":12,"192,1":12,"192,2":7,"192,3":10,"320,1":12,"320,2":7,"320,3":11,"576,1":12,"576,2":10,"576,3":8,"384,1":12,"384,2":12,"384,3":12,"640,1":10,"640,2":12,"640,3":12,"7,2":3,"7,3":3,"11,1":1,"11,2":3,"11,3":3,"19,1":1,"19,2":3,"19,3":3,"35,1":1,"35,2":3,"35,3":3,"67,1":1,"67,2":3,"67,3":1,"131,1":1,"131,2":3,"131,3":3,"259,1":1,"259,2":3,"259,3":3,"515,1":1,"515,2":3,"515,3":3,"13,1":1,"13,2":3,"13,3":3,"21,1":1,"21,2":3,"21,3":3,"37,1":1,"37,2":3,"37,3":2,"69,1":1,"69,2":2,"133,1":1,"133,2":3,"133,3":3,"261,1":1,"261,2":3,"261,3":3,"517,1":1,"517,2":3,"517,3":3,"25,1":1,"25,2":3,"25,3":3,"41,1":1,"41,2":3,"41,3":3,"73,1":1,"73,2":3,"73,3":2,"137,1":1,"137,2":3,"137,3":3,"265,1":1,"265,2":3,"265,3":3,"521,1":1,"521,2":3,"521,3":3,"49,1":1,"49,2":3,"49,3":3,"81,1":1,"81,2":3,"81,3":3,"145,1":1,"145,2":3,"145,3":3,"273,1":1,"273,2":3,"273,3":3,"529,1":1,"529,2":3,"529,3":3,"97,1":1,"97,2":2,"97,3":1,"161,1":1,"161,2":3,"161,3":3,"289,1":1,"289,2":3,"289,3":3,"545,1":1,"545,2":3,"545,3":3,"193,1":1,"193,2":1,"193,3":3,"321,1":1,"321,2":1,"321,3":2,"577,1":1,"577,2":3,"577,3":3,"385,1":1,"385,2":3,"385,3":3,"641,1":1,"641,2":3,"641,3":3,"14,1":1,"14,2":3,"14,3":2,"22,1":1,"22,2":3,"22,3":3,"38,1":1,"38,2":3,"38,3":3,"70,1":1,"70,2":3,"70,3":3,"134,1":1,"134,2":3,"134,3":2,"262,1":1,"262,2":3,"262,3":3,"518,1":1,"518,2":3,"518,3":3,"26,1":1,"26,2":3,"26,3":2,"42,1":1,"42,2":3,"42,3":3,"74,1":1,"74,2":3,"74,3":3,"138,1":1,"138,2":3,"138,3":3,"266,1":1,"266,2":3,"266,3":3,"522,1":1,"522,2":3,"522,3":3,"50,1":1,"50,2":3,"50,3":3,"82,1":1,"82,2":2,"82,3":2,"146,1":1,"146,2":3,"146,3":3,"274,1":1,"274,2":3,"274,3":3,"530,1":1,"530,2":3,"530,3":3,"98,1":1,"98,2":1,"98,3":2,"162,1":1,"162,2":3,"162,3":3,"290,1":1,"290,2":3,"290,3":3,"546,1":1,"546,2":3,"546,3":3,"194,1":1,"194,2":3,"194,3":2,"322,1":1,"322,2":3,"322,3":1,"578,1":1,"578,2":3,"578,3":2,"386,1":1,"386,2":3,"386,3":3,"642,1":1,"642,2":3,"642,3":3,"28,2":2,"28,3":3,"44,2":3,"44,3":1,"76,2":2,"76,3":2,"140,2":3,"140,3":2,"268,2":2,"268,3":2,"524,1":1,"524,2":3,"524,3":1,"52,1":1,"52,2":3,"52,3":3,"84,1":1,"84,2":1,"84,3":1,"148,2":2,"148,3":2,"276,1":1,"276,2":3,"276,3":3,"532,1":1,"532,2":3,"532,3":3,"100,1":1,"100,2":2,"100,3":2,"164,2":3,"164,3":2,"292,1":1,"292,2":3,"292,3":3,"548,1":1,"548,2":3,"548,3":3,"196,2":2,"196,3":2,"324,1":1,"324,2":3,"324,3":3,"580,1":1,"580,2":3,"580,3":3,"388,1":1,"388,2":3,"388,3":3,"644,1":1,"644,2":3,"644,3":3,"56,1":1,"56,2":1,"56,3":3,"88,2":1,"88,3":2,"152,1":1,"152,2":3,"152,3":2,"280,1":1,"280,2":2,"280,3":1,"536,1":1,"536,2":3,"536,3":1,"104,2":2,"104,3":1,"168,2":3,"168,3":2,"296,1":1,"296,2":2,"296,3":3,"552,2":2,"552,3":3,"200,1":1,"200,2":2,"200,3":2,"328,1":1,"328,2":1,"328,3":3,"584,2":2,"584,3":1,"392,1":1,"392,2":2,"392,3":3,"648,2":3,"648,3":2,"112,1":1,"112,2":2,"112,3":1,"176,1":1,"176,2":3,"176,3":3,"304,1":1,"304,2":3,"304,3":3,"560,1":1,"560,2":3,"560,3":3,"208,1":1,"208,2":2,"208,3":1,"336,1":1,"336,2":1,"336,3":3,"592,1":1,"592,2":3,"592,3":2,"400,1":1,"400,2":3,"400,3":3,"656,1":1,"656,2":3,"656,3":3,"224,1":1,"224,2":3,"224,3":2,"352,1":1,"352,2":2,"352,3":2,"608,1":1,"608,2":3,"608,3":2,"416,1":1,"416,2":3,"416,3":3,"672,1":1,"672,2":3,"672,3":3,"448,1":1,"448,2":2,"448,3":3,"704,1":1,"704,2":2,"704,3":3,"294,2":1,"46,3":1,"549,2":1,"550,3":1,"300,3":1,"184,2":1,"657,3":1,"92,3":1,"593,2":1,"480,3":1,"616,3":1,"39,3":1,"676,3":1,"135,3":1,"298,2":1,"101,3":1,"533,3":1,"232,2":1,"705,3":1,"177,2":1,"612,3":1,"564,2":1,"204,3":1,"147,3":1,"77,2":1,"332,3":1,"43,3":1,"169,3":1,"99,2":1,"150,3":1,"178,3":1,"269,2":1,"156,3":1,"141,2":1,"387,3":1,"149,3":1,"581,2":1,"51,3":1,"432,2":1,"553,3":1,"408,3":1,"519,2":1,"116,3":1,"368,3":1,"389,2":1,"170,3":1,"417,2":1,"390,3":1,"277,3":1,"323,3":1,"263,2":1,"594,3":1,"201,2":1,"172,3":1,"547,3":1,"53,2":1,"1025,1":5,"1025,2":5,"1025,3":5,"2049,1":5,"2049,2":5,"2049,3":5,"4097,1":5,"4097,2":5,"4097,3":5,"8193,1":5,"8193,2":5,"8193,3":5,"1026,1":5,"1026,2":5,"1026,3":5,"2050,1":5,"2050,2":5,"2050,3":5,"4098,1":5,"4098,2":5,"4098,3":5,"8194,1":5,"8194,2":5,"8194,3":5,"1028,1":3,"1028,2":4,"1028,3":3,"2052,1":5,"2052,2":5,"2052,3":5,"4100,1":3,"4100,2":5,"4100,3":5,"8196,1":3,"8196,2":4,"8196,3":3,"1032,1":5,"1032,2":5,"1032,3":5,"2056,1":5,"2056,2":5,"2056,3":5,"4104,1":4,"4104,2":5,"4104,3":5,"8200,1":2,"8200,2":4,"8200,3":5,"1040,1":5,"1040,2":5,"1040,3":5,"2064,1":5,"2064,2":5,"2064,3":5,"4112,1":5,"4112,2":5,"4112,3":5,"8208,1":5,"8208,2":5,"8208,3":5,"1056,1":5,"1056,2":5,"1056,3":5,"2080,1":5,"2080,2":5,"2080,3":5,"4128,1":5,"4128,2":5,"4128,3":5,"8224,1":5,"8224,2":5,"8224,3":5,"1088,1":5,"1088,2":4,"1088,3":5,"2112,1":5,"2112,2":3,"2112,3":4,"4160,1":5,"4160,2":4,"4160,3":3,"8256,1":5,"8256,2":4,"8256,3":3,"1152,1":5,"1152,2":5,"1152,3":5,"2176,1":5,"2176,2":5,"2176,3":5,"4224,1":4,"4224,2":5,"4224,3":5,"8320,1":5,"8320,2":5,"8320,3":5,"1280,1":5,"1280,2":5,"1280,3":5,"4352,1":4,"4352,2":5,"4352,3":5,"8448,1":5,"8448,2":5,"8448,3":5,"1536,1":5,"1536,2":5,"1536,3":5,"4608,1":4,"4608,2":5,"4608,3":5,"8704,1":5,"8704,2":5,"8704,3":5,"3072,1":5,"3072,2":5,"3072,3":5,"5120,1":5,"5120,2":5,"5120,3":5,"9216,1":5,"9216,2":5,"9216,3":5,"6144,1":4,"6144,2":5,"6144,3":5,"10240,1":5,"10240,2":5,"10240,3":5,"12288,1":5,"12288,2":5,"12288,3":5,"8225,2":1,"3104,2":1,"4356,3":1,"3076,2":1,"10272,2":1,"3080,2":1,"8197,3":1,"8195,3":1,"6160,2":1,"1064,3":1,"4108,2":1,"8198,3":1,"8705,2":1,"9280,3":1,"1057,2":1,"4105,2":1,"4640,3":1,"9344,2":1,"1184,3":1,"3200,2":1,"1216,3":1,"1664,2":1,"8321,3":1,"12304,2":1,"4384,3":1,"1537,2":1,"8480,3":1,"12320,2":1,"2113,3":1,"8336,2":1,"8708,2":1,"2192,3":1,"2177,2":1,"4130,2":1,"6148,3":1,"1092,2":1,"5152,3":1,"13312,2":1,"6272,3":1,"10368,2":1,"4480,3":1,"2072,2":1,"10304,3":1,"2144,2":1,"1538,3":1,"5632,2":1,"1058,3":1,"2208,2":1,"2178,3":1,"1156,3":1,"8832,2":1,"8464,2":1,"2180,3":1,"5122,2":1,"10244,3":1,"9248,3":1,"6152,2":1,"1030,3":1,"4256,2":1,"8226,2":1,"1034,3":1,"4136,2":1,"4672,3":1,"12544,2":1,"4162,3":1,"9224,2":1,"2096,3":1,"1408,2":1,"6145,3":1,"1160,2":1,"1044,3":1,"8449,2":1,"1090,3":1,"4228,2":1,"4353,3":1,"1048,2":1,"3136,3":1,"8202,2":1,"4416,3":1,"2184,2":1,"1284,3":1,"8228,2":1,"8450,3":1,"4132,2":1,"4192,3":1,"4624,3":1,"1072,2":1,"4360,2":1,"3088,3":1,"4288,2":1,"4129,3":1,"12416,2":1,"8240,2":1,"8288,3":1},"files":{"acidos+aminas":"mezcla-acidos-aminas.js","acidos+nitrilos":"mezcla-acidos-nitrilos.js","acidos+nitro":"mezcla-acidos-nitro.js","alcoholes+acidos":"mezcla-alcoholes-acidos.js","alcoholes+amidas":"mezcla-alcoholes-amidas.js","alcoholes+aminas":"mezcla-alcoholes-aminas.js","alcoholes+carbonilos":"mezcla-alcoholes-carbonilos.js","alcoholes+esteres":"mezcla-alcoholes-esteres.js","alcoholes+eteres":"mezcla-alcoholes-eteres.js","alcoholes+nitrilos":"mezcla-alcoholes-nitrilos.js","alcoholes+nitro":"mezcla-alcoholes-nitro.js","alquenos+acidos":"mezcla-alquenos-acidos.js","alquenos+alcoholes":"mezcla-alquenos-alcoholes.js","alquenos+alquinos":"mezcla-alquenos-alquinos.js","alquenos+amidas":"mezcla-alquenos-amidas.js","alquenos+aminas":"mezcla-alquenos-aminas.js","alquenos+aromaticos":"mezcla-alquenos-aromaticos.js","alquenos+carbonilos":"mezcla-alquenos-carbonilos.js","alquenos+ciclicos":"mezcla-alquenos-ciclicos.js","alquenos+esteres":"mezcla-alquenos-esteres.js","alquenos+eteres":"mezcla-alquenos-eteres.js","alquenos+halogenados":"mezcla-alquenos-halogenados.js","alquenos+nitrilos":"mezcla-alquenos-nitrilos.js","alquenos+nitro":"mezcla-alquenos-nitro.js","alquinos+acidos":"mezcla-alquinos-acidos.js","alquinos+alcoholes":"mezcla-alquinos-alcoholes.js","alquinos+amidas":"mezcla-alquinos-amidas.js","alquinos+aminas":"mezcla-alquinos-aminas.js","alquinos+aromaticos":"mezcla-alquinos-aromaticos.js","alquinos+carbonilos":"mezcla-alquinos-carbonilos.js","alquinos+ciclicos":"mezcla-alquinos-ciclicos.js","alquinos+esteres":"mezcla-alquinos-esteres.js","alquinos+eteres":"mezcla-alquinos-eteres.js","alquinos+halogenados":"mezcla-alquinos-halogenados.js","alquinos+nitrilos":"mezcla-alquinos-nitrilos.js","alquinos+nitro":"mezcla-alquinos-nitro.js","amidas+nitrilos":"mezcla-amidas-nitrilos.js","amidas+nitro":"mezcla-amidas-nitro.js","aminas+amidas":"mezcla-aminas-amidas.js","aminas+nitrilos":"mezcla-aminas-nitrilos.js","aminas+nitro":"mezcla-aminas-nitro.js","aromaticos+acidos":"mezcla-aromaticos-acidos.js","aromaticos+alcoholes":"mezcla-aromaticos-alcoholes.js","aromaticos+amidas":"mezcla-aromaticos-amidas.js","aromaticos+aminas":"mezcla-aromaticos-aminas.js","aromaticos+carbonilos":"mezcla-aromaticos-carbonilos.js","aromaticos+esteres":"mezcla-aromaticos-esteres.js","aromaticos+eteres":"mezcla-aromaticos-eteres.js","aromaticos+halogenados":"mezcla-aromaticos-halogenados.js","aromaticos+nitrilos":"mezcla-aromaticos-nitrilos.js","aromaticos+nitro":"mezcla-aromaticos-nitro.js","carbonilos+acidos":"mezcla-carbonilos-acidos.js","carbonilos+amidas":"mezcla-carbonilos-amidas.js","carbonilos+aminas":"mezcla-carbonilos-aminas.js","carbonilos+esteres":"mezcla-carbonilos-esteres.js","carbonilos+nitrilos":"mezcla-carbonilos-nitrilos.js","carbonilos+nitro":"mezcla-carbonilos-nitro.js","ciclicos+acidos":"mezcla-ciclicos-acidos.js","ciclicos+alcoholes":"mezcla-ciclicos-alcoholes.js","ciclicos+amidas":"mezcla-ciclicos-amidas.js","ciclicos+aminas":"mezcla-ciclicos-aminas.js","ciclicos+aromaticos":"mezcla-ciclicos-aromaticos.js","ciclicos+carbonilos":"mezcla-ciclicos-carbonilos.js","ciclicos+esteres":"mezcla-ciclicos-esteres.js","ciclicos+eteres":"mezcla-ciclicos-eteres.js","ciclicos+halogenados":"mezcla-ciclicos-halogenados.js","ciclicos+nitrilos":"mezcla-ciclicos-nitrilos.js","ciclicos+nitro":"mezcla-ciclicos-nitro.js","esteres+aminas":"mezcla-esteres-aminas.js","esteres+nitrilos":"mezcla-esteres-nitrilos.js","esteres+nitro":"mezcla-esteres-nitro.js","eteres+acidos":"mezcla-eteres-acidos.js","eteres+amidas":"mezcla-eteres-amidas.js","eteres+aminas":"mezcla-eteres-aminas.js","eteres+carbonilos":"mezcla-eteres-carbonilos.js","eteres+esteres":"mezcla-eteres-esteres.js","eteres+nitrilos":"mezcla-eteres-nitrilos.js","eteres+nitro":"mezcla-eteres-nitro.js","halogenados+acidos":"mezcla-halogenados-acidos.js","halogenados+alcoholes":"mezcla-halogenados-alcoholes.js","halogenados+amidas":"mezcla-halogenados-amidas.js","halogenados+aminas":"mezcla-halogenados-aminas.js","halogenados+carbonilos":"mezcla-halogenados-carbonilos.js","halogenados+esteres":"mezcla-halogenados-esteres.js","halogenados+eteres":"mezcla-halogenados-eteres.js","halogenados+nitrilos":"mezcla-halogenados-nitrilos.js","halogenados+nitro":"mezcla-halogenados-nitro.js","nitrilos+nitro":"mezcla-nitrilos-nitro.js"},"sets":{"clase":["alquenos","alquinos","ciclicos","aromaticos","alcoholes","eteres","carbonilos","acidos","esteres"],"todo":["alquenos","alquinos","ciclicos","aromaticos","halogenados","alcoholes","eteres","carbonilos","acidos","esteres","aminas","amidas","nitrilos","nitro"],"hc":["alquenos","alquinos","ciclicos","aromaticos","halogenados"],"ox":["alcoholes","eteres","carbonilos","acidos","esteres"],"ni":["aminas","amidas","nitrilos","nitro"],"nada":[]},"loaded":{},"nomix":2816};</script><script>
+(function(){
+ function get(fn){try{return JSON.parse(localStorage.getItem('orgEx:'+fn)||'null');}catch(e){return null;}}
+ document.querySelectorAll('[data-ex]').forEach(function(a){
+  var r=get(a.getAttribute('data-ex')),s=a.querySelector('.xs');if(!s)return;
+  if(!r){s.innerHTML='<span>Sin hacer</span>';return;}
+  a.classList.add('done');
+  if(r.b<50)a.setAttribute('data-lo','1');
+  s.innerHTML='<span class="l">Última: '+r.l+' %</span><span class="b'+(r.b<50?' lo':'')+'">Mejor: '+r.b+' %</span>'+(r.n>1?'<span class="l">'+r.n+' veces</span>':'');
+ });
+ /* filtros (hechos / sin hacer / nota baja) y examen al azar de lo que falta (solo en examenes.html) */
+ var F=document.querySelector('.xfilt');
+ if(F){
+  var cs=[].slice.call(document.querySelectorAll('a.xc[data-ex]'));
+  var ok=function(a,f){return f==='all'||(f==='todo'?!a.classList.contains('done'):f==='hecho'?a.classList.contains('done'):a.hasAttribute('data-lo'));};
+  var apply=function(f){
+   var n=0;cs.forEach(function(a){var v=ok(a,f);a.hidden=!v;if(v)n++;});
+   document.querySelectorAll('.xfam,.xg,#x-fam').forEach(function(g){g.hidden=!g.querySelector('a.xc[data-ex]:not([hidden])');});
+   F.querySelectorAll('button[data-f]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-f')===f);});
+   var t=F.querySelector('.xfn');if(t)t.textContent=f==='all'?'':n+(n===1?' examen':' exámenes');
+   try{localStorage.setItem('orgCfg:xfilt',JSON.stringify(f));}catch(e){}
+  };
+  F.addEventListener('click',function(e){var b=e.target.closest('button[data-f]');if(b)apply(b.getAttribute('data-f'));});
+  var f0='all';try{f0=JSON.parse(localStorage.getItem('orgCfg:xfilt')||'"all"')||'all';}catch(e){}
+  apply(f0);
+  var R=document.getElementById('xrand');
+  if(R)R.addEventListener('click',function(){
+   var fix=cs.filter(function(a){return a.getAttribute('data-ex')!=='mezclas.html';});
+   var c=fix.filter(function(a){return !a.classList.contains('done');});
+   if(!c.length)c=fix.filter(function(a){return a.hasAttribute('data-lo');});
+   if(!c.length)c=fix;
+   location.href=c[Math.floor(Math.random()*c.length)].getAttribute('href');
+  });
+ }
+ document.querySelectorAll('[data-xg]').forEach(function(g){
+  var cs=g.querySelectorAll('[data-ex]'),d=g.querySelectorAll('[data-ex].done').length,p=g.querySelector('.xp');
+  if(p)p.textContent=d+' de '+cs.length+' hechos';
+ });
+})();
+</script><script>
+document.addEventListener('DOMContentLoaded',function(){
+var $=function(i){return document.getElementById(i);};
+var TAGS=MZ.tags, ALL=(1<<TAGS.length)-1;
+function bits(m){var n=0;while(m){n+=m&1;m>>=1;}return n;}
+function sel(){var S=0;document.querySelectorAll('input[name=mf]:checked').forEach(function(x){S|=1<<TAGS.indexOf(x.value);});return S;}
+function cfg(){var mn=+$('mmin').value,mx=+$('mmax').value;if(mx<mn){var t=mx;mx=mn;mn=t;}
+ return {S:sel(),min:mn,max:mx,lv:+document.querySelector('input[name=lv]:checked').value,n:+document.querySelector('input[name=nn]:checked').value,
+  tp:document.querySelector('input[name=tp]:checked').value};}
+function avail(c){var n=0;for(var k in MZ.cnt){var p=k.split(','),m=+p[0],l=+p[1];if((m&~c.S)===0&&bits(m)>=c.min&&bits(m)<=c.max&&(!c.lv||l===c.lv))n+=MZ.cnt[k];}return n;}
+function names(S){return TAGS.filter(function(t,i){return S&(1<<i);}).map(function(t){return MZ.names[t];});}
+function upd(){var c=cfg(),n=avail(c),b=bits(c.S),el=$('mxav'),go=$('go');
+ var h;
+ if(b<2){h='<b>Elige al menos dos familias</b> para que se puedan mezclar.';go.disabled=true;}
+ else if(!n){h='<b>Con esta selección no hay ningún compuesto.</b> Prueba a añadir familias, a bajar el mínimo de grupos o a elegir «Mezclado» en el nivel.'+(c.S&MZ.nomix?' (Un ácido junto a un éster o una amida en la misma molécula no sale: necesitaría nombres que no se ven en clase.)':'');go.disabled=true;}
+ else{h='Hay <b>'+n+'</b> compuesto'+(n>1?'s':'')+' que cumplen esto.';
+  if(n<c.n)h+=' <b>Son menos que las preguntas que pides</b>: el examen tendrá '+n+'. Para tener más, añade familias, amplía el máximo de grupos o elige «Mezclado» en el nivel.';
+  else if(n<3*c.n)h+=' Son pocos para repetir muchas veces: si quieres más variedad, añade familias o amplía los grupos o el nivel.';
+  go.disabled=false;}
+ el.innerHTML=h;el.className='mxav'+(go.disabled?' bad':n<c.n?' warn':'');}
+function setFam(list){document.querySelectorAll('input[name=mf]').forEach(function(x){x.checked=list.indexOf(x.value)>=0;});upd();}
+document.querySelector('.pcfg').addEventListener('change',upd);
+document.querySelectorAll('[data-set]').forEach(function(b){b.addEventListener('click',function(){setFam(MZ.sets[b.getAttribute('data-set')]);});});
+/* ajustes recordados */
+var C0=ORG.cfg('mezclas');
+if(C0){setFam(C0.f||[]);$('mmin').value=C0.min;$('mmax').value=C0.max;
+ [['lv',C0.lv],['nn',C0.n],['tp',C0.tp]].forEach(function(p){var x=document.querySelector('input[name='+p[0]+'][value="'+p[1]+'"]');if(x)x.checked=true;});}
+upd();
+function load(files,cb){var k=files.filter(function(f){return !MZ.loaded[f];}),left=k.length;if(!left){cb();return;}
+ $('mxav').innerHTML='Cargando compuestos…';
+ k.forEach(function(f){var s=document.createElement('script');s.src=f;s.onload=s.onerror=function(){MZ.loaded[f]=1;if(--left===0)cb();};document.head.appendChild(s);});}
+function pick(c){
+ var pairs=[];TAGS.forEach(function(a,i){TAGS.forEach(function(b,j){if(i<j&&(c.S&(1<<i))&&(c.S&(1<<j))&&MZ.files[a+'+'+b])pairs.push(a+'+'+b);});});
+ return {pairs:pairs,run:function(){
+  var by={};pairs.forEach(function(p){(window.MEZ&&MEZ[p]||[]).forEach(function(it){var m=0;it.mx.forEach(function(t){m|=1<<TAGS.indexOf(t);});
+   if((m&~c.S)===0&&it.mx.length>=c.min&&it.mx.length<=c.max&&(!c.lv||it.l===c.lv))(by[m]=by[m]||[]).push(it);});});
+  var r=Math.random,keys=Object.keys(by);ORG.shuffle(keys,r);keys.forEach(function(k){ORG.shuffle(by[k],r);});
+  var out=[];/* variedad: un compuesto de cada combinación de familias, por turnos */
+  while(out.length<c.n){var any=false;keys.forEach(function(k){if(out.length<c.n&&by[k].length){out.push(by[k].pop());any=true;}});if(!any)break;}
+  return ORG.shuffle(out,r);}};}
+function mkQS(items,tp){var r=Math.random,half=Math.floor(items.length/2),QS=items.map(function(it,k){
+  var t=tp==='n'?'n':tp==='f'?(it.r?'c':'f'):(k<half?'n':(it.r?'c':'f'));
+  var q={t:t,n:it.n,fl:it.fl,L:it.L,hl:it.hl,num:it.num,w:it.w,k:it.k,mx:it.mx,id:it.id};
+  if(t==='n')q.a=it.a;else if(t==='f'){q.lf=it.lf;q.g=it.g;}else{q.ch=it.ch;}
+  if(t!=='n'&&it.v)q.n=it.v[Math.floor(r()*it.v.length)];return q;});
+ return ORG.shuffle(QS,r);}
+var LV=['nivel mezclado','nivel básico','nivel medio','nivel difícil'];
+function title(c){return 'Mezclas a tu medida: '+names(c.S).join(' + ');}
+function sub(c,n){return n+' preguntas · '+LV[c.lv]+' · '+(c.min===c.max?c.min:c.min+' a '+c.max)+' familias en cada compuesto';}
+function show(QS,t,s){window.QS=QS;window.EXFN='mezclas.html';
+ $('mxtitle').textContent=t;$('mxsub').textContent=s;$('mxexam').hidden=false;$('mxdraft').hidden=true;
+ var hasf=QS.some(function(q){return q.t==='f';});$('mxhow').hidden=!hasf;$('xbar').querySelector('.toolbar').hidden=!hasf;
+ ORG.exam(QS,{key:'mezclas.html',draftExtra:function(){return {qs:QS,t:t,s:s};}});
+ $('mxexam').scrollIntoView({behavior:'smooth',block:'start'});}
+function start(){var c=cfg();if(bits(c.S)<2)return;
+ ORG.cfg('mezclas',{f:names2(c.S),min:c.min,max:c.max,lv:c.lv,n:c.n,tp:c.tp});
+ var P=pick(c);load(P.pairs.map(function(p){return MZ.files[p];}),function(){upd();var it=P.run();if(!it.length)return;
+  ORG.store('orgDraft:mezclas.html',null);var r=$('result');if(r)r.hidden=true;
+  show(mkQS(it,c.tp),title(c),sub(c,it.length));});}
+function names2(S){return TAGS.filter(function(t,i){return S&(1<<i);});}
+$('go').addEventListener('click',start);
+$('again').addEventListener('click',start);
+$('newcfg').addEventListener('click',function(){$('mxcfg').scrollIntoView({behavior:'smooth',block:'start'});});
+/* examen a medias: se ofrece seguir con él */
+var D=ORG.store('orgDraft:mezclas.html');
+if(D&&D.x&&D.x.qs){var n=Object.keys(D.v||{}).length+Object.keys(D.c||{}).length,dt=new Date(D.t),b=$('mxdraft');
+ b.innerHTML='<span>Tienes un examen de mezclas a medias: <b>'+ORG.esc(D.x.t)+'</b> ('+n+' de '+D.x.qs.length+' respondidas; '+dt.toLocaleDateString('es-ES')+').</span>'+
+  '<button type="button" class="main mini" id="mxgo">Seguir con él</button><button type="button" class="ghost mini" id="mxno">Descartarlo</button>';
+ b.hidden=false;$('mxgo').onclick=function(){show(D.x.qs,D.x.t,D.x.s);};
+ $('mxno').onclick=function(){ORG.store('orgDraft:mezclas.html',null);b.hidden=true;};}
+});</script></div><script src="fparse.js"></script><script src="draw.js"></script><script src="org.js"></script><script src="../../progreso.js" defer></script></body></html>

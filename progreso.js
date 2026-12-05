@@ -316,24 +316,52 @@ function leeGlobal() {
   return { nota: t, suspenso: sus, ej: ej, notaTxt: sus ? 'Suspenso por formulación (' + fc + ' de 20). Parte 2: ' + fmt(t) + ' de 10' : fmt(t) + ' de 10 (formulación ' + fc + ' de 20)' };
 }
 
-/* --- 5. Formulación orgánica: exámenes (ORG.exam) y práctica libre (ORG.quiz) --- */
+/* --- 5. Formulación orgánica: exámenes (ORG.exam), examen de mezclas a tu medida, repaso de falladas y práctica libre (ORG.quiz) ---
+   Con la chuleta abierta durante el examen (body[data-chuleta="1"]) el intento se guarda como práctica.
+   «Repetir solo las falladas» (#rep, #presult, preguntas con prefijo p: #pq0, #pr0, pc0; ORG.repQS) es otro intento, de práctica. */
 function orgEnun(q) { return q.t === 'n' ? 'Nombra el compuesto dibujado (' + (q.fl || 'orgánica') + ')' + (q.lf ? ': ' + q.lf : '') : q.t === 'f' ? 'Formula: ' + q.n : 'Elige el dibujo de ' + q.n; }
 function orgCorr(q) { return q.t === 'n' ? q.n : q.t === 'f' ? q.lf : 'dibujo ' + 'ABCD'[(q._ord || [0]).indexOf(0)]; }
-function orgResp(q, i, root) {
-  if (q.t === 'c') { var x = (root || document).querySelector('input[name="c' + i + '"]:checked'); return x ? 'dibujo ' + 'ABCD'[(q._ord || []).indexOf(+x.value)] : ''; }
-  var el = (root || document).querySelector('#r' + i); return el ? el.value : '';
+function orgResp(q, i, root, pre) {
+  pre = pre || '';
+  if (q.t === 'c') { var x = (root || document).querySelector('input[name="' + pre + 'c' + i + '"]:checked'); return x ? 'dibujo ' + 'ABCD'[(q._ord || []).indexOf(+x.value)] : ''; }
+  var el = (root || document).querySelector('#' + pre + 'r' + i); return el ? el.value : '';
+}
+function orgLee(Q, pre) {
+  var ej = Q.map(function (q, i) { var c = document.getElementById(pre + 'q' + i); return [orgEnun(q), orgResp(q, i, null, pre), orgCorr(q), c && c.classList.contains('ok') ? 1 : 0]; });
+  var ok = ej.filter(function (x) { return x[3]; }).length;
+  return { nota: ok / Q.length * 10, ok: ok, total: Q.length, ej: ej };
+}
+function orgExamen(getQS, getTitulo) {
+  var res = $('#result'); if (!res) return;
+  setKey(PATH, getTitulo());
+  watch(res, { attributes: true, attributeFilter: ['hidden'], childList: true, subtree: true }, function () {
+    if (res.hidden) { close(); return; }
+    var Q = getQS(); if (!Q || !Q.length) return;
+    var r = orgLee(Q, ''), ch = document.body.getAttribute('data-chuleta') === '1', t = getTitulo();
+    r.key = PATH; r.titulo = t + (ch ? ' (con chuleta)' : ''); r.tipo = ch ? 'practica' : 'examen'; r.anchor = res;
+    report(r);
+  });
+  var pres = $('#presult');
+  if (pres) watch(pres, { attributes: true, attributeFilter: ['hidden'], childList: true, subtree: true }, function () {
+    if (pres.hidden) { close('rep'); return; }
+    var Q = window.ORG && ORG.repQS; if (!Q || !Q.length) return;
+    var r = orgLee(Q, 'p');
+    r.key = PATH + '#falladas'; r.titulo = 'Repaso de las falladas · ' + getTitulo(); r.tipo = 'practica'; r.slot = 'rep'; r.anchor = pres;
+    report(r);
+  });
 }
 A.push({
   test: /^quimica\/organica\/(examen|bloque|final)-[\w-]+\.html$/,
   init: function () {
-    var res = $('#result'); if (!res || typeof QS === 'undefined') return;
-    var titulo = txt($('header h1')) || document.title; setKey(PATH, titulo);
-    watch(res, { attributes: true, attributeFilter: ['hidden'], childList: true, subtree: true }, function () {
-      if (res.hidden) { close(); return; }
-      var ej = QS.map(function (q, i) { var c = document.getElementById('q' + i); return [orgEnun(q), orgResp(q, i), orgCorr(q), c && c.classList.contains('ok') ? 1 : 0]; });
-      var ok = ej.filter(function (x) { return x[3]; }).length;
-      report({ key: PATH, titulo: titulo, nota: ok / QS.length * 10, ok: ok, total: QS.length, ej: ej, anchor: res });
-    });
+    if (typeof QS === 'undefined') return;
+    var titulo = txt($('header h1')) || document.title;
+    orgExamen(function () { return QS; }, function () { return titulo; });
+  }
+});
+A.push({
+  test: /^quimica\/organica\/mezclas\.html$/,
+  init: function () {
+    orgExamen(function () { return typeof QS !== 'undefined' ? QS : null; }, function () { return txt($('#mxtitle')) || 'Examen de mezclas a tu medida'; });
   }
 });
 A.push({
@@ -342,12 +370,13 @@ A.push({
     if (!window.ORG || !ORG.quiz) return;
     var orig = ORG.quiz, lf = null, tanda = 0;
     function formula(name) {
-      if (!lf) { lf = {}; var B = window.BANCO || {}; Object.keys(B).forEach(function (f) { (B[f] || []).forEach(function (it) { if (it.lf) lf[it.n] = it.lf; }); }); }
+      if (!lf) lf = {};
+      [window.BANCO || {}, window.MEZ || {}].forEach(function (B) { Object.keys(B).forEach(function (f) { (B[f] || []).forEach(function (it) { if (it.lf && !lf[it.n]) lf[it.n] = it.lf; }); }); });
       return lf[name] || '';
     }
     ORG.quiz = function (list, Q, onScore) {
       close(); tanda++;
-      var mia = tanda;
+      var mia = tanda, tit = window.PRACT_TIT || 'Práctica libre';
       var envuelto = function (ok, hechos, n) {
         if (onScore) onScore.apply(this, arguments);
         safe(function () {
@@ -361,7 +390,7 @@ A.push({
             ej.push([orgEnun(qq), orgResp(q, i, list), orgCorr(qq), b ? 1 : 0]);
           });
           if (!ej.length) return;
-          report({ key: PATH, titulo: 'Práctica libre · tanda de ' + n, tipo: 'practica', nota: bien / ej.length * 10, ok: bien, total: ej.length, ej: ej, anchor: document.getElementById('psc') });
+          report({ key: PATH, titulo: tit + ' · tanda de ' + n, tipo: 'practica', nota: bien / ej.length * 10, ok: bien, total: ej.length, ej: ej, anchor: document.getElementById('psc') });
         })();
       };
       return orig.call(this, list, Q, envuelto);
