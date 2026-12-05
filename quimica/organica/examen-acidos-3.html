@@ -1,0 +1,295 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Examen de ácidos carboxílicos y sus sales 3</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap"><style>
+:root{
+  --bg:#f6f7fb; --surface:#ffffff; --fg:#1d2233; --muted:#5b6379; --line:#dde1ec;
+  --oxi:#1f5fbf; --oxi-bg:#e4edfb;
+  --hid:#17805a; --hid-bg:#dff3ea;
+  --hox:#c0284f; --hox-bg:#fbe3ea;
+  --aci:#c2570c; --aci-bg:#fdebd9;
+  --sal:#8a3fb0; --sal-bg:#f1e5f8;
+  --guide:#3a4160; --guide-bg:#e8eaf3;
+  --bad:#b3261e; --bad-bg:#fbe4e2; --good:#17805a; --good-bg:#dff3ea;
+
+  --display:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --body:"Source Sans 3","Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --fam:var(--guide); --fam-bg:var(--guide-bg);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12151f; --surface:#1b2030; --fg:#e9ecf6; --muted:#a2a9bf; --line:#2f3650;
+  --oxi:#7fb0ff; --oxi-bg:#1b2b4a;
+  --hid:#5fd0a2; --hid-bg:#173a2e;
+  --hox:#ff8fa8; --hox-bg:#4a1f2d;
+  --aci:#ffa45c; --aci-bg:#4a2b12;
+  --sal:#d29bf0; --sal-bg:#3a2248;
+  --guide:#b9c0e0; --guide-bg:#262c45;
+  --bad:#ff8d85; --bad-bg:#4a1f1c; --good:#5fd0a2; --good-bg:#173a2e;
+ color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151f; --surface:#1b2030; --fg:#e9ecf6; --muted:#a2a9bf; --line:#2f3650;
+  --oxi:#7fb0ff; --oxi-bg:#1b2b4a;
+  --hid:#5fd0a2; --hid-bg:#173a2e;
+  --hox:#ff8fa8; --hox-bg:#4a1f2d;
+  --aci:#ffa45c; --aci-bg:#4a2b12;
+  --sal:#d29bf0; --sal-bg:#3a2248;
+  --guide:#b9c0e0; --guide-bg:#262c45;
+  --bad:#ff8d85; --bad-bg:#4a1f1c; --good:#5fd0a2; --good-bg:#173a2e;
+ color-scheme:dark}
+body.fam-oxi{--fam:var(--oxi);--fam-bg:var(--oxi-bg)}
+body.fam-hid{--fam:var(--hid);--fam-bg:var(--hid-bg)}
+body.fam-hox{--fam:var(--hox);--fam-bg:var(--hox-bg)}
+body.fam-aci{--fam:var(--aci);--fam-bg:var(--aci-bg)}
+body.fam-sal{--fam:var(--sal);--fam-bg:var(--sal-bg)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:62rem;margin-inline:auto;padding-inline:16px;padding-block:20px 56px;display:flex;flex-direction:column;gap:40px}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,6vw,3.1rem);font-weight:800}
+h2{font-size:1.55rem;font-weight:800}
+h3{font-size:1.2rem;font-weight:600}
+h4{font-size:1.02rem;font-weight:600}
+p{margin:0}
+a{color:var(--fg);font-weight:700}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.lead{color:var(--muted);max-width:44rem}
+sub{font-size:.75em}
+.f{font-family:var(--mono);font-weight:700}
+.k{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;font-size:.95rem}
+.top .r{display:flex;gap:8px 18px;flex-wrap:wrap}
+.hero{display:flex;gap:20px;align-items:center;background:var(--fam-bg);color:var(--fam);border-radius:14px;padding:22px}
+.hero svg{flex:none;width:76px;height:76px}
+.hero > div{min-width:0;display:flex;flex-direction:column;gap:8px}
+.hero h1{color:var(--fam)}
+.hero p{color:var(--fg);max-width:42rem}
+.sec{display:flex;flex-direction:column;gap:16px}
+.sh{display:flex;align-items:center;gap:12px}
+.sh::before{content:"";width:12px;height:30px;border-radius:3px;background:var(--fam);flex:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:16px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:16px}
+.tag{display:inline-block;padding:2px 10px;border-radius:6px;font-weight:700;font-size:.88rem;background:var(--fam-bg);color:var(--fam)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:99px;font-weight:700;font-size:.9rem;background:var(--fam-bg);color:var(--fam)}
+.oxi{background:var(--oxi-bg);color:var(--oxi)}.hid{background:var(--hid-bg);color:var(--hid)}
+.hox{background:var(--hox-bg);color:var(--hox)}.aci{background:var(--aci-bg);color:var(--aci)}
+.sal{background:var(--sal-bg);color:var(--sal)}
+.nom{display:inline-block;padding:3px 10px;border:1.5px solid var(--fg);border-radius:6px;font-weight:700;font-size:.9rem;background:var(--surface);color:var(--fg)}
+.pend{border-style:dashed;border-color:var(--muted);color:var(--muted);font-weight:600}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:36rem}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+.cell{white-space:nowrap}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.q b.t{font-family:var(--display);font-size:1.1rem}
+.q.warn{border-color:var(--aci)}
+.q.pending{border-style:dashed;border-color:var(--muted)}
+.steps{display:flex;flex-direction:column;gap:10px;counter-reset:s;padding:0;margin:0;list-style:none}
+.steps li{counter-increment:s;padding:2px 0 2px 42px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--fam);color:var(--bg);font-family:var(--display);font-weight:800;display:grid;place-items:center;font-size:.95rem}
+.ex{background:var(--fam-bg);border-left:5px solid var(--fam);border-radius:8px;padding:12px 14px;color:var(--fg)}
+.ex .f{color:var(--fam)}
+.nomblock{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--fam);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.nomblock > header{display:flex;flex-direction:column;gap:6px}
+.dir{display:flex;flex-direction:column;gap:12px;min-width:0}
+.dir h4{color:var(--fam)}
+.struct{font-family:var(--mono);font-weight:700;background:var(--bg);border-radius:8px;padding:10px 14px;overflow-wrap:anywhere}
+.trap{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0}
+.trap dt{font-family:var(--mono);font-weight:700;color:var(--fam)}
+.trap dd{margin:0}
+button{font:inherit;font-weight:700;border:2px solid transparent;border-radius:8px;padding:10px 14px;cursor:pointer}
+button.rv{background:var(--fg);color:var(--bg)}
+.ptablist{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.ptab{font:inherit;font-weight:700;padding:8px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.ptab.on{background:var(--fam);border-color:var(--fam);color:#fff}
+.ptab:focus-visible{outline:3px solid var(--fam);outline-offset:2px}
+.plabel{margin:0 0 8px;color:var(--muted)}
+.pnote{margin:0 0 10px;color:var(--muted);font-size:.95rem}
+.ptable td{vertical-align:top}.pcell{min-width:15rem;width:55%}
+.prow{display:flex;flex-wrap:wrap;gap:8px}
+input.pin{flex:1 1 100%;min-width:0;font-family:var(--mono);font-weight:700;font-size:1.02rem;padding:9px 11px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+input.pin:read-only{opacity:.9}
+tr.pok input.pin{border-color:var(--good)}tr.pno input.pin{border-color:var(--bad)}
+button.chk{background:var(--fam);color:#fff;padding:8px 14px}
+button.rvr{background:transparent;color:var(--fam);border-color:var(--fam);padding:8px 12px}
+button.main{background:var(--fg);color:var(--bg)}
+button.ghost{background:transparent;color:var(--fg);border-color:var(--fg)}
+.pfb{margin-top:8px;overflow-wrap:anywhere}
+.pfb .ok{display:block;background:var(--good-bg);color:var(--good);padding:8px 10px;border-radius:8px;font-weight:700}
+.pfb .no{display:block;background:var(--bad-bg);color:var(--bad);padding:8px 10px;border-radius:8px}
+.pfb .sw{display:block;background:var(--fam-bg);color:var(--fg);padding:8px 10px;border-radius:8px}
+.pfb .good{color:var(--good)}
+.pact{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.pres{margin-top:12px;background:var(--surface);border:2px solid var(--fg);border-radius:12px;padding:14px 16px;font-size:1.1rem}
+.ans{font-weight:600}
+.pager{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:12px}
+.pager a{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);text-decoration:none}
+.pager a span.k{font-size:.72rem}
+.pager a:hover{border-color:var(--fam)}
+
+body{margin:0}
+.wrap{max-width:62rem}
+.hero0{display:flex;flex-direction:column;gap:12px;padding-block:8px}
+.hero0 h1{font-size:clamp(2.2rem,7vw,3.6rem)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:14px}
+.fcard{display:flex;gap:14px;align-items:center;padding:16px;border-radius:12px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--fg);min-width:0}
+.fcard:hover{border-color:var(--fam)}
+.fcard .ic{width:68px;height:68px;border-radius:16px;display:grid;place-items:center;flex:none;background:var(--fam-bg);color:var(--fam)}
+.fcard .ic svg{width:44px;height:44px}
+.fcard .tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.fcard .tx b{font-family:var(--display);font-size:1.15rem;line-height:1.15}
+.fcard .tx .s{color:var(--muted);font-size:.93rem;line-height:1.3}
+.fcard .tx .n{font-size:.8rem;font-weight:700;color:var(--fam);letter-spacing:.04em;text-transform:uppercase}
+.fcard.oxi{--fam:var(--oxi);--fam-bg:var(--oxi-bg)}.fcard.hid{--fam:var(--hid);--fam-bg:var(--hid-bg)}
+.fcard.hox{--fam:var(--hox);--fam-bg:var(--hox-bg)}.fcard.aci{--fam:var(--aci);--fam-bg:var(--aci-bg)}
+.fcard.sal{--fam:var(--sal);--fam-bg:var(--sal-bg)}.fcard.gd{--fam:var(--guide);--fam-bg:var(--guide-bg)}
+.exgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.2rem,1fr));gap:10px}
+.exgrid a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;border-radius:12px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--fg);--fam:var(--guide);--fam-bg:var(--guide-bg)}
+.exgrid a:hover{border-color:var(--fg)}
+.exgrid .ic svg{width:34px;height:34px;color:var(--guide)}
+.exgrid b{font-family:var(--display);font-size:1.1rem}
+.exgrid span.s{font-size:.8rem;color:var(--muted)}
+.steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:14px}
+.steps3 .card b{font-family:var(--display);font-size:1.05rem}
+.steps3 .num{font-family:var(--display);font-weight:800;font-size:2rem;color:var(--muted);line-height:1}
+.sh0{display:flex;align-items:center;gap:12px}
+.sh0 .bar{width:12px;height:30px;border-radius:3px;background:var(--fg);flex:none}
+
+.qcard{display:grid;grid-template-columns:auto 1fr;gap:0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;list-style:none;border-left:6px solid var(--line)}
+.qcard.ok{border-left-color:var(--good)}.qcard.no{border-left-color:var(--bad)}
+#qs{display:flex;flex-direction:column;gap:12px;padding:0;margin:0}
+.qn{font-family:var(--display);font-weight:800;font-size:1.3rem;color:var(--muted);min-width:1.8rem}
+.qb{display:flex;flex-direction:column;gap:10px;min-width:0}
+.qp{font-size:1.08rem;overflow-wrap:anywhere}
+.qp .f{font-size:1.2rem}
+input.ans-in{font-family:var(--mono);font-weight:700;font-size:1.05rem;width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+input.ans-in:read-only{opacity:.9}
+.fbok{background:var(--good-bg);color:var(--good);padding:10px 12px;border-radius:8px}
+.fbno{background:var(--bad-bg);color:var(--bad);padding:10px 12px;border-radius:8px;overflow-wrap:anywhere}
+.fbno .f.good,.f.good{color:var(--good)}
+.fbno .alt{font-size:.92rem;opacity:.9}
+.fbok .chip,.fbno .chip{margin-top:6px}
+.toolbar{display:flex;flex-wrap:wrap;gap:6px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:8px}
+button.sym{background:var(--surface);color:var(--fg);border:1.5px solid var(--line);font-family:var(--mono);padding:6px 12px;font-size:1.05rem}
+button:disabled{opacity:.5;cursor:default}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+#result{background:var(--surface);border:2px solid var(--fg);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:14px}
+#result .big{font-size:1.6rem}
+.info{color:var(--muted)}
+.mini{padding:4px 12px;font-size:.88rem;margin-top:6px;min-height:0}
+#result[hidden]{display:none}
+svg.mol{max-width:100%;height:auto;overflow:visible;color:var(--fg)}
+svg.mol text{font-family:"JetBrains Mono",ui-monospace,Consolas,"DejaVu Sans Mono",monospace;font-weight:700;font-size:17px;fill:currentColor}
+svg.mol .sb{font-size:11px}
+svg.mol .bd{stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+svg.mol .rh{stroke:var(--fam);stroke-width:3}
+svg.mol .hb{fill:var(--fam-bg);stroke:var(--fam);stroke-width:1}
+svg.mol .hb2{fill:transparent;stroke:var(--fam);stroke-width:1;stroke-dasharray:3 2}
+svg.mol text.th{fill:var(--fam)}
+svg.mol text.nc,svg.mol text.nr{font-size:11px;font-weight:800;fill:#b3261e;font-family:system-ui,sans-serif}
+
+.molbox{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow-x:auto;max-width:100%}
+.qb .molbox{background:var(--bg)}
+.badge{display:inline-block;align-self:flex-start;width:fit-content;padding:2px 10px;border-radius:99px;font-weight:700;font-size:.78rem;letter-spacing:.02em}
+.badge.si{background:var(--good-bg);color:var(--good)}
+.badge.no{border:1.5px dashed var(--muted);color:var(--muted)}
+.badge.mid{background:var(--aci-bg);color:var(--aci)}
+.fcard .tx .badge{align-self:flex-start;margin-top:4px}
+.fcard.off{opacity:.72;border-style:dashed}
+.why{margin:8px 0 4px;padding-left:20px;color:var(--fg)}
+.why li{margin:2px 0}
+.emsg{font-weight:700}
+.fbno .molbox,.fbok .molbox,.sw .molbox{margin:8px 0}
+.sw{background:var(--fam-bg);padding:10px 12px;border-radius:8px}
+.prow2{display:flex;flex-wrap:wrap;gap:8px}
+.chs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:8px}
+.chopt{display:flex;gap:8px;align-items:center;border:2px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);cursor:pointer}
+.chopt:has(input:checked){border-color:var(--fam)}
+.chopt svg.mol{flex:0 1 auto;min-width:0;max-width:100%;height:auto}
+.chopt{min-width:0}
+.chl{font-family:var(--display);font-weight:800}
+.wex{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--fam);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.wex .wpic{background:var(--bg);border-radius:8px;padding:10px;overflow-x:auto}
+.wstep{border-left:4px solid var(--fam);padding:4px 0 4px 12px}
+.wstep b.st{display:block;font-family:var(--display);color:var(--fam)}
+.wbtn{display:flex;gap:8px;flex-wrap:wrap}
+.build{font-family:var(--mono);font-weight:700;background:var(--bg);border-radius:8px;padding:8px 12px;overflow-x:auto;white-space:nowrap}
+.howto{background:var(--guide-bg);border-radius:10px;padding:12px 16px}
+.howto summary{font-weight:700;cursor:pointer}
+.howto code,.f2{font-family:var(--mono);font-weight:700}
+.pcfg{display:flex;flex-direction:column;gap:14px}
+.pcfg fieldset{border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 16px;background:var(--surface)}
+.pcfg legend{font-weight:700;padding:0 6px}
+.pcfg label{display:flex;gap:6px;align-items:center}
+.score{position:sticky;bottom:0;background:var(--bg);padding:10px 0;font-weight:700;border-top:1px solid var(--line)}
+.t2 td,.t2 th{padding:8px 10px}
+.cl{columns:2 20rem;column-gap:24px}
+.cl > *{break-inside:avoid;margin-bottom:12px}
+@media (max-width:600px){body{font-size:16px}.wrap{padding-inline:12px}.qcard{padding:12px;gap:0 8px}.qn{min-width:1.2rem;font-size:1.1rem}}
+
+:root{--fin:#8a6200;--fin-bg:#fbefc9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fin:#f2c75c;--fin-bg:#3d2f0c}}
+:root[data-theme="dark"]{--fin:#f2c75c;--fin-bg:#3d2f0c}
+.c-hid{--c:var(--hid);--cbg:var(--hid-bg)}.c-oxi{--c:var(--oxi);--cbg:var(--oxi-bg)}.c-sal{--c:var(--sal);--cbg:var(--sal-bg)}
+.c-hox{--c:var(--hox);--cbg:var(--hox-bg)}.c-aci{--c:var(--aci);--cbg:var(--aci-bg)}.c-fin{--c:var(--fin);--cbg:var(--fin-bg)}.c-gd{--c:var(--guide);--cbg:var(--guide-bg)}
+body.fam-fin{--fam:var(--fin);--fam-bg:var(--fin-bg)}
+.xg{display:flex;flex-direction:column;gap:14px;border-radius:16px;padding:18px;background:var(--cbg);border:1px solid var(--line)}
+.xg > .xh{display:flex;gap:14px;align-items:center}
+.xg > .xh .xi{background:var(--c);color:var(--surface)}
+.xg > .xh h3{color:var(--c);font-size:1.35rem;font-weight:800}
+.xg > .xh p{color:var(--fg);font-size:.95rem;line-height:1.35}
+.xg > .xh .xp{margin-left:auto;font-weight:700;font-size:.85rem;color:var(--c);white-space:nowrap}
+.xfam{display:flex;flex-direction:column;gap:8px}
+.xfam > h4{display:flex;align-items:center;gap:8px;font-size:1rem;color:var(--fg)}
+.xfam > h4 .badge{font-family:var(--body)}
+.xcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15.5rem),1fr));gap:10px}
+a.xc{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--surface);
+ border:1px solid var(--line);border-left:7px solid var(--c);text-decoration:none;color:var(--fg);min-width:0;position:relative}
+a.xc:hover{border-color:var(--c);box-shadow:0 2px 0 var(--c)}
+.xi{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--cbg);color:var(--c)}
+.xi svg{width:40px;height:40px}
+.xt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.xt .xk{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:var(--c)}
+.xt b{font-family:var(--display);font-size:1.12rem;line-height:1.15}
+.xt .xd{font-size:.86rem;color:var(--muted);line-height:1.3}
+.xs{grid-column:1 / -1;display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.xs span{font-size:.8rem;font-weight:700;padding:2px 9px;border-radius:99px;border:1.5px dashed var(--line);color:var(--muted)}
+.xs span.l{border:0;background:var(--cbg);color:var(--c)}
+.xs span.b{border:0;background:var(--good-bg);color:var(--good)}
+.xs span.b.lo{background:var(--bad-bg);color:var(--bad)}
+a.xc.done::after{content:"✓";position:absolute;top:8px;right:10px;font-weight:800;color:var(--good)}
+a.xc.big .xt b{font-size:1.25rem}
+.xjump{display:flex;flex-wrap:wrap;gap:8px}
+.xjump a{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:var(--cbg);color:var(--c);text-decoration:none;font-weight:700;font-size:.92rem;border:1.5px solid var(--c)}
+.xhero{display:flex;gap:18px;align-items:center;background:var(--fam-bg);border-radius:14px;padding:18px 20px;border-left:10px solid var(--fam)}
+.xhero .xi{width:64px;height:64px;background:var(--fam);color:var(--surface)}
+.xhero .xi svg{width:52px;height:52px}
+.xhero > div{display:flex;flex-direction:column;gap:6px;min-width:0}
+.xhero .k{color:var(--fam)}
+.xhero h1{color:var(--fam);font-size:clamp(1.7rem,5vw,2.5rem)}
+.xhero .xs{margin-top:0}
+.xhero .xs span.l{background:var(--surface);color:var(--fam)}
+@media (max-width:600px){.xg{padding:12px}.xg > .xh{flex-wrap:wrap}.xg > .xh .xp{margin-left:0}.xhero{padding:14px;gap:12px}.xhero .xi{width:52px;height:52px}}
+</style></head><body class="fam-oxi"><a href="../../index.html" style="display:block;padding:8px 16px;background:#1b2033;color:#fff;font:600 15px/1.3 system-ui,'Segoe UI',sans-serif;text-decoration:none;position:relative;z-index:60">← Índice principal</a><div class="wrap"><nav class="top"><a href="examenes.html">← Exámenes</a><div class="r"><a href="index.html">Índice de orgánica</a><a href="examen-acidos-2.html">← Ácidos y sales · 2</a></div></nav><header class="xhero" data-ex="examen-acidos-3.html"><span class="xi"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><text x="24" y="27" text-anchor="middle" font-family="JetBrains Mono,ui-monospace,monospace" font-size="15" font-weight="800" fill="currentColor">COOH</text></svg></span><div><span class="k">Por familia</span><h1>Examen de ácidos carboxílicos y sus sales 3</h1><p>12 preguntas · nivel difícil (como en clase)</p><span class="xs"><span>Todavía no lo has hecho en este navegador</span></span></div></header><p class="lead">12 preguntas: la mitad piden el nombre y la otra mitad la fórmula. Escribe cada respuesta y pulsa <b>Corregir examen</b> al final. Al corregir no cuentan las mayúsculas, las tildes ni los espacios y vale cualquier nombre correcto de los vistos en clase (isopropil o 1-metiletil, etenil o vinil…). En los enunciados también salen las distintas formas, como en el examen de clase. Si el corrector no reconoce una respuesta que está bien, usa «Cuenta como buena».</p><details class="howto"><summary>Cómo escribir la fórmula (léelo una vez)</summary>
+<ul>
+<li>Escribe la cadena en una línea, con guiones entre carbonos: <code>CH3-CH2-CH2-CH3</code>. Los números pueden ir normales (CH3) o como subíndice (CH₃).</li>
+<li>Doble enlace <code>=</code>, triple <code>≡</code> (botón de la barra; también vale <code>#</code>).</li>
+<li>Las ramas van <b>entre paréntesis justo detrás del carbono que las lleva</b>: <code>CH3-CH(CH3)-CH2-CH3</code>. Dos ramas iguales: <code>C(CH3)2</code>; dos distintas: <code>C(CH3)(CH2-CH3)</code>.</li>
+<li>Da igual empezar por un extremo o por el otro, el orden de las ramas, poner <code>CH3</code> o <code>H3C</code>, <code>COOH</code> o <code>HOOC</code>: se compara la molécula, no el texto.</li>
+<li>Lo que sí cuenta: que cada carbono tenga sus 4 enlaces (los H tienen que estar bien) y que todo esté en su sitio.</li>
+</ul></details><div class="toolbar" role="group" aria-label="Símbolos"><button class="sym" type="button" data-c="CH3">CH₃</button><button class="sym" type="button" data-c="CH2">CH₂</button><button class="sym" type="button" data-c="CH">CH</button><button class="sym" type="button" data-c="C">C</button><button class="sym" type="button" data-c="-">–</button><button class="sym" type="button" data-c="=">=</button><button class="sym" type="button" data-c="≡">≡</button><button class="sym" type="button" data-c="(">(</button><button class="sym" type="button" data-c=")">)</button><button class="sym" type="button" data-c="₂">₂</button><button class="sym" type="button" data-c="₃">₃</button><button class="sym" type="button" data-c="OH">OH</button><button class="sym" type="button" data-c="CHO">CHO</button><button class="sym" type="button" data-c="CO">CO</button><button class="sym" type="button" data-c="COOH">COOH</button><button class="sym" type="button" data-c="COO">COO</button><button class="sym" type="button" data-c="NH2">NH₂</button><button class="sym" type="button" data-c="O">O</button><button class="sym" type="button" data-c="N">N</button><button class="sym" type="button" data-c="Cl">Cl</button><button class="sym" type="button" data-c="Br">Br</button><button class="sym" type="button" data-c="C6H5">C₆H₅</button></div><ol id="qs"></ol><div class="actions"><button class="main" id="check" type="button">Corregir examen</button><button class="ghost" id="reset" type="button">Borrar y empezar de nuevo</button></div><section id="result" hidden></section><nav class="top"><a href="examenes.html">← Exámenes</a><div class="r"><a href="index.html">Índice de orgánica</a><a href="examen-acidos-2.html">← Ácidos y sales · 2</a></div></nav><script>var QS=[{"t":"n","n":"ácido 4-terc-butil-4-(2-metilpropil)hex-2-enodioico","fl":"Ácido o sal","L":{"w":268.4,"h":213.0,"i":[["t",8.0,96.0,"CH3",[9],5.1],["n",9,19.1,83.0],["t",55.0,96.0,"CH",[7],5.1],["n",7,66.1,83.0],["b",60.1,85.0,60.1,74.0,1],["t",55.0,63.0,"CH3",[8],5.1],["n",8,48.0,55.0],["t",95.4,96.0,"CH2",[6],5.1],["n",6,106.5,83.0],["t",142.4,96.0,"C",[3],5.1],["n",3,153.5,83.0],["b",147.5,107.0,147.5,118.0,1],["t",142.4,129.0,"CH",[2],5.1],["n",2,135.4,121.0],["t",142.4,162.0,"CH",[1],5.1],["n",1,135.4,154.0],["t",142.4,195.0,"COOH",[0,14,15],5.1],["n",0,135.4,187.0],["b",147.5,140.0,147.5,151.0,2],["b",147.5,173.0,147.5,184.0,1],["b",147.5,85.0,147.5,74.0,1],["t",142.4,63.0,"CH2",[4],5.1],["n",4,135.4,55.0],["t",142.4,30.0,"COOH",[5,16,17],5.1],["n",5,135.4,22.0],["b",147.5,52.0,147.5,41.0,1],["t",203.2,96.0,"C",[10],5.1],["n",10,214.3,83.0],["b",208.3,107.0,208.3,118.0,1],["t",203.2,129.0,"CH3",[11],5.1],["n",11,196.2,121.0],["b",208.3,85.0,208.3,74.0,1],["t",203.2,63.0,"CH3",[12],5.1],["n",12,196.2,55.0],["t",233.4,96.0,"CH3",[13],5.1],["n",13,244.5,83.0],["b",37.0,96.0,53.0,96.0,1],["b",77.4,96.0,93.4,96.0,1],["b",124.4,96.0,140.4,96.0,1],["b",154.6,96.0,201.2,96.0,1],["b",215.4,96.0,231.4,96.0,1]]},"hl":[0,1,2,3,4,5],"num":{"0":1,"1":2,"2":3,"3":4,"4":5,"5":6},"w":["Solo hay una cadena posible: 6 C.","Hay un grupo principal en cada extremo (los dos C son el 1 y el 6); se empieza por el extremo que da los números más bajos a los <b>dobles y triples enlaces<\/b>: 2 y no 4.","Radicales y prefijos: 4-(2-metilpropil), 4-terc-butil.","Orden alfabético: terc-butil (b) → (2-metilpropil) (m). sec- y terc- no cuentan (terc-butil va por la b); iso- y neo- sí."],"a":["ácido 4-terc-butil-4-(2-metilpropil)hex-2-enodioico","ácido 4-(terc-butil)-4-(2-metilpropil)hex-2-enodioico","ácido 4-terc-butil-4-(2-metilpropil)-2-hexenodioico","ácido 4-(2-metilpropan-2-il)-4-(2-metilpropil)hex-2-enodioico","ácido 4-(2-metilpropan-2-il)-4-(2-metilpropil)-2-hexenodioico","ácido 4-(1,1-dimetiletil)-4-(2-metilpropil)hex-2-enodioico","ácido 4-(1,1-dimetiletil)-4-(2-metilpropil)-2-hexenodioico","ácido 4-dimetiletil-4-(2-metilpropil)hex-2-enodioico","ácido 4-(dimetiletil)-4-(2-metilpropil)hex-2-enodioico","ácido 4-dimetiletil-4-(2-metilpropil)-2-hexenodioico","ácido 4-terc-butil-4-isobutilhex-2-enodioico","ácido 4-(terc-butil)-4-(isobutil)hex-2-enodioico","ácido 4-terc-butil-4-isobutil-2-hexenodioico","ácido 4-isobutil-4-(2-metilpropan-2-il)hex-2-enodioico","ácido 4-(isobutil)-4-(2-metilpropan-2-il)hex-2-enodioico","ácido 4-isobutil-4-(2-metilpropan-2-il)-2-hexenodioico","ácido 4-(1,1-dimetiletil)-4-isobutilhex-2-enodioico","ácido 4-(1,1-dimetiletil)-4-(isobutil)hex-2-enodioico","ácido 4-(1,1-dimetiletil)-4-isobutil-2-hexenodioico","ácido 4-dimetiletil-4-isobutilhex-2-enodioico","ácido 4-(dimetiletil)-4-(isobutil)hex-2-enodioico","ácido 4-dimetiletil-4-isobutil-2-hexenodioico","ácido 4-terc-butil-4-(2-metilpropil)hexenodioico","ácido 4-(2-metilpropan-2-il)-4-(2-metilpropil)hexenodioico","ácido 4-(1,1-dimetiletil)-4-(2-metilpropil)hexenodioico","ácido 4-dimetiletil-4-(2-metilpropil)hexenodioico","ácido 4-terc-butil-4-isobutilhexenodioico","ácido 4-isobutil-4-(2-metilpropan-2-il)hexenodioico","ácido 4-(1,1-dimetiletil)-4-isobutilhexenodioico","ácido 4-dimetiletil-4-isobutilhexenodioico","ácido 4-terc-butil-4-(2-metilpropil)hex-2-en-1,6-dioico","ácido 4-(2-metilpropan-2-il)-4-(2-metilpropil)hex-2-en-1,6-dioico","ácido 4-(1,1-dimetiletil)-4-(2-metilpropil)hex-2-en-1,6-dioico","ácido 4-dimetiletil-4-(2-metilpropil)hex-2-en-1,6-dioico","ácido 4-terc-butil-4-isobutilhex-2-en-1,6-dioico","ácido 4-isobutil-4-(2-metilpropan-2-il)hex-2-en-1,6-dioico","ácido 4-(1,1-dimetiletil)-4-isobutilhex-2-en-1,6-dioico","ácido 4-dimetiletil-4-isobutilhex-2-en-1,6-dioico","ácido 4-terc-butil-4-(2-metilpropil)hex-2-eno-1,6-dioico","ácido 4-(2-metilpropan-2-il)-4-(2-metilpropil)hex-2-eno-1,6-dioico","ácido 4-(1,1-dimetiletil)-4-(2-metilpropil)hex-2-eno-1,6-dioico","ácido 4-dimetiletil-4-(2-metilpropil)hex-2-eno-1,6-dioico","ácido 4-terc-butil-4-isobutilhex-2-eno-1,6-dioico","ácido 4-isobutil-4-(2-metilpropan-2-il)hex-2-eno-1,6-dioico","ácido 4-(1,1-dimetiletil)-4-isobutilhex-2-eno-1,6-dioico","ácido 4-dimetiletil-4-isobutilhex-2-eno-1,6-dioico"]},{"t":"f","n":"ácido 3-etil-5-formil-3-hidroxi-6-metiloctanoico","fl":"Ácido o sal","L":{"w":352.2,"h":147.0,"i":[["t",8.0,63.0,"CH3",[7],5.1],["n",7,19.1,50.0],["t",55.0,63.0,"CH2",[6],5.1],["n",6,66.1,50.0],["t",102.0,63.0,"C",[2,15],5.1],["n",2,113.1,50.0],["b",107.1,74.0,107.1,85.0,1],["t",102.0,96.0,"CH2",[1],5.1],["n",1,95.0,88.0],["t",102.0,129.0,"COOH",[0,12,13],5.1],["n",0,95.0,121.0],["b",107.1,107.0,107.1,118.0,1],["b",107.1,52.0,107.1,41.0,1],["t",102.0,30.0,"OH",[15],5.1],["t",132.2,63.0,"CH2",[3],5.1],["n",3,143.3,50.0],["t",179.2,63.0,"CH",[4],5.1],["n",4,190.3,50.0],["b",184.3,52.0,184.3,41.0,1],["t",179.2,30.0,"CHO",[5,14],5.1],["n",5,172.2,22.0],["t",229.8,63.0,"CH",[8],5.1],["n",8,240.9,50.0],["b",234.9,52.0,234.9,41.0,1],["t",229.8,30.0,"CH3",[9],5.1],["n",9,222.8,22.0],["t",270.2,63.0,"CH2",[10],5.1],["n",10,281.3,50.0],["t",317.2,63.0,"CH3",[11],5.1],["n",11,328.3,50.0],["b",37.0,63.0,53.0,63.0,1],["b",84.0,63.0,100.0,63.0,1],["b",114.2,63.0,130.2,63.0,1],["b",161.2,63.0,177.2,63.0,1],["b",201.6,63.0,227.8,63.0,1],["b",252.2,63.0,268.2,63.0,1],["b",299.2,63.0,315.2,63.0,1]]},"hl":[0,1,2,3,4,8,10,11],"num":{"0":1,"1":2,"2":3,"3":4,"4":5,"8":6,"10":7,"11":8},"w":["Cadena principal: la más larga que contiene el grupo principal: <b>8 C<\/b>.","El carbono del grupo principal es siempre el <b>C1<\/b> (no se pone el localizador).","Radicales y prefijos: 3-etil, 3-hidroxi, 5-formil, 6-metil.","Orden alfabético: etil (e) → formil (f) → hidroxi (h) → metil (m)."],"lf":"HOOC-CH2-C(OH)(CH2-CH3)-CH2-CH(CHO)-CH(CH3)-CH2-CH3","g":{"a":["C","C","C","C","C","C","C","C","C","C","C","C","O","O","O","O"],"b":[[0,1,1],[0,12,2],[0,13,1],[1,2,1],[2,3,1],[2,6,1],[2,15,1],[3,4,1],[4,5,1],[4,8,1],[5,14,2],[6,7,1],[8,9,1],[8,10,1],[10,11,1]]}},{"t":"n","n":"ácido 6-etil-5-isopropil-2-(3-metilbutil)-8-oxonon-3-enodioico","fl":"Ácido o sal","L":{"w":527.6,"h":180.0,"i":[["t",8.0,96.0,"CH3",[15],5.1],["n",15,19.1,83.0],["t",55.0,96.0,"CH",[13],5.1],["n",13,66.1,83.0],["b",60.1,107.0,60.1,118.0,1],["t",55.0,129.0,"CH3",[14],5.1],["n",14,48.0,121.0],["t",95.4,96.0,"CH2",[12],5.1],["n",12,106.5,83.0],["t",142.4,96.0,"CH2",[11],5.1],["n",11,153.5,83.0],["t",189.4,96.0,"CH",[1],5.1],["n",1,200.5,83.0],["b",194.5,107.0,194.5,118.0,1],["t",189.4,129.0,"COOH",[0,19,20],5.1],["n",0,182.4,121.0],["t",229.8,96.0,"CH",[2],5.1],["n",2,240.9,83.0],["t",270.2,96.0,"CH",[3],5.1],["n",3,281.3,83.0],["t",310.6,96.0,"CH",[4],5.1],["n",4,321.7,83.0],["b",315.7,85.0,315.7,74.0,1],["t",310.6,63.0,"CH",[16],5.1],["n",16,303.6,55.0],["b",333.0,63.0,349.0,63.0,1],["t",351.0,63.0,"CH3",[17],5.1],["n",17,362.1,50.0],["t",310.6,30.0,"CH3",[18],5.1],["n",18,303.6,22.0],["b",315.7,52.0,315.7,41.0,1],["t",351.0,96.0,"CH",[5],5.1],["n",5,362.1,83.0],["b",356.1,107.0,356.1,118.0,1],["t",351.0,129.0,"CH2",[9],5.1],["n",9,344.0,121.0],["t",351.0,162.0,"CH3",[10],5.1],["n",10,344.0,154.0],["b",356.1,140.0,356.1,151.0,1],["t",391.4,96.0,"CH2",[6],5.1],["n",6,402.5,83.0],["t",438.4,96.0,"CO",[7,23],5.1],["n",7,449.5,83.0],["t",478.8,96.0,"COOH",[8,21,22],5.1],["n",8,489.9,83.0],["b",37.0,96.0,53.0,96.0,1],["b",77.4,96.0,93.4,96.0,1],["b",124.4,96.0,140.4,96.0,1],["b",171.4,96.0,187.4,96.0,1],["b",211.8,96.0,227.8,96.0,1],["b",252.2,96.0,268.2,96.0,2],["b",292.6,96.0,308.6,96.0,1],["b",333.0,96.0,349.0,96.0,1],["b",373.4,96.0,389.4,96.0,1],["b",420.4,96.0,436.4,96.0,1],["b",460.8,96.0,476.8,96.0,1]]},"hl":[0,1,2,3,4,5,6,7,8],"num":{"0":1,"1":2,"2":3,"3":4,"4":5,"5":6,"6":7,"7":8,"8":9},"w":["Solo hay una cadena posible: 9 C.","Hay un grupo principal en cada extremo (los dos C son el 1 y el 9); se empieza por el extremo que da los números más bajos a los <b>dobles y triples enlaces<\/b>: 3 y no 6.","Radicales y prefijos: 2-(3-metilbutil), 5-isopropil, 6-etil, 8-oxo.","Orden alfabético: etil (e) → isopropil (i) → (3-metilbutil) (m) → oxo (o)."],"a":["ácido 6-etil-5-isopropil-2-(3-metilbutil)-8-oxonon-3-enodioico","ácido 6-etil-5-(isopropil)-2-(3-metilbutil)-8-oxonon-3-enodioico","ácido 6-etil-5-isopropil-2-(3-metilbutil)-8-oxo-3-nonenodioico","ácido 6-etil-2-(3-metilbutil)-8-oxo-5-(propan-2-il)non-3-enodioico","ácido 6-etil-2-(3-metilbutil)-8-oxo-5-(propan-2-il)-3-nonenodioico","ácido 6-etil-2-(3-metilbutil)-5-(1-metiletil)-8-oxonon-3-enodioico","ácido 6-etil-2-(3-metilbutil)-5-(1-metiletil)-8-oxo-3-nonenodioico","ácido 6-etil-2-(3-metilbutil)-5-metiletil-8-oxonon-3-enodioico","ácido 6-etil-2-(3-metilbutil)-5-(metiletil)-8-oxonon-3-enodioico","ácido 6-etil-2-(3-metilbutil)-5-metiletil-8-oxo-3-nonenodioico","ácido 6-etil-2-isopentil-5-isopropil-8-oxonon-3-enodioico","ácido 6-etil-2-(isopentil)-5-(isopropil)-8-oxonon-3-enodioico","ácido 6-etil-2-isopentil-5-isopropil-8-oxo-3-nonenodioico","ácido 6-etil-2-isopentil-8-oxo-5-(propan-2-il)non-3-enodioico","ácido 6-etil-2-(isopentil)-8-oxo-5-(propan-2-il)non-3-enodioico","ácido 6-etil-2-isopentil-8-oxo-5-(propan-2-il)-3-nonenodioico","ácido 6-etil-2-isopentil-5-(1-metiletil)-8-oxonon-3-enodioico","ácido 6-etil-2-(isopentil)-5-(1-metiletil)-8-oxonon-3-enodioico","ácido 6-etil-2-isopentil-5-(1-metiletil)-8-oxo-3-nonenodioico","ácido 6-etil-2-isopentil-5-metiletil-8-oxonon-3-enodioico","ácido 6-etil-2-(isopentil)-5-(metiletil)-8-oxonon-3-enodioico","ácido 6-etil-2-isopentil-5-metiletil-8-oxo-3-nonenodioico","ácido 6-etil-5-isopropil-2-(3-metilbutil)-8-oxonon-3-en-1,9-dioico","ácido 6-etil-2-(3-metilbutil)-8-oxo-5-(propan-2-il)non-3-en-1,9-dioico","ácido 6-etil-2-(3-metilbutil)-5-(1-metiletil)-8-oxonon-3-en-1,9-dioico","ácido 6-etil-2-(3-metilbutil)-5-metiletil-8-oxonon-3-en-1,9-dioico","ácido 6-etil-2-isopentil-5-isopropil-8-oxonon-3-en-1,9-dioico","ácido 6-etil-2-isopentil-8-oxo-5-(propan-2-il)non-3-en-1,9-dioico","ácido 6-etil-2-isopentil-5-(1-metiletil)-8-oxonon-3-en-1,9-dioico","ácido 6-etil-2-isopentil-5-metiletil-8-oxonon-3-en-1,9-dioico","ácido 6-etil-2-(3-metilbutil)-8-oxo-5-propan-2-ilnon-3-enodioico","ácido 6-etil-2-(3-metilbutil)-8-oxo-5-(propan-2-il)-non-3-enodioico","ácido 6-etil-2-isopentil-8-oxo-5-propan-2-ilnon-3-enodioico","ácido 6-etil-2-isopentil-8-oxo-5-(propan-2-il)-non-3-enodioico","ácido 6-etil-2-(isopentil)-8-oxo-5-propan-2-ilnon-3-enodioico","ácido 6-etil-2-(isopentil)-8-oxo-5-(propan-2-il)-non-3-enodioico","ácido 6-etil-5-isopropil-2-(3-metilbutil)-8-oxonon-3-eno-1,9-dioico","ácido 6-etil-2-(3-metilbutil)-8-oxo-5-(propan-2-il)non-3-eno-1,9-dioico","ácido 6-etil-2-(3-metilbutil)-8-oxo-5-propan-2-ilnon-3-en-1,9-dioico","ácido 6-etil-2-(3-metilbutil)-8-oxo-5-propan-2-ilnon-3-eno-1,9-dioico","ácido 6-etil-2-(3-metilbutil)-8-oxo-5-(propan-2-il)-non-3-en-1,9-dioico","ácido 6-etil-2-(3-metilbutil)-8-oxo-5-(propan-2-il)-non-3-eno-1,9-dioico","ácido 6-etil-2-(3-metilbutil)-5-(1-metiletil)-8-oxonon-3-eno-1,9-dioico","ácido 6-etil-2-(3-metilbutil)-5-metiletil-8-oxonon-3-eno-1,9-dioico","ácido 6-etil-2-isopentil-5-isopropil-8-oxonon-3-eno-1,9-dioico","ácido 6-etil-2-isopentil-8-oxo-5-(propan-2-il)non-3-eno-1,9-dioico","ácido 6-etil-2-isopentil-8-oxo-5-propan-2-ilnon-3-en-1,9-dioico","ácido 6-etil-2-isopentil-8-oxo-5-propan-2-ilnon-3-eno-1,9-dioico","ácido 6-etil-2-isopentil-8-oxo-5-(propan-2-il)-non-3-en-1,9-dioico","ácido 6-etil-2-isopentil-8-oxo-5-(propan-2-il)-non-3-eno-1,9-dioico","ácido 6-etil-2-isopentil-5-(1-metiletil)-8-oxonon-3-eno-1,9-dioico","ácido 6-etil-2-isopentil-5-metiletil-8-oxonon-3-eno-1,9-dioico"]},{"t":"f","n":"ácido 3-(1,1-dimetiletil)non-8-enoico","fl":"Ácido o sal","L":{"w":419.6,"h":119.0,"i":[["t",8.0,35.0,"HOOC",[0,13,14],35.7],["n",0,49.7,22.0],["t",68.8,35.0,"CH2",[1],5.1],["n",1,79.9,22.0],["t",115.8,35.0,"CH",[2],5.1],["n",2,126.9,22.0],["b",120.9,46.0,120.9,57.0,1],["t",115.8,68.0,"C",[9],5.1],["n",9,108.8,60.0],["b",128.0,68.0,144.0,68.0,1],["t",146.0,68.0,"CH3",[10],5.1],["n",10,157.1,55.0],["b",113.8,68.0,97.8,68.0,1],["t",68.8,68.0,"CH3",[11],5.1],["n",11,79.9,55.0],["t",115.8,101.0,"CH3",[12],5.1],["n",12,108.8,93.0],["b",120.9,79.0,120.9,90.0,1],["t",156.2,35.0,"CH2",[3],5.1],["n",3,167.3,22.0],["t",203.2,35.0,"CH2",[4],5.1],["n",4,214.3,22.0],["t",250.2,35.0,"CH2",[5],5.1],["n",5,261.3,22.0],["t",297.2,35.0,"CH2",[6],5.1],["n",6,308.3,22.0],["t",344.2,35.0,"CH",[7],5.1],["n",7,355.3,22.0],["t",384.6,35.0,"CH2",[8],5.1],["n",8,395.7,22.0],["b",50.8,35.0,66.8,35.0,1],["b",97.8,35.0,113.8,35.0,1],["b",138.2,35.0,154.2,35.0,1],["b",185.2,35.0,201.2,35.0,1],["b",232.2,35.0,248.2,35.0,1],["b",279.2,35.0,295.2,35.0,1],["b",326.2,35.0,342.2,35.0,1],["b",366.6,35.0,382.6,35.0,2]]},"hl":[0,1,2,3,4,5,6,7,8],"num":{"0":1,"1":2,"2":3,"3":4,"4":5,"5":6,"6":7,"7":8,"8":9},"w":["Cadena principal: la más larga que contiene el grupo principal: <b>9 C<\/b>.","El carbono del grupo principal es siempre el <b>C1<\/b> (no se pone el localizador).","Radicales y prefijos: 3-terc-butil."],"lf":"HOOC-CH2-CH(C(CH3)2-CH3)-CH2-CH2-CH2-CH2-CH=CH2","g":{"a":["C","C","C","C","C","C","C","C","C","C","C","C","C","O","O"],"b":[[0,1,1],[0,13,2],[0,14,1],[1,2,1],[2,3,1],[2,9,1],[3,4,1],[4,5,1],[5,6,1],[6,7,1],[7,8,2],[9,10,1],[9,11,1],[9,12,1]]}},{"t":"f","n":"4-hidroxi-2-(2-metilbutil)oct-6-enoato de sodio","fl":"Ácido o sal","L":{"w":480.0,"h":114.0,"i":[["t",8.0,63.0,"CH3",[7],5.1],["n",7,19.1,50.0],["t",55.0,63.0,"CH",[6],5.1],["n",6,66.1,50.0],["t",95.4,63.0,"CH",[5],5.1],["n",5,106.5,50.0],["t",135.8,63.0,"CH2",[4],5.1],["n",4,146.9,50.0],["t",182.8,63.0,"CH",[3,16],5.1],["n",3,193.9,50.0],["b",187.9,74.0,187.9,85.0,1],["t",182.8,96.0,"OH",[16],5.1],["t",223.2,63.0,"CH2",[2],5.1],["n",2,234.3,50.0],["t",270.2,63.0,"CH",[1],5.1],["n",1,281.3,50.0],["b",275.3,74.0,275.3,85.0,1],["t",270.2,96.0,"COONa",[0,13,14,15],5.1],["n",0,263.2,88.0],["t",310.6,63.0,"CH2",[8],5.1],["n",8,321.7,50.0],["t",357.6,63.0,"CH",[9],5.1],["n",9,368.7,50.0],["b",362.7,52.0,362.7,41.0,1],["t",357.6,30.0,"CH3",[10],5.1],["n",10,350.6,22.0],["t",398.0,63.0,"CH2",[11],5.1],["n",11,409.1,50.0],["t",445.0,63.0,"CH3",[12],5.1],["n",12,456.1,50.0],["b",37.0,63.0,53.0,63.0,1],["b",77.4,63.0,93.4,63.0,2],["b",117.8,63.0,133.8,63.0,1],["b",164.8,63.0,180.8,63.0,1],["b",205.2,63.0,221.2,63.0,1],["b",252.2,63.0,268.2,63.0,1],["b",292.6,63.0,308.6,63.0,1],["b",339.6,63.0,355.6,63.0,1],["b",380.0,63.0,396.0,63.0,1],["b",427.0,63.0,443.0,63.0,1]]},"hl":[0,1,2,3,4,5,6,7],"num":{"0":1,"1":2,"2":3,"3":4,"4":5,"5":6,"6":7,"7":8},"w":["Cadena principal: la más larga que contiene el grupo principal: <b>8 C<\/b>.","El carbono del grupo principal es siempre el <b>C1<\/b> (no se pone el localizador).","Radicales y prefijos: 2-(2-metilbutil), 4-hidroxi.","Orden alfabético: hidroxi (h) → (2-metilbutil) (m)."],"lf":"NaOOC-CH(CH2-CH(CH3)-CH2-CH3)-CH2-CH(OH)-CH2-CH=CH-CH3","g":{"a":["C","C","C","C","C","C","C","C","C","C","C","C","C","O","O","Na","O"],"b":[[0,1,1],[0,13,2],[0,14,1],[1,2,1],[1,8,1],[2,3,1],[3,4,1],[3,16,1],[4,5,1],[5,6,2],[6,7,1],[8,9,1],[9,10,1],[9,11,1],[11,12,1],[14,15,1]]}},{"t":"n","n":"ácido 4-hidroxi-6,7-dimetil-5-(3-metilbutil)non-2-enoico","fl":"Ácido o sal","L":{"w":399.8,"h":213.0,"i":[["t",8.0,63.0,"CH3",[15],5.1],["n",15,19.1,50.0],["t",55.0,63.0,"CH",[13],5.1],["n",13,66.1,50.0],["b",60.1,52.0,60.1,41.0,1],["t",55.0,30.0,"CH3",[14],5.1],["n",14,48.0,22.0],["t",95.4,63.0,"CH2",[12],5.1],["n",12,106.5,50.0],["t",142.4,63.0,"CH2",[11],5.1],["n",11,153.5,50.0],["t",189.4,63.0,"CH",[4],5.1],["n",4,200.5,50.0],["b",194.5,74.0,194.5,85.0,1],["t",189.4,96.0,"CH",[5],5.1],["n",5,182.4,88.0],["b",211.8,96.0,227.8,96.0,1],["t",229.8,96.0,"CH3",[6],5.1],["n",6,240.9,83.0],["t",189.4,129.0,"CH",[7],5.1],["n",7,182.4,121.0],["b",187.4,129.0,171.4,129.0,1],["t",142.4,129.0,"CH3",[8],5.1],["n",8,153.5,116.0],["t",189.4,162.0,"CH2",[9],5.1],["n",9,182.4,154.0],["t",189.4,195.0,"CH3",[10],5.1],["n",10,182.4,187.0],["b",194.5,107.0,194.5,118.0,1],["b",194.5,140.0,194.5,151.0,1],["b",194.5,173.0,194.5,184.0,1],["t",229.8,63.0,"CH",[3,18],5.1],["n",3,240.9,50.0],["b",234.9,52.0,234.9,41.0,1],["t",229.8,30.0,"OH",[18],5.1],["t",270.2,63.0,"CH",[2],5.1],["n",2,281.3,50.0],["t",310.6,63.0,"CH",[1],5.1],["n",1,321.7,50.0],["t",351.0,63.0,"COOH",[0,16,17],5.1],["n",0,362.1,50.0],["b",37.0,63.0,53.0,63.0,1],["b",77.4,63.0,93.4,63.0,1],["b",124.4,63.0,140.4,63.0,1],["b",171.4,63.0,187.4,63.0,1],["b",211.8,63.0,227.8,63.0,1],["b",252.2,63.0,268.2,63.0,1],["b",292.6,63.0,308.6,63.0,2],["b",333.0,63.0,349.0,63.0,1]]},"hl":[0,1,2,3,4,5,7,9,10],"num":{"0":1,"1":2,"2":3,"3":4,"4":5,"5":6,"7":7,"9":8,"10":9},"w":["Hay varias cadenas de 9 C; gana la que tiene <b>más radicales<\/b> (4).","El carbono del grupo principal es siempre el <b>C1<\/b> (no se pone el localizador).","Radicales y prefijos: 4-hidroxi, 5-(3-metilbutil), 6-metil, 7-metil.","Orden alfabético: hidroxi (h) → metil (m) → (3-metilbutil) (m). Los multiplicadores di-, tri-, tetra- no cuentan."],"a":["ácido 4-hidroxi-6,7-dimetil-5-(3-metilbutil)non-2-enoico","ácido 4-hidroxi-6,7-dimetil-5-(3-metilbutil)-2-nonenoico","ácido 4-hidroxi-5-isopentil-6,7-dimetilnon-2-enoico","ácido 4-hidroxi-5-(isopentil)-6,7-dimetilnon-2-enoico","ácido 4-hidroxi-5-isopentil-6,7-dimetil-2-nonenoico","ácido 4-hidroxi-6,7-dimetil-5-(3-metilbutil)non-2-en-1-oico","ácido 4-hidroxi-5-isopentil-6,7-dimetilnon-2-en-1-oico"]},{"t":"f","n":"ácido 2-etil-4-metil-2-propilpentanodioico","fl":"Ácido o sal","L":{"w":261.2,"h":180.0,"i":[["t",8.0,129.0,"CH3",[10],5.1],["n",10,19.1,116.0],["t",55.0,129.0,"CH2",[9],5.1],["n",9,66.1,116.0],["t",102.0,129.0,"C",[3],5.1],["n",3,113.1,116.0],["b",107.1,118.0,107.1,107.0,1],["t",102.0,96.0,"CH2",[2],5.1],["n",2,95.0,88.0],["t",102.0,63.0,"CH",[1],5.1],["n",1,95.0,55.0],["b",124.4,63.0,140.4,63.0,1],["t",142.4,63.0,"COOH",[0,11,12],5.1],["n",0,153.5,50.0],["t",102.0,30.0,"CH3",[5],5.1],["n",5,95.0,22.0],["b",107.1,85.0,107.1,74.0,1],["b",107.1,52.0,107.1,41.0,1],["b",107.1,140.0,107.1,151.0,1],["t",102.0,162.0,"COOH",[4,13,14],5.1],["n",4,95.0,154.0],["t",132.2,129.0,"CH2",[6],5.1],["n",6,143.3,116.0],["t",179.2,129.0,"CH2",[7],5.1],["n",7,190.3,116.0],["t",226.2,129.0,"CH3",[8],5.1],["n",8,237.3,116.0],["b",37.0,129.0,53.0,129.0,1],["b",84.0,129.0,100.0,129.0,1],["b",114.2,129.0,130.2,129.0,1],["b",161.2,129.0,177.2,129.0,1],["b",208.2,129.0,224.2,129.0,1]]},"hl":[4,3,2,1,0],"num":{"4":1,"3":2,"2":3,"1":4,"0":5},"w":["Solo hay una cadena posible: 5 C.","Hay un grupo principal en cada extremo (los dos C son el 1 y el 5); se empieza por el extremo que da los números más bajos a los <b>prefijos<\/b>: 2,2,4 y no 2,4,4.","Radicales y prefijos: 2-propil, 2-etil, 4-metil.","Orden alfabético: etil (e) → metil (m) → propil (p)."],"lf":"HOOC-C(CH2-CH2-CH3)(CH2-CH3)-CH2-CH(CH3)-COOH","g":{"a":["C","C","C","C","C","C","C","C","C","C","C","O","O","O","O"],"b":[[0,1,1],[0,11,2],[0,12,1],[1,2,1],[1,5,1],[2,3,1],[3,4,1],[3,6,1],[3,9,1],[4,13,2],[4,14,1],[6,7,1],[7,8,1],[9,10,1]]}},{"t":"f","n":"2-etil-6-(1-metiletil)heptanodioato de sodio","fl":"Ácido o sal","L":{"w":399.2,"h":114.0,"i":[["t",8.0,63.0,"CH3",[8],5.1],["n",8,19.1,50.0],["t",55.0,63.0,"CH",[7],5.1],["n",7,66.1,50.0],["b",60.1,74.0,60.1,85.0,1],["t",55.0,96.0,"CH3",[9],5.1],["n",9,48.0,88.0],["t",95.4,63.0,"CH",[1],5.1],["n",1,106.5,50.0],["b",100.5,52.0,100.5,41.0,1],["t",95.4,30.0,"COONa",[0,12,13,14],5.1],["n",0,88.4,22.0],["t",135.8,63.0,"CH2",[2],5.1],["n",2,146.9,50.0],["t",182.8,63.0,"CH2",[3],5.1],["n",3,193.9,50.0],["t",229.8,63.0,"CH2",[4],5.1],["n",4,240.9,50.0],["t",276.8,63.0,"CH",[5],5.1],["n",5,287.9,50.0],["b",281.9,74.0,281.9,85.0,1],["t",276.8,96.0,"COONa",[6,15,16,17],5.1],["n",6,269.8,88.0],["t",317.2,63.0,"CH2",[10],5.1],["n",10,328.3,50.0],["t",364.2,63.0,"CH3",[11],5.1],["n",11,375.3,50.0],["b",37.0,63.0,53.0,63.0,1],["b",77.4,63.0,93.4,63.0,1],["b",117.8,63.0,133.8,63.0,1],["b",164.8,63.0,180.8,63.0,1],["b",211.8,63.0,227.8,63.0,1],["b",258.8,63.0,274.8,63.0,1],["b",299.2,63.0,315.2,63.0,1],["b",346.2,63.0,362.2,63.0,1]]},"hl":[6,5,4,3,2,1,0],"num":{"6":1,"5":2,"4":3,"3":4,"2":5,"1":6,"0":7},"w":["Solo hay una cadena posible: 7 C.","Hay un grupo principal en cada extremo (los dos C son el 1 y el 7); desde los dos lados salen los mismos números: decide el <b>orden alfabético<\/b>.","Radicales y prefijos: 2-etil, 6-isopropil.","Orden alfabético: etil (e) → isopropil (i)."],"lf":"NaOOC-CH(CH2-CH3)-CH2-CH2-CH2-CH(CH(CH3)-CH3)-COONa","g":{"a":["C","C","C","C","C","C","C","C","C","C","C","C","O","O","Na","O","O","Na"],"b":[[0,1,1],[0,12,2],[0,13,1],[1,2,1],[1,7,1],[2,3,1],[3,4,1],[4,5,1],[5,6,1],[5,10,1],[6,15,2],[6,16,1],[7,8,1],[7,9,1],[10,11,1],[13,14,1],[16,17,1]]}},{"t":"n","n":"4-etiliden-5-metilhept-2-enoato de sodio","fl":"Ácido o sal","L":{"w":312.4,"h":147.0,"i":[["t",8.0,96.0,"NaOOC",[0,10,11,12],45.9],["n",0,59.9,83.0],["t",79.0,96.0,"CH",[1],5.1],["n",1,90.1,83.0],["t",119.4,96.0,"CH",[2],5.1],["n",2,130.5,83.0],["t",159.8,96.0,"C",[3],5.1],["n",3,170.9,83.0],["b",164.9,85.0,164.9,74.0,2],["t",159.8,63.0,"CH",[4],5.1],["n",4,152.8,55.0],["t",159.8,30.0,"CH3",[5],5.1],["n",5,152.8,22.0],["b",164.9,52.0,164.9,41.0,1],["t",190.0,96.0,"CH",[6],5.1],["n",6,201.1,83.0],["b",195.1,107.0,195.1,118.0,1],["t",190.0,129.0,"CH3",[7],5.1],["n",7,183.0,121.0],["t",230.4,96.0,"CH2",[8],5.1],["n",8,241.5,83.0],["t",277.4,96.0,"CH3",[9],5.1],["n",9,288.5,83.0],["b",61.0,96.0,77.0,96.0,1],["b",101.4,96.0,117.4,96.0,2],["b",141.8,96.0,157.8,96.0,1],["b",172.0,96.0,188.0,96.0,1],["b",212.4,96.0,228.4,96.0,1],["b",259.4,96.0,275.4,96.0,1]]},"hl":[0,1,2,3,6,8,9],"num":{"0":1,"1":2,"2":3,"3":4,"6":5,"8":6,"9":7},"w":["Cadena principal: la más larga que contiene el grupo principal: <b>7 C<\/b>. Ojo: hay dobles o triples enlaces fuera de ella; no importa, manda la longitud y esos enlaces quedan en un radical.","El carbono del grupo principal es siempre el <b>C1<\/b> (no se pone el localizador).","Radicales y prefijos: 4-etiliden, 5-metil.","Orden alfabético: etiliden (e) → metil (m)."],"a":["4-etiliden-5-metilhept-2-enoato de sodio","4-etiliden-5-metil-2-heptenoato de sodio","etiliden-5-metilhept-2-enoato de sodio","4-etilideno-5-metilhept-2-enoato de sodio","4-etilideno-5-metil-2-heptenoato de sodio","etilideno-5-metilhept-2-enoato de sodio"]},{"t":"n","n":"2-etil-2-hidroxi-3-isopropilheptanodioato de sodio","fl":"Ácido o sal","L":{"w":258.2,"h":213.0,"i":[["t",8.0,162.0,"CH3",[11],5.1],["n",11,19.1,149.0],["t",55.0,162.0,"CH2",[10],5.1],["n",10,66.1,149.0],["t",102.0,162.0,"C",[5,18],5.1],["n",5,113.1,149.0],["b",107.1,173.0,107.1,184.0,1],["t",102.0,195.0,"COONa",[6,15,16,17],5.1],["n",6,95.0,187.0],["b",107.1,151.0,107.1,140.0,1],["t",102.0,129.0,"OH",[18],5.1],["t",142.4,162.0,"CH",[4],5.1],["n",4,153.5,149.0],["b",147.5,151.0,147.5,140.0,1],["t",142.4,129.0,"CH2",[3],5.1],["n",3,135.4,121.0],["t",142.4,96.0,"CH2",[2],5.1],["n",2,135.4,88.0],["t",142.4,63.0,"CH2",[1],5.1],["n",1,135.4,55.0],["t",142.4,30.0,"COONa",[0,12,13,14],5.1],["n",0,135.4,22.0],["b",147.5,118.0,147.5,107.0,1],["b",147.5,85.0,147.5,74.0,1],["b",147.5,52.0,147.5,41.0,1],["t",182.8,162.0,"CH",[7],5.1],["n",7,193.9,149.0],["b",187.9,173.0,187.9,184.0,1],["t",182.8,195.0,"CH3",[8],5.1],["n",8,175.8,187.0],["t",223.2,162.0,"CH3",[9],5.1],["n",9,234.3,149.0],["b",37.0,162.0,53.0,162.0,1],["b",84.0,162.0,100.0,162.0,1],["b",114.2,162.0,140.4,162.0,1],["b",164.8,162.0,180.8,162.0,1],["b",205.2,162.0,221.2,162.0,1]]},"hl":[6,5,4,3,2,1,0],"num":{"6":1,"5":2,"4":3,"3":4,"2":5,"1":6,"0":7},"w":["Solo hay una cadena posible: 7 C.","Hay un grupo principal en cada extremo (los dos C son el 1 y el 7); se empieza por el extremo que da los números más bajos a los <b>prefijos<\/b>: 2,2,3 y no 5,6,6.","Radicales y prefijos: 2-etil, 2-hidroxi, 3-isopropil.","Orden alfabético: etil (e) → hidroxi (h) → isopropil (i)."],"a":["2-etil-2-hidroxi-3-isopropilheptanodioato de sodio","2-etil-2-hidroxi-3-(isopropil)heptanodioato de sodio","2-etil-2-hidroxi-3-(propan-2-il)heptanodioato de sodio","2-etil-2-hidroxi-3-(1-metiletil)heptanodioato de sodio","2-etil-2-hidroxi-3-metiletilheptanodioato de sodio","2-etil-2-hidroxi-3-(metiletil)heptanodioato de sodio","2-etil-2-hidroxi-3-propan-2-ilheptanodioato de sodio","2-etil-2-hidroxi-3-(propan-2-il)-heptanodioato de sodio"]},{"t":"f","n":"4-hidroxi-4-metilpent-2-inoato de potasio","fl":"Ácido o sal","L":{"w":194.4,"h":108.0,"i":[["t",8.0,57.0,"KOOC",[0,6,7,8],35.7],["n",0,49.7,44.0],["t",68.8,57.0,"C",[1],5.1],["n",1,79.9,44.0],["t",99.0,57.0,"C",[2],5.1],["n",2,110.1,44.0],["t",129.2,57.0,"C",[3,9],5.1],["n",3,140.3,44.0],["b",134.3,68.0,134.3,79.0,1],["t",129.2,90.0,"CH3",[5],5.1],["n",5,122.2,82.0],["b",134.3,46.0,134.3,35.0,1],["t",129.2,24.0,"OH",[9],5.1],["t",159.4,57.0,"CH3",[4],5.1],["n",4,170.5,44.0],["b",50.8,57.0,66.8,57.0,1],["b",81.0,57.0,97.0,57.0,3],["b",111.2,57.0,127.2,57.0,1],["b",141.4,57.0,157.4,57.0,1]]},"hl":[0,1,2,3,5],"num":{"0":1,"1":2,"2":3,"3":4,"5":5},"w":["Cadena principal: <b>5 C<\/b>. Hay más de una cadena de 5 C, pero son equivalentes (dan el mismo nombre): da igual cuál se tome.","El carbono del grupo principal es siempre el <b>C1<\/b> (no se pone el localizador).","Radicales y prefijos: 4-metil, 4-hidroxi.","Orden alfabético: hidroxi (h) → metil (m)."],"lf":"KOOC-C≡C-C(OH)(CH3)-CH3","g":{"a":["C","C","C","C","C","C","O","O","K","O"],"b":[[0,1,1],[0,6,2],[0,7,1],[1,2,3],[2,3,1],[3,4,1],[3,5,1],[3,9,1],[7,8,1]]}},{"t":"n","n":"6-isopropil-4,10-dimetil-7-metilidenundec-3-enoato de sodio","fl":"Ácido o sal","L":{"w":530.6,"h":147.0,"i":[["t",8.0,96.0,"NaOOC",[0,17,18,19],45.9],["n",0,59.9,83.0],["t",79.0,96.0,"CH2",[1],5.1],["n",1,90.1,83.0],["t",126.0,96.0,"CH",[2],5.1],["n",2,137.1,83.0],["t",166.4,96.0,"C",[3],5.1],["n",3,177.5,83.0],["b",171.5,107.0,171.5,118.0,1],["t",166.4,129.0,"CH3",[8],5.1],["n",8,159.4,121.0],["t",196.6,96.0,"CH2",[4],5.1],["n",4,207.7,83.0],["t",243.6,96.0,"CH",[5],5.1],["n",5,254.7,83.0],["b",248.7,85.0,248.7,74.0,1],["t",243.6,63.0,"CH",[9],5.1],["n",9,236.6,55.0],["b",266.0,63.0,282.0,63.0,1],["t",284.0,63.0,"CH3",[10],5.1],["n",10,295.1,50.0],["t",243.6,30.0,"CH3",[11],5.1],["n",11,236.6,22.0],["b",248.7,52.0,248.7,41.0,1],["t",331.0,96.0,"C",[6],5.1],["n",6,342.1,83.0],["b",336.1,85.0,336.1,74.0,2],["t",331.0,63.0,"CH2",[7],5.1],["n",7,324.0,55.0],["t",361.2,96.0,"CH2",[12],5.1],["n",12,372.3,83.0],["t",408.2,96.0,"CH2",[13],5.1],["n",13,419.3,83.0],["t",455.2,96.0,"CH",[14],5.1],["n",14,466.3,83.0],["b",460.3,107.0,460.3,118.0,1],["t",455.2,129.0,"CH3",[16],5.1],["n",16,448.2,121.0],["t",495.6,96.0,"CH3",[15],5.1],["n",15,506.7,83.0],["b",61.0,96.0,77.0,96.0,1],["b",108.0,96.0,124.0,96.0,1],["b",148.4,96.0,164.4,96.0,2],["b",178.6,96.0,194.6,96.0,1],["b",225.6,96.0,241.6,96.0,1],["b",266.0,96.0,329.0,96.0,1],["b",343.2,96.0,359.2,96.0,1],["b",390.2,96.0,406.2,96.0,1],["b",437.2,96.0,453.2,96.0,1],["b",477.6,96.0,493.6,96.0,1]]},"hl":[0,1,2,3,4,5,6,12,13,14,16],"num":{"0":1,"1":2,"2":3,"3":4,"4":5,"5":6,"6":7,"12":8,"13":9,"14":10,"16":11},"w":["Cadena principal: <b>11 C<\/b>. Hay más de una cadena de 11 C, pero son equivalentes (dan el mismo nombre): da igual cuál se tome.","El carbono del grupo principal es siempre el <b>C1<\/b> (no se pone el localizador).","Radicales y prefijos: 4-metil, 6-isopropil, 7-metiliden, 10-metil.","Orden alfabético: isopropil (i) → metil (m) → metiliden (m). Los multiplicadores di-, tri-, tetra- no cuentan."],"a":["6-isopropil-4,10-dimetil-7-metilidenundec-3-enoato de sodio","6-(isopropil)-4,10-dimetil-7-metilidenundec-3-enoato de sodio","6-isopropil-4,10-dimetil-7-metiliden-3-undecenoato de sodio","4,10-dimetil-7-metiliden-6-(propan-2-il)undec-3-enoato de sodio","4,10-dimetil-7-metiliden-6-(propan-2-il)-3-undecenoato de sodio","4,10-dimetil-6-(1-metiletil)-7-metilidenundec-3-enoato de sodio","4,10-dimetil-6-(1-metiletil)-7-metiliden-3-undecenoato de sodio","4,10-dimetil-6-metiletil-7-metilidenundec-3-enoato de sodio","4,10-dimetil-6-(metiletil)-7-metilidenundec-3-enoato de sodio","4,10-dimetil-6-metiletil-7-metiliden-3-undecenoato de sodio","4,10-dimetil-7-metiliden-6-propan-2-ilundec-3-enoato de sodio","4,10-dimetil-7-metilideno-6-propan-2-ilundec-3-enoato de sodio","4,10-dimetil-7-metiliden-6-(propan-2-il)-undec-3-enoato de sodio"]}];var EXFN="examen-acidos-3.html";</script><script>
+(function(){
+ function get(fn){try{return JSON.parse(localStorage.getItem('orgEx:'+fn)||'null');}catch(e){return null;}}
+ document.querySelectorAll('[data-ex]').forEach(function(a){
+  var r=get(a.getAttribute('data-ex')),s=a.querySelector('.xs');if(!s)return;
+  if(!r){s.innerHTML='<span>Sin hacer</span>';return;}
+  a.classList.add('done');
+  s.innerHTML='<span class="l">Última: '+r.l+' %</span><span class="b'+(r.b<50?' lo':'')+'">Mejor: '+r.b+' %</span>'+(r.n>1?'<span class="l">'+r.n+' veces</span>':'');
+ });
+ document.querySelectorAll('[data-xg]').forEach(function(g){
+  var cs=g.querySelectorAll('[data-ex]'),d=g.querySelectorAll('[data-ex].done').length,p=g.querySelector('.xp');
+  if(p)p.textContent=d+' de '+cs.length+' hechos';
+ });
+})();
+</script></div><script src="fparse.js"></script><script src="draw.js"></script><script src="org.js"></script><script src="run-examen.js"></script><script src="../../progreso.js" defer></script></body></html>
