@@ -73,7 +73,7 @@ var ORG = (function () {
     if (q.t === 'n') {
       h += 'Respuesta correcta: <b class="good">' + esc(q.n) + '</b>';
       // otras formas válidas (no se enseñan las «-2-il», que no se dan en clase, aunque se acepten)
-      var alt = q.a.filter(function (a) { return a !== q.n && !/-\d+-il|íno|alil|bencil|(di|tri|tetra)-?(sec|terc)-|(bis|tris|tetrakis)\(/.test(a); }).slice(0, 6);
+      var alt = q.h || q.a.filter(function (a) { return a !== q.n && !/-\d+-il|íno|alil|bencil|(sec|terc)-|(bis|tris|tetrakis)\(/.test(a); }).slice(0, 6);
       if (alt.length) h += '<br><span class="alt">También vale: ' + alt.map(esc).join(' · ') + '</span>';
     } else if (q.t === 'f') {
       h += 'Solución: <span class="f good">' + subs(q.lf) + '</span>';
