@@ -4,7 +4,7 @@
    de preguntas en blanco, cronómetro opcional, repetir solo las falladas (#rep), «Marcar como difícil» (orgDificiles),
    enlace a la familia al fallar, ampliar dibujos, chuleta en panel lateral (el intento pasa a ser de práctica). */
 var ORG = (function () {
-  var FAMT = {"alcanos":"Alcanos","alquenos":"Alquenos","alquinos":"Alquinos","eninos":"Eninos","ciclicos":"Hidrocarburos cíclicos","aromaticos":"Aromáticos","halogenados":"Derivados halogenados","alcoholes":"Alcoholes y fenoles","eteres":"Éteres","carbonilos":"Aldehídos y cetonas","acidos":"Ácidos carboxílicos y sus sales","esteres":"Ésteres","aminas":"Aminas","amidas":"Amidas","nitrilos":"Nitrilos","nitro":"Nitroderivados","poli":"Compuestos con varias funciones"};
+  var FAMT = {"alcanos":"Alcanos","alquenos":"Alquenos","alquinos":"Alquinos","eninos":"Eninos","ciclicos":"Hidrocarburos cíclicos","aromaticos":"Aromáticos","halogenados":"Derivados halogenados","alcoholes":"Alcoholes y fenoles","eteres":"Éteres","carbonilos":"Aldehídos y cetonas","acidos":"Ácidos carboxílicos y sus sales","esteres":"Ésteres","aminas":"Aminas","amidas":"Amidas","nitrilos":"Nitrilos","poli":"Compuestos con varias funciones"};
   function $id(x) { return typeof x === 'string' ? document.getElementById(x) : x; }
   function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
   function normName(s) {
